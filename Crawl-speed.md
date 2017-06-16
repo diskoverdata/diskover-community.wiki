@@ -1,4 +1,4 @@
-# Speeding up crawl times
+## Speeding up crawl times
 
 diskover **skips empty directories and empty files** and will **only index files >= `modified time` and >= `minimum file size`** from the command line options. Excluding certain files/directories will help speed up crawl times as well. **Running with verbose logging will increase crawl times**.
 
@@ -11,9 +11,9 @@ $ sudo python /path/to/diskover.py -m 180 -s 10
 
 You could also speed up the crawl by running multiple `diskover.py` processes and bulk loading into the same `diskover-<name>` index in Elasticsearch. Below is a diagram showing this example.
 
-![diskover-diagram](../../docs/diskover-diagram.png?raw=True)
+![diskover-diagram](https://github.com/shirosaidev/diskover/blob/master/docs/diskover-diagram.png?raw=True)
 
-# Benchmarks
+## Benchmarks
 
 Here are some benchmarks running on my Macbook Pro, this includes time to crawl my local filesystem and index in Elasticsearch (in seconds) using the default of 2 threads and single `diskover.py` running.
 
