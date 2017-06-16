@@ -1,0 +1,44 @@
+## Indices
+
+diskover creates an index with the name from the config file or from the cli option `-i`. **If an existing index exists with the same name, it will be deleted and a new index created, unless `-n or --nodelete` cli argument is used**. 
+
+If you are doing crawls every week for example, you could name the indices diskover-2017.04.09, diskover-2017.04.16, diskover-2017.04.23, etc. **Index names are required to be `diskover-<string>`**.
+
+## Append data to existing index
+
+If you are running concurrent `diskover.py` processes you will need to use the `-n or --nodelete` cli argument to append  data to an existing index. See above diagram for example.
+
+## Duplicate files
+
+![kibana-screenshot](/docs/kibana-dashboard-dupes-screenshot.png?raw=True)
+
+If you run `diskover.py` using the `--tagdupes` flag, files which are duplicates (based on same filehash field) will have their `is_dupe` field set to `true`. Default for `is_dupe` is `false`.
+
+## Generated fields
+
+diskover creates the following fields:
+
+|         Field        |                Description                  |                    Example                  |
+|----------------------|---------------------------------------------|---------------------------------------------|
+| `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                       |
+| `last_access`        | Last access date                            | `2017-05-04T06:03:34`                       |
+| `last_change`        | Last change date                            | `2017-04-20T05:21:49`                       |
+| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12`                       |
+| `filesize`           | File size in bytes                          | `50502536`                                  |
+| `filename`           | Original file name                          | `"mypic.png"`                               |
+| `extension`          | Original file name extension                | `"png"`                                     |
+| `path_parent`        | Parent path name of file                    | `"/tmp/dir1/dir2"`                          |
+| `path_full`          | Actual real path name                       | `"/tmp/dir1/dir2/mypic.png"`                |
+| `owner`              | Owner name                                  | `"cpark"`                                   |
+| `group`              | Group name                                  | `"staff"`                                   |
+| `hardlinks`          | Hardlink count                              | `1`                                         |
+| `inode`              | Inode number                                | `652490`                                    |
+| `filehash`           | MD5 hash of file                            | `3a6949b4b74846a482016d0779560327`          |
+| `tag`                | File tag for diskover web                   | `untagged`                                  |
+| `is_dupe`            | Duplicate file                              | `false`                                     |
+
+**Note: All date fields are stored as UTC time in Elasticsearch. Kibana displays dates using your local timezone.**
+
+## Filehash
+
+In order to speed up crawl times, a md5 hash for each file is made from combining the strings `filename+filesize+last_modified` and hashing that string, rather than the contents of the file. This seems to be a fast high-level way to create a hash of the file. **You should run the md5 command on the files to compare their hashes before you delete the dupes**.
