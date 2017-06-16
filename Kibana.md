@@ -2,7 +2,7 @@ For the index pattern use `diskover-*`. **Make sure the `Index contains time-bas
 
 ## diskover dashboards
 
-![kibana-screenshot]https://github.com/shirosaidev/diskover/blob/master/docs/kibana-dashboardlight-screenshot.png?raw=True)
+![kibana-screenshot](https://github.com/shirosaidev/diskover/blob/master/docs/kibana-dashboardlight-screenshot.png?raw=True)
 
 To use the diskover dashboards, import the saved objects file `export.json` into Kibana for the dashboard visualizations. In Kibana go to `Management > Saved Objects > Import`.
 
