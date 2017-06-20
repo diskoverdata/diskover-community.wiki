@@ -1,0 +1,1 @@
+[duplicate files](https://github.com/shirosaidev/diskover/wiki/Elasticsearch#duplicate-files)
