@@ -27,7 +27,7 @@ Files Indexed: 100000
 Elapsed time: 167.5496099
 ```
 
-Here is a benchmark running on EMC Isilon storage.
+Here is a benchmark running on EMC Isilon storage (20 threads).
 
 ```
 Directories Crawled: 8768555
