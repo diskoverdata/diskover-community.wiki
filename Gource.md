@@ -1,2 +1,20 @@
+## diskover flags
+
+There are two types of diskover output for gource using the diskover flags `--gourcert` or `--gourcemt`.
+
+`--gourcert` is for realtime streaming data to visualize a crawl (index time/thread #/file)
+
+`--gourcemt` is for outputting to a log file for gource to show file modifications over time (modification time/user/file)
+
+## diskover-gource.sh
+
 diskover uses a helper shell script `diskover-gource.sh` to process elasticsearch data for gource.
 
+To see a list of options runs `sh diskover-gource.sh -h`.
+
+## How to use
+
+`$ python diskover.py --gourcert -i diskover-2017.06.21 | sh diskover-gource.sh -r`
+
+`$ python diskover.py --gourcemt -i diskover-2017.06.21 > diskover_gource.log`
+`$ sh diskover-gource.sh -m diskover_gource.log`
