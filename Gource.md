@@ -14,7 +14,10 @@ To see a list of options runs `sh diskover-gource.sh -h`.
 
 ## How to use
 
+### realtime crawl
 `$ python diskover.py --gourcert -i diskover-2017.06.21 | sh diskover-gource.sh -r`
 
+### file modified time
 `$ python diskover.py --gourcemt -i diskover-2017.06.21 > diskover_gource.log`
+
 `$ sh diskover-gource.sh -m diskover_gource.log`
