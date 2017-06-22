@@ -1,6 +1,7 @@
 ```
 usage: diskover.py [-h] [-d TOPDIR] [-m MTIME] [-s MINSIZE] [-t THREADS]
-                   [-i INDEX] [-n] [--tagdupes] [--version] [-v] [--debug]
+                   [-i INDEX] [-n] [--tagdupes] [--gourcert] [--gourcemt] [-v]
+                   [-q] [--verbose] [--debug]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -16,7 +17,10 @@ optional arguments:
                         Elasticsearch index name (default: from config)
   -n, --nodelete        Do not delete existing index (default: delete index)
   --tagdupes            Tags duplicate files (default: don't tag)
-  --version             Prints version and exits
-  -v, --verbose         Increase output verbosity
+  --gourcert            Get realtime crawl data from ES for gource
+  --gourcemt            Get file mtime data from ES for gource
+  -v, --version         Prints version and exits
+  -q, --quiet           Runs with no output
+  --verbose             Increase output verbosity
   --debug               Debug message output
 ```
