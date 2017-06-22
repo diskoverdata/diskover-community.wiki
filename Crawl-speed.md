@@ -26,3 +26,11 @@ Directories Crawled: 100001
 Files Indexed: 100000
 Elapsed time: 167.5496099
 ```
+
+Here is a benchmark running on EMC Isilon storage.
+
+```
+Directories Crawled: 8768555
+Files Indexed: 1542891
+Elapsed time: 27800.2159569
+```
