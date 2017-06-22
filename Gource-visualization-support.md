@@ -1,3 +1,5 @@
+You can find out more about gource on the website [http://gource.io/](http://gource.io/). For instructions on how to use gource including keyboard shortcuts, visit [https://github.com/acaudwell/Gource/wiki](https://github.com/acaudwell/Gource/wiki)
+
 ## diskover flags
 
 There are two types of diskover output for gource using the diskover flags `--gourcert` or `--gourcemt`.
