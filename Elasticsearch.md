@@ -22,7 +22,6 @@ diskover creates the following fields:
 | `filename`           | Original file name                          | `"mypic.png"`                               |
 | `extension`          | Original file name extension                | `"png"`                                     |
 | `path_parent`        | Parent path name of file                    | `"/tmp/dir1/dir2"`                          |
-| `path_full`          | Actual real path name                       | `"/tmp/dir1/dir2/mypic.png"`                |
 | `owner`              | Owner name                                  | `"cpark"`                                   |
 | `group`              | Group name                                  | `"staff"`                                   |
 | `hardlinks`          | Hardlink count                              | `1`                                         |
