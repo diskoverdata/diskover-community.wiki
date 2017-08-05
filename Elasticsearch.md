@@ -17,7 +17,9 @@ diskover creates the following fields:
 | `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                       |
 | `last_access`        | Last access date                            | `2017-05-04T06:03:34`                       |
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                       |
-| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12`                       |
+| `indexing_thread`    | Indexing thread for Gource                  | `0` 
+|
+| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12`                                             |
 | `filesize`           | File size in bytes                          | `50502536`                                  |
 | `filename`           | Original file name                          | `"mypic.png"`                               |
 | `extension`          | Original file name extension                | `"png"`                                     |
