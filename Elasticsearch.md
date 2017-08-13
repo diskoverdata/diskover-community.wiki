@@ -6,7 +6,7 @@ If you are doing crawls every week for example, you could name the indices disko
 
 ## Append data to existing index
 
-If you are running concurrent `diskover.py` processes you will need to use the `-n or --nodelete` cli argument to append  data to an existing index. See above diagram for example.
+If you are running concurrent `diskover.py` processes you will need to use the `-n or --nodelete` cli argument to append data to an existing index. See above diagram for example.
 
 ## Generated fields
 
@@ -29,6 +29,7 @@ diskover creates the following fields:
 | `inode`              | Inode number                                | `652490`                                    |
 | `filehash`           | MD5 hash of file                            | `3a6949b4b74846a482016d0779560327`          |
 | `tag`                | File tag for diskover-web                   | `untagged`                                  |
+| `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
 | `is_dupe`            | Duplicate file                              | `false`                                     |
 
 **Note: All date fields are stored as UTC time in Elasticsearch. Kibana displays dates using your local timezone.**
