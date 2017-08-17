@@ -27,7 +27,7 @@ diskover creates the following fields:
 | `group`              | Group name                                  | `"staff"`                                   |
 | `hardlinks`          | Hardlink count                              | `1`                                         |
 | `inode`              | Inode number                                | `652490`                                    |
-| `filehash`           | MD5 hash of file                            | `3a6949b4b74846a482016d0779560327`          |
+| `filehash`           | MD5 hash of filesize/last_modified          | `3a6949b4b74846a482016d0779560327`          |
 | `tag`                | File tag for diskover-web                   | `untagged`                                  |
 | `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
 | `is_dupe`            | Duplicate file                              | `false`                                     |
@@ -36,4 +36,4 @@ diskover creates the following fields:
 
 ## Filehash
 
-In order to speed up crawl times, a md5 hash for each file is made from combining the strings `filename+filesize+last_modified` and hashing that string, rather than the contents of the file. This seems to be a fast high-level way to create a hash of the file. **You should run the md5 command on the files to compare their hashes before you delete the dupes**.
+In order to speed up crawl times, a MD5 hash for each file is made from combining the strings `filesize+last_modified` and hashing that string, rather than the contents of the file. This is the first pass of three pass detection that diskover uses for finding [duplicate files](https://github.com/shirosaidev/diskover/wiki/Duplicate-files).
