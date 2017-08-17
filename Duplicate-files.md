@@ -1,4 +1,4 @@
-To find duplicate files in an existing index, run `diskover.py` using the `--tagdupes` flag.
+To find duplicate files in an existing index, run `diskover.py -i <INDEX> --tagdupes`.
 
 Files which have same [filehash](https://github.com/shirosaidev/diskover/wiki/Elasticsearch#filehash) will have their first and last few bytes compared and also MD5 sum comparison to verify if actual duplicate file. If there are duplicates, the files will have their `is_dupe` field set to `true`. Default for new crawls sets `is_dupe` to `false`.
 
