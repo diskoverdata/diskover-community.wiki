@@ -37,3 +37,6 @@ diskover creates the following fields:
 ## Filehash
 
 In order to speed up crawl times, a MD5 hash for each file is made from combining the strings `filesize+last_modified` and hashing that string, rather than the contents of the file. This is the first pass of three pass detection that diskover uses for finding [duplicate files](https://github.com/shirosaidev/diskover/wiki/Duplicate-files).
+
+## Delete all diskover indices
+`curl -XDELETE ‘http://localhost:9200/diskover-*?pretty'`
