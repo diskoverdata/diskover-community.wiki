@@ -39,4 +39,7 @@ diskover creates the following fields:
 In order to speed up crawl times, a MD5 hash for each file is made from combining the strings `filesize+last_modified` and hashing that string, rather than the contents of the file. This is the first pass of three pass detection that diskover uses for finding [duplicate files](https://github.com/shirosaidev/diskover/wiki/Duplicate-files).
 
 ## Delete all diskover indices
+
+In case you want to start over and delete all diskover data in Elasticsearch, you can run the below command and it will remove all indices.
+
 `curl -XDELETE 'http://localhost:9200/diskover-*?pretty'`
