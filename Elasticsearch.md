@@ -38,12 +38,11 @@ diskover creates the following fields for 'directory' doc type:
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `path`               | Path of directory (keyword)                 | `"/tmp/dir1/dir2"`                          |
-| `path.tree`          | Path of directory (text)                    | `"/tmp/dir1/dir2"`
-|
-| `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                       |
-| `last_access`        | Last access date                            | `2017-05-04T06:03:34`                       |
-| `last_change`        | Last change date                            | `2017-04-20T05:21:49`                      |                              |
-| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12`                                  |
+| `path.tree`          | Path of directory (text)                    | `"/tmp/dir1/dir2"`                          |
+| `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                          |
+| `last_access`        | Last access date                            | `2017-05-04T06:03:34`                          |
+| `last_change`        | Last change date                            | `2017-04-20T05:21:49`                          |
+| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12`                          |
 
 **Note: All date fields are stored as UTC time in Elasticsearch. Kibana displays dates using your local timezone.**
 
