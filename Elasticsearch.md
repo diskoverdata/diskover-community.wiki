@@ -6,7 +6,9 @@ If you are doing crawls every week for example, you could name the indices disko
 
 ## Append data to existing index
 
-If you are running concurrent `diskover.py` processes you will need to use the `-n or --nodelete` cli argument to append data to an existing index. See above diagram for example.
+If you are running concurrent `diskover.py` processes you will need to use the `-n or --nodelete` cli argument to append data to an existing index. See below diagram for example of running multiple diskover processes and adding to single index.
+
+![diskover-diagram](diskover/docs/diskover-diagram.png)
 
 ## Generated fields
 
