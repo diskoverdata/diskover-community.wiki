@@ -1,6 +1,6 @@
 ## Speeding up crawl times
 
-diskover **skips empty directories and empty files** and will **only index files >= `modified time` and >= `minimum file size`** from the command line options. Excluding certain files/directories will help speed up crawl times as well. **Running with verbose logging will increase crawl times**.
+diskover **skips empty files** and will **only index files >= `modified time` and >= `minimum file size`** from the command line options. Directories which have not been modified >= `modified time` will also not be crawled or indexed. Excluding certain files/directories will help speed up crawl times as well. **Running with verbose logging will increase crawl times**.
 
 For example, if you wanted to find and index files that are >= 10 MB that have been modified >= 180 days ago, you could run diskover with:
 
@@ -15,22 +15,16 @@ You could also speed up the crawl by running multiple `diskover.py` processes an
 
 ## Benchmarks
 
-Here are some benchmarks running on my Macbook Pro, this includes time to crawl my local filesystem and index in Elasticsearch (in seconds) using the default of 2 threads and single `diskover.py` running.
+Here is a benchmark (9/24/2017) running on my Macbook Pro, this includes time to crawl my local filesystem (SSD) and index in Elasticsearch (in seconds) using the default of 4 threads and single `diskover.py` running.
 
 ```
-Directories Crawled: 10001
-Files Indexed: 10000
-Elapsed time: 16.2423961163
-
-Directories Crawled: 100001
-Files Indexed: 100000
-Elapsed time: 167.5496099
+ Directories: 10360 / Skipped: 73
+ Files: 49149 (51.66 GB) / Skipped: 19007 (4.74 GB)
+ Elapsed time: 0h:00m:19s
 ```
 
-Here is a benchmark running on EMC Isilon storage (20 threads).
+Here is a benchmark running on EMC Isilon storage (20 threads) over NFS.
 
 ```
-Directories Crawled: 8768555
-Files Indexed: 1542891
-Elapsed time: 27800.2159569
+Coming soon
 ```
