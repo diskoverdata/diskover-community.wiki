@@ -8,16 +8,16 @@ Lines beginning with `;` are comments and ignored by diskover.
 
 ```
 [excluded_dirs]
-; directories you want to exclude from crawl
-dirs = .snapshot,DO_NOT_DELETE,Databases
+; directory names and absolute paths you want to exclude from crawl, case-sensitive, can include wildcard (.*)
+dirs = .snapshot,.*
 
 [excluded_files]
-; files you want to exclude from crawl
-files = Thumbs.db,.DS_Store,._.DS_Store,.localized,desktop.ini
+; files you want to exclude from crawl, case-sensitive, can include wildcards (.*, *.doc or NULLEXT for files with no extension)
+files = .*,NULLEXT,Thumbs.db,.DS_Store,._.DS_Store,.localized,desktop.ini
 
 [elasticsearch]
 ; uncomment the below three lines if you are using AWS ES
-;aws = True
+;aws = False
 ;host = search-diskover-es-cluster-eg3yztrvzb6qucroyyjk2vokza.ap-northeast-1.es.amazonaws.com
 ;port = 443
 ; below two lines are for local ES, comment out if you are using AWS ES
@@ -28,4 +28,8 @@ port = 9200
 ;password = changeme
 ; index name for ES, cli arg overwrites this
 indexname = diskover-2017.04.22
+
+[gource]
+; should be set to same in diskover-gource.sh
+maxfilelag = 0.1
 ```
