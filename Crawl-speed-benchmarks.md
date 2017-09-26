@@ -23,8 +23,10 @@ Here is a benchmark (9/24/2017) running on my Macbook Pro, this includes time to
  Elapsed time: 0h:00m:19s
 ```
 
-Here is a benchmark running on EMC Isilon storage (20 threads) over NFS.
+Here is a benchmark (9/26/2017) running on EMC Isilon storage (4 threads) over NFS. (8 - S200's and 3 - X400's all with 10Gig on the Frontend . This was run off a VM off an ESXI host with 1gig network card 4 VCPU's  8GB RAM)
 
 ```
-Coming soon
+Directories: 902796 / Skipped: 1918
+Files: 5421724 (57.17 TB) / Skipped: 44023 (690.32 MB)
+Elapsed time: 2h:37m:01s
 ```
