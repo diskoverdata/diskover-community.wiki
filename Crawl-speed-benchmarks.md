@@ -9,7 +9,7 @@ $ cd /path/you/want/to/crawl
 $ sudo python /path/to/diskover.py -m 180 -s 10
 ```
 
-You could also speed up the crawl by running multiple `diskover.py` processes and bulk loading into the same `diskover-<name>` index in Elasticsearch. Below is a diagram showing this example.
+You could also speed up the crawl by running multiple `diskover.py` processes (different machines) and bulk loading into the same `diskover-<name>` index in Elasticsearch. Below is a diagram showing this example.
 
 ![diskover-diagram](https://github.com/shirosaidev/diskover/blob/master/docs/diskover-diagram.png?raw=True)
 
