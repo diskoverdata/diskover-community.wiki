@@ -1,7 +1,7 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m MTIME] [-s MINSIZE] [-t THREADS]
-                   [-i INDEX] [-n] [--tagdupes] [--gourcert] [--gourcemt]
-                   [--nice] [-q] [--verbose] [--debug] [-v]
+                   [-i INDEX] [-n] [--tagdupes] [-f FILE] [--gourcert]
+                   [--gourcemt] [--nice] [-q] [--verbose] [--debug] [-v]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -17,6 +17,7 @@ optional arguments:
                         Elasticsearch index name (default: from config)
   -n, --nodelete        Add data to existing index (default: overwrite index)
   --tagdupes            Tags duplicate files (default: don't tag)
+  -f FILE, --file FILE  Index single file
   --gourcert            Get realtime crawl data from ES for gource
   --gourcemt            Get file mtime data from ES for gource
   --nice                Runs in nice mode (less cpu/disk io)
