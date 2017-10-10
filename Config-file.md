@@ -7,13 +7,11 @@ Elasticsearch hostname (endpoint), port and index name are also set here. If you
 Lines beginning with `;` are comments and ignored by diskover.
 
 ```
-[excluded_dirs]
+[excludes]
 ; directory names and absolute paths you want to exclude from crawl, case-sensitive, can include wildcard (.*)
-dirs = .snapshot,.*
-
-[excluded_files]
+dirs = .*,.snapshot,.Snapshot
 ; files you want to exclude from crawl, case-sensitive, can include wildcards (.*, *.doc or NULLEXT for files with no extension)
-files = .*,NULLEXT,Thumbs.db,.DS_Store,._.DS_Store,.localized,desktop.ini
+files = .*,Thumbs.db,.DS_Store,._.DS_Store,.localized,desktop.ini
 
 [elasticsearch]
 ; uncomment the below three lines if you are using AWS ES
@@ -28,6 +26,17 @@ port = 9200
 ;password = changeme
 ; index name for ES, cli arg overwrites this
 indexname = diskover-2017.04.22
+; timeout for connection to ES (default is 10)
+timeout = 30
+
+[socketlistener]
+; hostname and port (UDP) for socket listener for remote commands
+host = localhost
+port = 9999
+; path to diskover.py (default is ./diskover.py)
+diskoverpath = ./diskover.py
+; path to python executable (default is python)
+pythonpath = python
 
 [gource]
 ; should be set to same in diskover-gource.sh
