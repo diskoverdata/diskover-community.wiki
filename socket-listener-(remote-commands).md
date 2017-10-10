@@ -4,3 +4,23 @@ diskover can act as a socket listener server and will listen by default on port 
 
 ### start socket listener
 `$ python diskover.py -l`
+
+### socket command examples
+
+nc (netcat) example:
+`echo -n '{"action": "tagdupes"}' | nc -u 127.0.0.1 9999`
+
+tag duplicate files in index:
+`{"action": "tagdupes", "index": "diskover-2017.04.22"}`
+
+crawl directory and save to index:
+`{"action": "crawl", "path": "/Users/cp", "index": "diskover-2017.10.06"}`
+
+crawl directory (recursive) using 8 threads and save to default index:
+`{"action": "crawl", "path": "/Users/cp/Downloads", "threads": 8}`
+
+reindex (freshen) directory and update default index:
+`{"action": "reindex", "path": "/Users/cp/Downloads"}`
+
+reindex (freshen) directory and all subdirs and update default index:
+`{"action": "reindex", "path": "/Users/cp/Documents", "recursive": "true"}`
