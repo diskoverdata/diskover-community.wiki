@@ -4,6 +4,8 @@ Here you can exclude any directories and files you don't want to index separated
 
 Elasticsearch hostname (endpoint), port and index name are also set here. If you are using AWS ES, set `aws = True` and `port = 443` and set the host to the endpoint in your AWS ES console. If you are running Elasticsearch on your localhost or lan, comment out or set `aws = False` and the default port is `9200`. **If you installed Elasticsearch X-Pack, uncomment and set user/password for http-auth**.
 
+The `readsize` option under `dupescheck` section is for adjusting the amount of bytes to read in at a time when md5 sum checking (to avoid loading whole file into memory). Adjust this depending on the size of the files being checked. 65536 bytes (64KB) is the default.
+
 Lines beginning with `;` are comments and ignored by diskover.
 
 ```
