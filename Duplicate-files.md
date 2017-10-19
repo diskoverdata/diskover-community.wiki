@@ -2,7 +2,7 @@ To find duplicate files in an existing index, run `diskover.py -i <INDEX> --tagd
 
 Files which have same [filehash](https://github.com/shirosaidev/diskover/wiki/Elasticsearch#filehash) will have their first and last few bytes compared and also MD5 sum comparison to verify if actual duplicate file. If there are duplicates, the files will have their `is_dupe` field set to `true`. Default for new crawls sets `is_dupe` to `false`. You can also set minimum file size (MB) using `-s` or `--minsize`. Number of threads can be adjusted using `-t` or `--threads`.
 
-In the config file there is a `readsize` option under `dupescheck` section for adjusting the amount of bytes to read in at a time (to not load while file into memory). Adjust this depending on the size of the files being md5 sum checked. 65536 bytes (64KB) is the default.
+In the config file there is a `readsize` option under `dupescheck` section for adjusting the amount of bytes to read in at a time (to avoid loading whole file into memory). Adjust this depending on the size of the files being md5 sum checked. 65536 bytes (64KB) is the default.
 
 Kibana dupes dashboard
 ![kibana-screenshot](https://github.com/shirosaidev/diskover/blob/master/docs/kibana-dashboard-dupes-screenshot.png?raw=True)
