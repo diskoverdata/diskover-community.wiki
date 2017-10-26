@@ -25,6 +25,7 @@ optional arguments:
   --gourcert            Get realtime crawl data from ES for gource
   --gourcemt            Get file mtime data from ES for gource
   --maxdepth MAXDEPTH   Maximum directory depth to crawl (default: unlimited)
+  -b, --breadthfirst    Breadthfirst crawl (default: depthfirst)
   --nice                Runs in nice mode (less cpu/disk io)
   -q, --quiet           Runs with no output
   --progress            Only output progress (json)
