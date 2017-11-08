@@ -4,6 +4,8 @@ diskover plugins are located in the `plugins/` directory. To create a new plugin
 
 Two functions named `add_mappings` and `add_meta` are required in the plugin. See below for example.
 
+To list all plugins, run `diskover.py --listplugins`.
+
 Example plugin:
 
 ```
