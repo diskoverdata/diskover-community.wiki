@@ -31,5 +31,6 @@ optional arguments:
   --progress            Only output progress (json)
   --verbose             Increase output verbosity
   --debug               Debug message output
+  --listplugins         List plugins
   -v, --version         Prints version and exits
 ```
