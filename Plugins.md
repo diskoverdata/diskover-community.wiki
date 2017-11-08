@@ -1,4 +1,4 @@
-# Creating Plugin for diskover
+# Creating Plugins for diskover
 
 diskover plugins are located in the `plugins/` directory. To create a new plugin, create a new directory in plugins with the name of the plugin you want to create. Example `md5sum`. In this directory, create a file called `__init__.py` which contains the python code for the plugin.
 
