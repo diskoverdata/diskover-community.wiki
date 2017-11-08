@@ -1,8 +1,9 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m MTIME] [-s MINSIZE] [-t THREADS]
                    [-i INDEX] [-n] [-r] [-R] [--tagdupes] [-f FILE] [-l]
-                   [--gourcert] [--gourcemt] [--maxdepth MAXDEPTH] [--nice]
-                   [-q] [--progress] [--verbose] [--debug] [-v]
+                   [--gourcert] [--gourcemt] [--maxdepth MAXDEPTH] [-b]
+                   [--nice] [-q] [--progress] [--verbose] [--debug]
+                   [--listplugins] [-v]
 
 optional arguments:
   -h, --help            show this help message and exit
