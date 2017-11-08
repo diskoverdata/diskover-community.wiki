@@ -1,0 +1,54 @@
+# Creating Plugin for diskover
+
+diskover plugins are located in the `plugins/` directory. To create a new plugin, create a new directory in plugins with the name of the plugin you want to create. Example `md5sum`. In this directory, create a file called `__init__.py` which contains the python code for the plugin.
+
+`add_mappings` and `add_meta` functions are required in the plugin. See below for example.
+
+Example plugin:
+
+```
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""diskover md5 checksum plugin - This is an example plugin
+for diskover file system crawler. It adds extra
+meta data (md5 checksum of each file) to diskover index.
+See README.md or https://github.com/shirosaidev/diskover
+for more information.
+"""
+
+import subprocess
+
+
+def get_md5(file_path):
+    """Returns a string with md5 checksum of file
+    using subprocess and md5 command
+    """
+    md5 = "/sbin/md5"
+    cmd = [md5, '-q', file_path]
+    output = subprocess.Popen(cmd, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE).communicate()[0]
+    for line in output.splitlines():
+        checksum = line
+    return checksum
+
+
+def add_mappings():
+    """Returns a dict with additional es mappings"""
+    mappings = {
+        "file": {
+            "properties": {
+                "md5_checksum": {
+                    "type": "keyword"
+                }
+            }
+        }
+    }
+    return mappings
+
+
+def add_meta(file_path):
+    """Returns a dict with additional file meta data"""
+    md5 = get_md5(file_path)
+    meta = {"md5_checksum": md5}
+    return meta
+```
