@@ -55,4 +55,4 @@ def add_meta(file_path):
     return meta
 ```
 
-_** This is just an example plugin, it is far more efficient to run diskover.py --tagdupes after a crawl has ran to find duplicate files based on md5 checksums. **_
+** **This is just an example plugin, it is far more efficient to run diskover.py --tagdupes after a crawl has ran to find duplicate files based on md5 checksums.** **
