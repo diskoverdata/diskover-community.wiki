@@ -34,17 +34,13 @@ def get_md5(file_path):
     return checksum
 
 
-def add_mappings():
+def add_mappings(mappings):
     """Returns a dict with additional es mappings"""
-    mappings = {
-        "file": {
-            "properties": {
-                "md5_checksum": {
-                    "type": "keyword"
-                }
-            }
+    mappings['mappings']['file']['properties'].update({
+        'md5_checksum': {
+            'type': "keyword"
         }
-    }
+    })
     return mappings
 
 
