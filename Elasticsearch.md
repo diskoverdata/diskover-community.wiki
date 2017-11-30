@@ -41,8 +41,8 @@ diskover creates the following fields for 'directory' doc type:
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `filename`           | Name of directory (keyword)                 | `"dir2"`                                 |
 | `filesize`           | File size                                   | `--`                                     |
-| `path_parent  `      | Path of directory (keyword)                 | `"/tmp/dir1"`                            |
-| `path_parent.tree`   | Path of directory (text)                    | `"/tmp/dir1"`                            |
+| `path_parent  `      | Parent path of directory (keyword)          | `"/tmp/dir1"`                            |
+| `path_parent.tree`   | Parent path of directory (text)             | `"/tmp/dir1"`                            |
 | `owner`              | Owner name                                  | `"cpark"`                                   |
 | `group`              | Group name                                  | `"staff"`                                   |
 | `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                          |
