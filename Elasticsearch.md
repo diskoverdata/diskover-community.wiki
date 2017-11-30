@@ -20,7 +20,7 @@ diskover creates the following fields for 'file' doc type:
 | `last_access`        | Last access date                            | `2017-05-04T06:03:34`                       |
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                      |
 | `indexing_thread`    | Indexing thread for Gource                  | `0`                                         |
-| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12`                                  |
+| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.000`                                  |
 | `filesize`           | File size in bytes                          | `50502536`                                  |
 | `filename`           | Original file name                          | `"mypic.png"`                               |
 | `extension`          | Original file name extension                | `"png"`                                     |
@@ -40,6 +40,7 @@ diskover creates the following fields for 'directory' doc type:
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `filename`           | Name of directory (keyword)                 | `"dir2"`                                 |
+| `filesize`           | File size                                   | `--`                                     |
 | `path_parent  `      | Path of directory (keyword)                 | `"/tmp/dir1"`                            |
 | `path_parent.tree`   | Path of directory (text)                    | `"/tmp/dir1"`                            |
 | `owner`              | Owner name                                  | `"cpark"`                                   |
@@ -49,7 +50,7 @@ diskover creates the following fields for 'directory' doc type:
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                          |
 | `tag`                | File tag for diskover-web                   | `untagged`                                  |
 | `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
-| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12`                          |
+| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.000`                          |
 
 **Note: All date fields are stored as UTC time in Elasticsearch. Kibana displays dates using your local timezone.**
 
