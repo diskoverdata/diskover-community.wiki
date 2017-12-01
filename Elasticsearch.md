@@ -61,7 +61,7 @@ diskover creates the following fields for 'diskspace' doc type:
 | `used`               | Used disk space of path                     | `106067390464`                                    |
 | `free`               | Free disk space of path                     | `14070128640`                                    |
 | `available`          | Available disk space of path                | `13807984640`                                   |
-| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.000`                          |
+| `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`                          |
 
 diskover creates the following fields for 'crawlstat_start' and 'crawlstat_stop' doc types:
 
