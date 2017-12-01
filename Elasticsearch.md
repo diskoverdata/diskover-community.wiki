@@ -20,7 +20,7 @@ diskover creates the following fields for 'file' doc type:
 | `last_access`        | Last access date                            | `2017-05-04T06:03:34`                       |
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                      |
 | `indexing_thread`    | Indexing thread for Gource                  | `0`                                         |
-| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.000`                                  |
+| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`                                  |
 | `filesize`           | File size in bytes                          | `50502536`                                  |
 | `filename`           | Original file name                          | `"mypic.png"`                               |
 | `extension`          | Original file name extension                | `"png"`                                     |
@@ -50,7 +50,28 @@ diskover creates the following fields for 'directory' doc type:
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                          |
 | `tag`                | File tag for diskover-web                   | `untagged`                                  |
 | `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
+| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`                          |
+
+diskover creates the following fields for 'diskspace' doc type:
+
+|         Field        |                Description                  |                    Example                  |
+|----------------------|---------------------------------------------|---------------------------------------------|
+| `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                                 |
+| `total`              | Total disk space of path                    | `120137519104`                                     |
+| `used`               | Used disk space of path                     | `106067390464`                                    |
+| `free`               | Free disk space of path                     | `14070128640`                                    |
+| `available`          | Available disk space of path                | `13807984640`                                   |
 | `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.000`                          |
+
+diskover creates the following fields for 'crawlstat_start' and 'crawlstat_stop' doc types:
+
+|         Field        |                Description                  |                    Example                  |
+|----------------------|---------------------------------------------|---------------------------------------------|
+| `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                                 |
+| `start_time`         | Time crawl started                          | `2017-11-30T08:38:24.199294`                                     |
+| `stop_time`          | Time crawl stopped                          | `2017-11-30T08:39:50.738997`                                     |
+| `elapsed_time`       | Elapsed time of crawl (seconds)             | `86.53970193862915`                                     |
+| `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`                          |
 
 **Note: All date fields are stored as UTC time in Elasticsearch. Kibana displays dates using your local timezone.**
 
