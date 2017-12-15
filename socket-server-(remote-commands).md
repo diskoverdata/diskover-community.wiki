@@ -3,10 +3,10 @@ diskover includes a socket server and will listen by default on port 9999 TCP fo
 ## How to use
 
 ### start socket listener
-`$ python diskover.py -l`
+`$ sudo python diskover.py -l`
 
 ### start socket listener in debug mode
-`$ python diskover.py -l --debug`
+`$ sudo python diskover.py -l --debug`
 
 ### socket command examples
 
