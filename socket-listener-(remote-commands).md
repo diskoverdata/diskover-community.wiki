@@ -1,4 +1,4 @@
-diskover can act as a socket listener server and will listen by default on port 9999 TCP for remote commands (json). Settings can be changed in the diskover.cfg file. diskover-web uses this socket server for sending/receiving messages from diskover.
+diskover includes a socket server and will listen by default on port 9999 TCP for remote commands (json). Settings can be changed in the diskover.cfg file. diskover-web uses this socket server for sending/receiving messages from diskover.
 
 ## How to use
 
