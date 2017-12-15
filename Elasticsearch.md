@@ -40,7 +40,7 @@ diskover creates the following fields for 'directory' doc type:
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `filename`           | Name of directory (keyword)                 | `"dir2"`                                 |
-| `filesize`           | File size                                   | `39247234`                                      |
+| `filesize`           | File size (du) of directory                 | `39247234`                                      |
 | `items`              | Number of files in directory                | `498`                                      |
 | `path_parent  `      | Parent path of directory (keyword)          | `"/tmp/dir1"`                            |
 | `path_parent.tree`   | Parent path of directory (text)             | `"/tmp/dir1"`                            |
