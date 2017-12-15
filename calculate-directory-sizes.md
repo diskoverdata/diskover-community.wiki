@@ -1,3 +1,3 @@
-To calculate directory sizes in an existing index, run
+To calculate directory sizes/items in an existing index and update the directory docs, run
 
 `sudo python diskover.py -i diskover-2017.12.14 -S`
