@@ -3,7 +3,7 @@ diskover includes a "crawl-bot" that will scan for directory changes (mtime) in 
 ## How to use
 
 ### start crawl-bot
-`$ python diskover.py -B`
+`$ python diskover.py -i diskover-2017.12.14 -B`
 
 ### start crawl-bot and update directory sizes when changes detected
-`$ python diskover.py -B -S`
+`$ python diskover.py -i diskover-2017.12.14 -B -S`
