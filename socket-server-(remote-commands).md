@@ -5,6 +5,9 @@ diskover includes a socket server and will listen by default on port 9999 TCP fo
 ### start socket listener
 `$ python diskover.py -l`
 
+### start socket listener in debug mode
+`$ python diskover.py -l --debug`
+
 ### socket command examples
 
 nc (netcat) example:
