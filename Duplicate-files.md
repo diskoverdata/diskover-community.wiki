@@ -1,4 +1,4 @@
-To find duplicate files in an existing index, run 
+To find duplicate files in an existing index (after crawl finishes), run:
 
 `sudo python diskover.py -i <INDEX> --tagdupes`.
 
