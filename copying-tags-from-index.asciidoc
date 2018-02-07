@@ -2,4 +2,4 @@ To copy tags from an existing index (index after -C) to a new index (index after
 
 sudo python diskover.py -i diskover-2017.12.30 -C diskover-2017.12.15
 
-** This will remove any existing tags in the destination index. **
+*** This will remove any existing tags in the destination index. ***
