@@ -1,8 +1,8 @@
 ```
 usage: diskover.py [-h] [-d PATH] [-m DAYS] [-s BYTES] [-t THREADS] [-i INDEX]
                    [-n] [-b] [-M MAXDEPTH] [-r] [-R] [-f FILE] [-D] [-S [DIR]]
-                   [-B] [-l] [--gourcert] [--gourcemt] [--nice] [-q] [-v]
-                   [--debug] [--progress] [--listplugins] [-V]
+                   [-C INDEX2] [-B] [-l] [--gourcert] [--gourcemt] [--nice]
+                   [-q] [-v] [--debug] [--progress] [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -26,6 +26,8 @@ optional arguments:
   -D, --tagdupes        Tag duplicate files in existing index
   -S [DIR], --dirsize [DIR]
                         Calculate size (du) of dir or all in existing index
+  -C INDEX2, --copytags INDEX2
+                        Copy tags from index2 to index
   -B, --crawlbot        Starts up crawl bot to scan for dir changes in index
   -l, --listen          Open socket and listen for remote commands
   --gourcert            Get realtime crawl data from ES for gource
