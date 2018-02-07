@@ -1,5 +1,9 @@
-To copy tags from an existing index (index after -C) to a new index (index after -i) run
+To copy tags from one index to another, run
 
 `sudo python diskover.py -i diskover-2017.12.30 -C diskover-2017.12.15`
+
+-i destindex
+
+-C srcindex
 
 *This will remove any existing tags in the destination index.*
