@@ -2,7 +2,7 @@
 
 diskover plugins are located in the `plugins/` directory. To create a new plugin, create a new directory in plugins with the name of the plugin you want to create. Example `md5sum`. In this directory, create a file called `__init__.py` which contains the python code for the plugin.
 
-Two functions named `add_mappings` and `add_meta` are required in the plugin. See below for example. add_meta can only contain file or directory mapping so you will need to write a separate plugin for files and directory doctype.
+Two functions named `add_mappings` and `add_meta` are required in the plugin. See below for example. `add_meta` **can only contain file or directory mapping** so you will need to write a **separate plugin for files and directory doctype**.
 
 To list all plugins, run `diskover.py --listplugins`.
 
