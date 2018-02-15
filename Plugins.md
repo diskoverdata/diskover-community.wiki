@@ -113,4 +113,4 @@ def add_meta(file_path):
 
 ## Note
 
-** **This is just an example plugin, it is more efficient to use python to get directory permissions, etc rather than using subprocess** **
+** **This is just an example plugin, it is more efficient and faster to crawl when using python libraries/modules to get directory permissions, etc rather than using subprocess** **
