@@ -72,8 +72,9 @@ Example plugin for directories:
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """diskover unix permissions plugin - This is an example plugin
-for diskover file system crawler. It grabs unix permissions for
-directories and adds to to diskover index.
+for diskover file system crawler. It grabs unix standard and
+extended permissions (ACL) for directories and adds to
+to diskover index.
 See README.md or https://github.com/shirosaidev/diskover
 for more information.
 """
@@ -86,11 +87,22 @@ def get_unix_perms(file_path):
     using subprocess and ls command
     """
     ls = "/bin/ls"
-    cmd = [ls, '-ld', file_path]
+    cmd = [ls, '-edl', file_path]
     output = subprocess.Popen(cmd, stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE).communicate()[0]
+    linenum = 1
+    unixperms_arr = []
     for line in output.splitlines():
-        unixperms = line.split()[0]
+        if linenum == 1:
+            unixperms_arr.append(line.split()[0])
+        elif linenum == 2:
+            unixperms_arr.append(line)
+        else:
+            pass
+        linenum += 1
+    unixperms = ''
+    for perm in unixperms_arr:
+        unixperms += perm
     return unixperms
 
 
