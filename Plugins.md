@@ -6,7 +6,7 @@ Two functions named `add_mappings` and `add_meta` are required in the plugin. Se
 
 To list all plugins, run `diskover.py --listplugins`.
 
-Example plugin:
+Example plugin for files:
 
 ```
 #!/usr/bin/env python
@@ -51,6 +51,11 @@ def add_meta(file_path):
     return meta
 ```
 
+## Note
+
+** **This is just an example plugin, it is far more efficient to run diskover.py --tagdupes after a crawl has ran to find duplicate files based on md5 checksums.** **
+
+
 ## Directories
 
 To create a plugin that will add additional meta data for directories, in add_mappings function change
@@ -61,6 +66,51 @@ to
 
 mappings['mappings']['directory']['properties']
 
+Example plugin for directories:
+
+```
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""diskover unix permissions plugin - This is an example plugin
+for diskover file system crawler. It grabs unix permissions for
+directories and adds to to diskover index.
+See README.md or https://github.com/shirosaidev/diskover
+for more information.
+"""
+
+import subprocess
+
+
+def get_unix_perms(file_path):
+    """Returns a string with unix permissions of directory
+    using subprocess and ls command
+    """
+    ls = "/bin/ls"
+    cmd = [ls, '-ld', file_path]
+    output = subprocess.Popen(cmd, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE).communicate()[0]
+    for line in output.splitlines():
+        unixperms = line.split()[0]
+    return unixperms
+
+
+def add_mappings(mappings):
+    """Returns a dict with additional es mappings"""
+    mappings['mappings']['directory']['properties'].update({
+        'unix_perms': {
+            'type': "keyword"
+        }
+    })
+    return mappings
+
+
+def add_meta(file_path):
+    """Returns a dict with additional directory meta data"""
+    unixperms = get_unix_perms(file_path)
+    meta = {"unix_perms": unixperms}
+    return meta
+```
+
 ## Note
 
-** **This is just an example plugin, it is far more efficient to run diskover.py --tagdupes after a crawl has ran to find duplicate files based on md5 checksums.** **
+** **This is just an example plugin, it is more efficient to use python to get directory permissions, etc rather than using subprocess** **
