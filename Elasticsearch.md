@@ -33,7 +33,7 @@ diskover creates the following fields for 'file' doc type:
 | `filehash`           | MD5 hash of filesize/last_modified          | `3a6949b4b74846a482016d0779560327`          |
 | `tag`                | File tag for diskover-web                   | `untagged`                                  |
 | `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
-| `is_dupe`            | Duplicate file                              | `false`                                     |
+| `dupe_md5`           | Duplicate file md5 sum                      | `13703a5daa54c30216101b069c58fc3a`                                     |
 
 diskover creates the following fields for 'directory' doc type:
 
