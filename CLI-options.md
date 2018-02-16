@@ -23,9 +23,11 @@ optional arguments:
   -r, --reindex         Reindex (freshen) directory (non-recursive)
   -R, --reindexrecurs   Reindex directory and all subdirs (recursive)
   -f FILE, --file FILE  Index single file
-  -D, --tagdupes        Tag duplicate files in existing index
+  -D, --finddupes       Find duplicate files in existing index and update
+                        their dupe_md5 field
   -S [DIR], --dirsize [DIR]
-                        Calculate size (du) of dir or all in existing index
+                        Calculate size of directories in existing index
+                        (default: all dirs)
   -C INDEX2, --copytags INDEX2
                         Copy tags from index2 to index
   -B, --crawlbot        Starts up crawl bot to scan for dir changes in index
