@@ -6,5 +6,8 @@ Files which have same [filehash](https://github.com/shirosaidev/diskover/wiki/El
 
 In the config file there is a `readsize` option under `dupescheck` section for adjusting the amount of bytes to read in at a time (to avoid loading whole file into memory). Adjust this depending on the size of the files being md5 sum checked. 65536 bytes (64KB) is the default.
 
+diskover-web dupes analytics
+![diskover-web dupes](https://github.com/shirosaidev/diskover-web/blob/master/docs/diskover-web-dupes-screenshot.png?raw=True)
+
 Kibana dupes dashboard
 ![kibana-screenshot](https://github.com/shirosaidev/diskover/blob/master/docs/kibana-dashboard-dupes-screenshot.png?raw=True)
