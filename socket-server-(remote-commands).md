@@ -12,7 +12,7 @@ diskover includes a socket server and will listen by default on port 9999 TCP fo
 
 nc (netcat) example:
 
-`echo -n '{"action": "tagdupes"}' | nc -u 127.0.0.1 9999`
+`echo -n '{"action": "tagdupes"}' | nc 127.0.0.1 9999`
 
 tag duplicate files in index:
 
