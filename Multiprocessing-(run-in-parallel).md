@@ -4,6 +4,8 @@ To run multiple diskover.py processes, diskover includes a helper shell script `
 
 To see a list of options runs `sh diskover-mp.sh -h`.
 
+Before running, open the file and edit paths section at top of file for your environment.
+
 ## How to use
 
 `$ sh diskover-mp.sh /path/to/crawl`
