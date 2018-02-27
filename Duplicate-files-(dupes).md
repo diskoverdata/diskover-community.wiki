@@ -1,6 +1,6 @@
 To find duplicate files in an existing index (after crawl finishes), run:
 
-`sudo python diskover.py -i <INDEX> --tagdupes`.
+`python diskover.py -i <INDEX> --tagdupes`.
 
 Files which have same [filehash](https://github.com/shirosaidev/diskover/wiki/Elasticsearch#filehash) will have their first and last few bytes compared and also MD5 sum comparison to verify if actual duplicate file. If they  are duplicates, the files will have their `dupe_md5` field set to their md5sum. Default for new crawls sets `dupe_md5` to "" (empty). You can also set minimum file size (MB) using `-s` or `--minsize`. Number of threads can be adjusted using `-t` or `--threads`.
 
