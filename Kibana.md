@@ -27,4 +27,4 @@ Here are some filter examples:
 * `extension:(cache OR tmp OR temp OR bak OR old)` filters for temp files
 * `extension:(7z OR deb OR gz OR pkg OR rar OR rpm OR tar OR zip OR zipx)` filters for compressed files
 * `filename:img*.dpx` filters for image sequence img001.dpx, img002.dpx, im003.dpx, etc.
-* `is_dupe:true` filters for duplicate files
+* `dupe_md5:(NOT "")` filters for duplicate files
