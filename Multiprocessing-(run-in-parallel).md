@@ -2,9 +2,9 @@
 
 To run multiple diskover.py processes, diskover includes a helper shell script `diskover-mp.sh` which will run parallel crawls (one for each directory in ROOTDIR).
 
-To see a list of options runs `sh diskover-mp.sh -h`.
+To see a list of options run `sh diskover-mp.sh -h`.
 
-Before running, open the file and edit paths section at top of file for your environment.
+**Before running, edit the file and adjust `paths` section at top of file for your environment.**
 
 ## How to use
 
