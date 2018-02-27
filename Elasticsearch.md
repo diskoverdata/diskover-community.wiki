@@ -74,11 +74,11 @@ diskover creates the following fields for 'crawlstat_start' and 'crawlstat_stop'
 | `elapsed_time`       | Elapsed time of crawl (seconds)             | `86.53970193862915`                                     |
 | `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`                          |
 
-**Note: All date fields are stored as UTC time in Elasticsearch. Kibana displays dates using your local timezone.**
+**Note: All date fields are stored as UTC time in Elasticsearch. diskover-web displays dates in UTC, Kibana displays dates using your local timezone.**
 
 ## Filehash
 
-In order to speed up crawl times, a MD5 hash for each file is made from combining the strings `filesize+last_modified` and hashing that string, rather than the contents of the file. This is the first pass of three pass detection that diskover uses for finding [duplicate files](https://github.com/shirosaidev/diskover/wiki/Duplicate-files-(dupes).
+In order to speed up crawl times, a MD5 hash for each file is made from combining the strings `filesize+last_modified` and hashing that string, rather than the contents of the file. This is the first pass of three pass detection that diskover uses for finding [duplicate files](https://github.com/shirosaidev/diskover/wiki/Duplicate-files-\(dupes\)).
 
 ## Delete all diskover indices
 
