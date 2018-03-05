@@ -1,8 +1,9 @@
 ```
-usage: diskover.py [-h] [-d PATH] [-m DAYS] [-s BYTES] [-t THREADS] [-i INDEX]
-                   [-n] [-b] [-M MAXDEPTH] [-r] [-R] [-f FILE] [-D] [-S [DIR]]
-                   [-C INDEX2] [-B] [-l] [--gourcert] [--gourcemt] [--nice]
-                   [-q] [-v] [--debug] [--progress] [--listplugins] [-V]
+usage: diskover.py [-h] [-d PATH] [-m DAYS] [-s BYTES] [-e] [-t THREADS]
+                   [-i INDEX] [-n] [-b] [-M MAXDEPTH] [-r] [-R] [-c] [-f FILE]
+                   [-D] [-C INDEX2] [-B] [-l] [--gourcert] [--gourcemt]
+                   [--nice] [-q] [-v] [--debug] [--progress] [--listplugins]
+                   [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -11,7 +12,8 @@ optional arguments:
   -m DAYS, --mtime DAYS
                         Minimum days ago for modified time (default: 0)
   -s BYTES, --minsize BYTES
-                        Minimum file size in Bytes (default: >0B)
+                        Minimum file size in Bytes (default: 1 Bytes)
+  -e, --indexemptydirs  Index empty directories (default: don't index)
   -t THREADS, --threads THREADS
                         Number of threads to use (default: 8)
   -i INDEX, --index INDEX
@@ -22,12 +24,10 @@ optional arguments:
                         Maximum directory depth to crawl (default: 100)
   -r, --reindex         Reindex (freshen) directory (non-recursive)
   -R, --reindexrecurs   Reindex directory and all subdirs (recursive)
+  -c, --calcrootdir     Calculate rootdir size/items (after parallel crawls)
   -f FILE, --file FILE  Index single file
   -D, --finddupes       Find duplicate files in existing index and update
                         their dupe_md5 field
-  -S [DIR], --dirsize [DIR]
-                        Calculate size of directories in existing index
-                        (default: all dirs)
   -C INDEX2, --copytags INDEX2
                         Copy tags from index2 to index
   -B, --crawlbot        Starts up crawl bot to scan for dir changes in index
