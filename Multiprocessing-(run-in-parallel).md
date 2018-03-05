@@ -11,3 +11,9 @@ To see a list of options run `sh diskover-mp.sh -h`.
 ## How to use
 
 `$ sh diskover-mp.sh /path/to/crawl`
+
+## Root directory size
+
+If running parallel crawls, you can calculate the rootdir's size and item counts after parallel crawls finish using the -c flag
+
+`python diskover.py -i diskover-indexname -c -d /path/to/rootdir`
