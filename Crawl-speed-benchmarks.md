@@ -2,16 +2,16 @@
 
 diskover **skips empty files** by default (unless -s 0 flag) and will **only index files >= `modified time` and >= `minimum file size`** from the command line options. Directories which have not been modified >= `modified time` will also not be crawled or indexed. Default is 0 mtime. Excluding certain files/directories will help speed up crawl times as well. **Running with verbose logging will increase crawl times**.
 
-**Excluding files and directories (for example .* files/directories) is another good way to reduce crawl times and index size.**
+**Excluding files and directories (for example .\* files/directories) is another good way to reduce crawl times and index size.**
 
-For example, if you wanted to find and index files that are >= 10 MB that have been modified >= 180 days ago, you could run diskover with:
+For example, if you wanted to find and index files that are >= 1 KB (1024 bytes) that have been modified >= 180 days ago, you could run diskover with:
 
 ```sh
 $ cd /path/you/want/to/crawl
-$ sudo python /path/to/diskover.py -m 180 -s 10
+$ sudo python /path/to/diskover.py -m 180 -s 1024
 ```
 
-You could also speed up the crawl by running multiple `diskover.py` processes (different machines) and bulk loading into the same `diskover-<name>` index in Elasticsearch. Below is a diagram showing this example.
+You could also speed up the crawl by running multiple `diskover.py` processes using the diskover-mp.sh shell script (which uses GNU parallel) or using GNU parallel with ssh to different machines and bulk loading into the same `diskover-<name>` index in Elasticsearch. Below is a diagram showing this example.
 
 ![diskover-diagram](https://github.com/shirosaidev/diskover/blob/master/docs/diskover-diagram.png?raw=True)
 
