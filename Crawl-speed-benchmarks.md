@@ -17,7 +17,7 @@ You could also speed up the crawl by running multiple `diskover.py` processes us
 
 ## Optimizing
 
-https://github.com/shirosaidev/diskover/wiki/Optimizing
+There are several optimizations you can make for faster crawl times See [optimizing](https://github.com/shirosaidev/diskover/wiki/Optimizing) page.
 
 ## Benchmarks
 
