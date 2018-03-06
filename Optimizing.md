@@ -1,12 +1,12 @@
 There are several things you can do to make sure diskover and diskover-web are running as fast as possible.
 
-1. You can optimize your index size using the diskover.cfg and adjusting the shards and replicas options. Default is 5 shards and 1 replica, but you could adjust based on your index size to get faster performance and small indices.
+1. You can optimize your index size using the diskover.cfg and adjusting the shards and replicas options. Default is 5 shards and 1 replica, but you could adjust based on number of nodes and your index size to get faster performance and smaller indices. You might want to lower the number of replicas and shards since there is no upside of having them on a 1 node setup. This way you save on memory and cpu by not doing unneccessary work.
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/overallocation.html
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/replica-shards.html
 
-2. Setting the Java heap (memory) size for Elasticsearch will also help out with diskover and diskover-web.
+2. Increasing the Java heap (memory) size if you have a lot of memory for Elasticsearch will also help out with diskover and diskover-web. Half of your memory up to 30GB could help.
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html
 
