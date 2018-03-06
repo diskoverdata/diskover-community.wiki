@@ -15,6 +15,10 @@ You could also speed up the crawl by running multiple `diskover.py` processes us
 
 ![diskover-diagram](https://github.com/shirosaidev/diskover/blob/master/docs/diskover-diagram.png?raw=True)
 
+## Optimizing
+
+https://github.com/shirosaidev/diskover/wiki/Optimizing
+
 ## Benchmarks
 
 Here is a benchmark (9/24/2017) running on my Macbook Pro, this includes time to crawl my local filesystem (SSD) and index in Elasticsearch (in seconds) using the default of 4 threads and single `diskover.py` running.
