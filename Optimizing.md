@@ -22,3 +22,5 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/bulk.html
 
 
 5. Setting max ES connections in diskover.cfg. Increase this if crawling using a lot of cores to increase the amount of connections left open to ES while crawling.
+
+6. Distributing the crawl to multiple computers can also significantly reduce crawling times if indexing a very large storage server. GNU parallel can help with this to distribute crawls over ssh. In the diskover root directory is diskover-mp.sh, a shell script to help run multi-proc parallel jobs on a single machine. A separate crawl is performed for each sub directory (maxdepth 1) under the -d rootdir directory.
