@@ -16,7 +16,7 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html
 https://www.elastic.co/guide/en/elasticsearch/guide/current/bulk.html
 
 
-4. Mount options can also help performance of crawls, here are a few to try for optimizing for read only nfs:
+4. Mount options can also help performance of crawls, here are a few to try for optimizing for read only nfs. Since we are running on local network and just grabbing meta we can use udp and keep the read sizes low to reduce overhead.
 
 `-o ro,udp,proto=udp,noatime,nodiratime,rsize=1024,dsize=1024,vers=3,rdirplus,nosuid,nodev`
 
