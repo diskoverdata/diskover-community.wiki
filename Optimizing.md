@@ -7,6 +7,7 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/overallocation.html
 https://www.elastic.co/guide/en/elasticsearch/guide/current/replica-shards.html
 
 2. Setting the Java heap (memory) size for Elasticsearch will also help out with diskover and diskover-web.
+
 https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html
 
 
@@ -18,3 +19,6 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/bulk.html
 4. Mount options can also help performance of crawls, here are a few to try for optimizing for read only nfs:
 
 `-o ro,udp,proto=udp,noatime,nodiratime,rsize=1024,dsize=1024,vers=3,rdirplus,nosuid,nodev`
+
+
+5. Setting max ES connections in diskover.cfg. Increase this if crawling using a lot of cores to increase the amount of connections left open to ES while crawling.
