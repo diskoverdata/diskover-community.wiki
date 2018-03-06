@@ -1,14 +1,20 @@
 There are several things you can do to make sure diskover and diskover-web are running as fast as possible.
 
 1. You can optimize your index size using the diskover.cfg and adjusting the shards and replicas options. Default is 5 shards and 1 replica, but you could adjust based on your index size to get faster performance and small indices.
+
 https://www.elastic.co/guide/en/elasticsearch/guide/current/overallocation.html
+
 https://www.elastic.co/guide/en/elasticsearch/guide/current/replica-shards.html
 
 2. Setting the Java heap (memory) size for Elasticsearch will also help out with diskover and diskover-web.
 https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html
 
+
 3. Setting Elasticsearch bulk size for your environment in the diskover.cfg. When crawling diskover uses this to determine how large it should allow it's file/directory meta lists before bulk indexing to Elasticsearch and emptying the lists.
+
 https://www.elastic.co/guide/en/elasticsearch/guide/current/bulk.html
 
+
 4. Mount options can also help performance of crawls, here are a few to try for optimizing for read only nfs:
--o ro,udp,proto=udp,noatime,nodiratime,rsize=1024,dsize=1024,vers=3,rdirplus,nosuid,nodev
+
+`-o ro,udp,proto=udp,noatime,nodiratime,rsize=1024,dsize=1024,vers=3,rdirplus,nosuid,nodev`
