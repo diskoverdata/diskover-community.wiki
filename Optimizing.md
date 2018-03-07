@@ -6,9 +6,15 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/overallocation.html
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/replica-shards.html
 
+
 * Increasing the Java heap (memory) size if you have a lot of memory for Elasticsearch will also help out with diskover and diskover-web. Half of your memory up to 30GB could help.
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html
+
+
+* Adjust es disk settings for faster indexing performance
+
+https://www.elastic.co/guide/en/elasticsearch/guide/current/indexing-performance.html
 
 
 * Setting Elasticsearch bulk size for your environment in the diskover.cfg. When crawling diskover uses this to determine how large it should allow it's file/directory meta lists before bulk indexing to Elasticsearch and emptying the lists.
