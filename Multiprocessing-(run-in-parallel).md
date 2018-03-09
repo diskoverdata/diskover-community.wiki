@@ -12,14 +12,6 @@ To see a list of options run `sh diskover-mp.sh -h`.
 
 `$ sh diskover-mp.sh /path/to/crawl`
 
-## Root dir's directory size
-
-If running parallel crawls, you should update and calculate the rootdir's (path you started crawl from with -d flag) size and item counts after parallel crawls finish using the -c flag. This is required for analytics in diskover-web to work properly.
-
-`python diskover.py -i diskover-indexname -c -d /path/to/rootdir`
-
-**note: if using diskover-mp.sh, it does this automatically at the end.**
-
 
 diskover-mp.sh cli options:
 
@@ -54,3 +46,11 @@ Runs diskover.py in parallel for each directory in ROOTDIR.
 Requirements: gnu parallel, python, diskover.py
 Adjust default paths and settings at top of script
 ```
+
+## Root dir's directory size
+
+If running parallel crawls, you should update and calculate the rootdir's (path you started crawl from with -d flag) size and item counts after parallel crawls finish using the -c flag. This is required for analytics in diskover-web to work properly.
+
+`python diskover.py -i diskover-indexname -c -d /path/to/rootdir`
+
+**note: if using diskover-mp.sh, it does this automatically at the end.**
