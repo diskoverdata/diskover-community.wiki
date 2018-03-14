@@ -14,6 +14,10 @@ nc (netcat) example:
 
 `echo -n '{"action": "tagdupes"}' | nc 127.0.0.1 9999`
 
+curl example:
+
+`curl -X POST -d '{"action": "crawl", "path": "/Users/shirosai/Library", "index": "diskover-test"}' 127.0.0.1:9999`
+
 tag duplicate files in index:
 
 `{"action": "tagdupes", "index": "diskover-2017.04.22"}`
