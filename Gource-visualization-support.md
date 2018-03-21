@@ -4,7 +4,7 @@ You can download and find out more about gource on the website [http://gource.io
 
 There are two types of diskover output for gource using the diskover flags `--gourcert` or `--gourcemt`.
 
-`--gourcert` is for realtime streaming data to visualize a crawl (index time/thread #/file)
+`--gourcert` is for realtime streaming data to visualize a crawl (index time/worker name/file)
 
 `--gourcemt` is for outputting to a log file for gource to show file modifications over time (modification time/user/file)
 
