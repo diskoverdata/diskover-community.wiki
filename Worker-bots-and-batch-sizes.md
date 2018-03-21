@@ -8,7 +8,7 @@ Worker bots can be added during crawl to help with the queue. They will remain r
 
 In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, list, and kill workers. Settings are at the top of the file and see cli options with -h.
 
-**If running with verbose or normal logging, worker log files can get quite large when using diskover-bot-launcher.sh.**
+**If running with verbose or normal logging, worker log files can get quite large when using diskover-bot-launcher.sh. You can use -q (quiet) to not output to log files.**
 
 # Batch sizes
 
