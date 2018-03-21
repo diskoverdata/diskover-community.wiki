@@ -6,7 +6,7 @@ If you are doing crawls every week for example, you could name the indices disko
 
 ## Append data to existing index
 
-If you are running concurrent `diskover.py` processes you will need to use the `-n or --nodelete` cli argument to append data to an existing index. See below diagram for example of running multiple diskover processes and adding to single index.
+If you are running parallel `diskover.py` processes you will need to use the `-n or --nodelete` cli argument to append data to an existing index. See below diagram for example of running multiple diskover.py processes and adding to single index. `diskover_worker_bot.py` processes add to the same index by default.
 
 ![diskover-diagram](https://github.com/shirosaidev/diskover/blob/master/docs/diskover-diagram.png?raw=true)
 
@@ -25,7 +25,6 @@ diskover creates the following fields for 'file' doc type:
 | `filename`           | Original file name                          | `"mypic.png"`                               |
 | `extension`          | Original file name extension                | `"png"`                                     |
 | `path_parent`        | Parent path name of file (keyword)          | `"/tmp/dir1/dir2"`                          |
-| `path_parent.tree`   | Parent path name of file (text)             | `"/tmp/dir1/dir2"`                          |
 | `owner`              | Owner name                                  | `"cpark"`                                   |
 | `group`              | Group name                                  | `"staff"`                                   |
 | `hardlinks`          | Hardlink count                              | `1`                                         |
@@ -43,7 +42,6 @@ diskover creates the following fields for 'directory' doc type:
 | `filesize`           | File size of directory                      | `39247234`                                      |
 | `items`              | Number of files in directory                | `498`                                      |
 | `path_parent  `      | Parent path of directory (keyword)          | `"/tmp/dir1"`                            |
-| `path_parent.tree`   | Parent path of directory (text)             | `"/tmp/dir1"`                            |
 | `owner`              | Owner name                                  | `"cpark"`                                   |
 | `group`              | Group name                                  | `"staff"`                                   |
 | `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                          |
@@ -64,14 +62,14 @@ diskover creates the following fields for 'diskspace' doc type:
 | `available`          | Available disk space of path                | `13807984640`                                   |
 | `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`                          |
 
-diskover creates the following fields for 'crawlstat_start' and 'crawlstat_stop' doc types:
+diskover creates the following fields for 'crawlstat' doc type:
 
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                                 |
-| `start_time`         | Time crawl started                          | `2017-11-30T08:38:24.199294`                                     |
-| `stop_time`          | Time crawl stopped                          | `2017-11-30T08:39:50.738997`                                     |
-| `elapsed_time`       | Elapsed time of crawl (seconds)             | `86.53970193862915`                                     |
+| `worker_name`        | Worker bot name (hostname.pid)              | `shirosai-MBP.32690`
+|
+| `crawl_time`         | Elapsed time of crawl (seconds)             | `86.53970193862915`                                     |
 | `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`                          |
 
 **Note: All date fields are stored as UTC time in Elasticsearch. diskover-web displays dates in UTC, Kibana displays dates using your local timezone.**
