@@ -2,5 +2,8 @@ diskover includes a "crawl-bot" that will scan for directory changes (mtime) in 
 
 ## How to use
 
-### start crawl-bot
-`$ sudo python diskover.py -i diskover-2017.12.14 -B`
+### start worker bots (as many as you want) for crawl-bot
+`$ python diskover_worker_bot.py`
+
+### start main crawl-bot scanner and job dispatcher
+`$ python diskover.py -i diskover-2017.12.14 -B`
