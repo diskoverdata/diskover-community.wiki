@@ -1,9 +1,11 @@
-diskover includes a "crawl-bot" that will scan for directory changes (mtime) in an existing index and continuously update the index with any directories and their files which have changed. Settings can be adjusted in the diskover.cfg file.
+*** Experimental, very buggy ***
+
+diskover includes a "crawl-bot" that will scan for directory changes (mtime) in an existing index and continuously update the index with any directories and their files which have changed. Settings can be adjusted in the diskover.cfg file. Every 1 hour crawlbot will grab a new directory list from ES with any new additions and also add a new diskusage doc.
 
 ## How to use
 
 ### start worker bots (as many as you want) for crawl-bot
 `$ python diskover_worker_bot.py`
 
-### start main crawl-bot scanner and job dispatcher
+### start main crawl-bot scanner and job dispatcher using an existing index
 `$ python diskover.py -i diskover-2017.12.14 -B`
