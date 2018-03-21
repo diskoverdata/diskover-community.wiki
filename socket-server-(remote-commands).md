@@ -12,15 +12,15 @@ diskover includes a socket server and will listen by default on port 9999 TCP fo
 
 nc (netcat) example:
 
-`echo -n '{"action": "tagdupes"}' | nc 127.0.0.1 9999`
+`echo -n '{"action": "finddupes"}' | nc 127.0.0.1 9999`
 
 curl example:
 
 `curl -X POST -d '{"action": "crawl", "path": "/Users/shirosai/Library", "index": "diskover-test"}' 127.0.0.1:9999`
 
-tag duplicate files in index:
+find and tag duplicate files in index:
 
-`{"action": "tagdupes", "index": "diskover-2017.04.22"}`
+`{"action": "finddupes", "index": "diskover-2017.04.22"}`
 
 crawl directory and save to index:
 
@@ -30,10 +30,10 @@ crawl directory (recursive) using 8 threads and save to default index:
 
 `{"action": "crawl", "path": "/Users/cp/Downloads", "threads": 8}`
 
-reindex (freshen) directory and update default index:
+reindex directory (non-recursive) and update default index:
 
 `{"action": "reindex", "path": "/Users/cp/Downloads"}`
 
-reindex (freshen) directory and all subdirs and update default index:
+reindex directory and all subdirs (recursive) and update default index:
 
 `{"action": "reindex", "path": "/Users/cp/Documents", "recursive": "true"}`
