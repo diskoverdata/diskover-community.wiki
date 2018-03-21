@@ -11,7 +11,9 @@ $ cd /path/you/want/to/crawl
 $ sudo python /path/to/diskover.py -m 180 -s 1024
 ```
 
-You could also speed up the crawl by running multiple `diskover.py` processes using the diskover-mp.sh shell script (which uses GNU parallel) or using GNU parallel with ssh to different machines and bulk loading into the same `diskover-<name>` index in Elasticsearch. Below is a diagram showing this example.
+Running multiple worker bots (a good start is around cpu cores x 2) will help speed up crawls and consume the queue faster. Increasing batch size (dir count) to send to worker bots or trying -a for adaptive batch might also help.
+
+You could also speed up the crawl by running parallel `diskover.py` processes or using GNU parallel with ssh to different machines and bulk loading into the same `diskover-<name>` index in Elasticsearch. Below is a diagram showing this example.
 
 ![diskover-diagram](https://github.com/shirosaidev/diskover/blob/master/docs/diskover-diagram.png?raw=True)
 
