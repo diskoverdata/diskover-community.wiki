@@ -66,11 +66,21 @@ diskover creates the following fields for 'crawlstat' doc type:
 
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
-| `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                                 |
-| `worker_name`        | Worker bot name (hostname.pid)              | `shirosai-MBP.32690`
-|
-| `crawl_time`         | Elapsed time of crawl (seconds)             | `86.53970193862915`                                     |
-| `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`                          |
+| `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                            |
+| `worker_name`        | Worker bot name (hostname.pid)              | `shirosai-MBP.32690`                     |
+| `crawl_time`         | Elapsed time of crawl (seconds)             | `86.53970193862915`                      |
+| `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`             |
+
+diskover creates the following fields for 'worker' doc type:
+
+|         Field        |                Description                  |                    Example                  |
+|----------------------|---------------------------------------------|---------------------------------------------|
+| `worker_name`        | Worker bot name (hostname.pid)              | `shirosai-MBP.32690`                     |
+| `dircount`           | Number of directories processed             | `9999`                                   |
+| `filecount`          | Number of files processed                   | `9999`                                   |
+| `bulk_time`          | Elapsed time to bulk add to ES (seconds)    | `0.0443170071`                           |
+| `crawl_time`         | Elapsed time to crawl items (seconds)       | `0.0047168732`                           |
+| `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`             |
 
 **Note: All date fields are stored as UTC time in Elasticsearch. diskover-web displays dates in UTC, Kibana displays dates using your local timezone.**
 
