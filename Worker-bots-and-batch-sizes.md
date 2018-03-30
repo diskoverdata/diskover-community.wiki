@@ -8,8 +8,6 @@ Worker bots can be added during crawl to help with the queue. They will remain r
 
 In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, list, and kill workers. Settings are at the top of the file and see cli options with -h.
 
-**If running with verbose or normal logging, worker log files can get quite large when using diskover-bot-launcher.sh. You can use -q (quiet) to not output to log files.**
-
 # Batch sizes
 
-Batch size -b flag or directory count is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. There is also adaptive batch using -a which auto adjusts batch size during crawl.
+Batch size -b flag or directory count is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. If you find that workers are idle, try to reduce the batch size, if the queue size is very large you could increase or add more workers. There is also adaptive batch using -a which auto adjusts the batch size during crawl (intelligent crawl).
