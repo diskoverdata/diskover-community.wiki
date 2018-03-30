@@ -1,6 +1,8 @@
 # Worker Bots
 
-Worker bots are started by running `python diskover_worker_bot.py`. To see cli options for worker bots use -h. When diskover first starts crawling it looks at top-level directories in rootdir and creates a thread for each directory. Each directory is walked any any directories (and it's files) are added into the queue. Worker bots consume these directory jobs in the queue and will scan the directory and all its files meta and bulk load the data into ES index after scraping the meta.
+Worker bots are started by running `python diskover_worker_bot.py`. Worker bots can be run from any host on the network to create your own "bot net" as long as it can connect to Redis and ES. To see cli options for worker bots use -h.
+
+When diskover.py first starts crawling it looks at top-level directories in rootdir (-d /path) and creates a thread for each directory (maxdepth 1). Each directory is walked any any directories (and it's files) are enqueued into Redis. Worker bots consume these directory jobs in the queue and will crawl the directory and all its file's meta and bulk load the data into ES index after scraping the meta.
 
 At the end of crawling worker bots also help with calculating directory sizes and updating ES index directory docs filesize and items fields.
 
@@ -11,3 +13,8 @@ In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, 
 # Batch sizes
 
 Batch size -b flag is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. If you find that workers are idle, try to reduce the batch size, if the queue size is very large you could increase or add more workers. There is also adaptive batch using -a which auto adjusts the batch size during crawl.
+
+
+# Monitoring worker bots
+
+The best way to monitor worker bots is to use `rq info` or `rq-dashboard`. Install and usage instructions can be found on http://python-rq.org/docs/monitoring/ .
