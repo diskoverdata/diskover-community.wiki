@@ -10,4 +10,4 @@ In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, 
 
 # Batch sizes
 
-Batch size -b flag or directory count is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. If you find that workers are idle, try to reduce the batch size, if the queue size is very large you could increase or add more workers. There is also adaptive batch using -a which auto adjusts the batch size during crawl (intelligent crawl).
+Batch size -b flag is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. If you find that workers are idle, try to reduce the batch size, if the queue size is very large you could increase or add more workers. There is also adaptive batch using -a which auto adjusts the batch size during crawl.
