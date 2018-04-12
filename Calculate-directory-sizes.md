@@ -1,7 +1,7 @@
+**Since v1.5.0, diskover calculates directory sizes/item counts during crawl.**
+
 To calculate directory sizes/items in an existing index (after crawl finishes) and update the directory docs, run
 
 `sudo python diskover.py -i diskover-2017.12.14 -S`
 
 This will not remove any existing tags and will help to improve performance for analytics pages in discover-web.
-
-**Since v1.5.0, diskover calculates directory sizes/item counts during crawl.**
