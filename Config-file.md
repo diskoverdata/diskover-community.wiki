@@ -10,7 +10,7 @@ Lines beginning with `;` are comments and ignored by diskover.
 
 ```
 [excludes]
-; directory names and absolute paths you want to exclude from crawl, case-sensitive, can include wildcard (.*)
+; directory names and absolute paths you want to exclude from crawl, case-sensitive, can include wildcard (.* or tmp* or /dir/dirname* etc)
 dirs = .*,.snapshot,.Snapshot
 ; files you want to exclude from crawl, case-sensitive, can include wildcards (.*, *.doc or NULLEXT for files with no extension)
 files = .*,Thumbs.db,.DS_Store,._.DS_Store,.localized,desktop.ini
