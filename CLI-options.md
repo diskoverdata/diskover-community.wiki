@@ -1,8 +1,8 @@
 ```
-usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX] [-n]
-                   [-M MAXDEPTH] [-b BATCHSIZE] [-a] [-r] [-R] [-D]
-                   [-C INDEX2] [-l] [-B] [--gourcert] [--gourcemt] [-q] [-v]
-                   [--debug] [--listplugins] [-V]
+usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
+                   [-I INDEX2] [-n] [-M MAXDEPTH] [-b BATCHSIZE] [-a] [-r]
+                   [-R] [-D] [-C INDEX2] [-l] [-B] [--gourcert] [--gourcemt]
+                   [-q] [-v] [--debug] [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -15,12 +15,15 @@ optional arguments:
   -e, --indexemptydirs  Index empty directories (default: don't index)
   -i INDEX, --index INDEX
                         Elasticsearch index name (default: from config)
+  -I INDEX2, --index2 INDEX2
+                        Compare directory times with previous index to get
+                        metadata from index2 instead of off disk
   -n, --nodelete        Add data to existing index (default: overwrite index)
   -M MAXDEPTH, --maxdepth MAXDEPTH
                         Maximum directory depth to crawl (default: 100)
   -b BATCHSIZE, --batchsize BATCHSIZE
                         Batch size (dir count) for sending to worker bots
-                        (default: 50)
+                        (default: 25)
   -a, --adaptivebatch   Adaptive batch size for sending to worker bots
                         (intelligent crawl)
   -r, --reindex         Reindex directory (non-recursive)
