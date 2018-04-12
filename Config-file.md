@@ -47,6 +47,9 @@ replicas = 1
 host = 127.0.0.1
 port = 6379
 ;password =
+; how long directory times lives in Redis (seconds) (default 1 week)
+; used for -I index2 when comparing directory times to get metadata from index2 instead of off disk
+dirtimesttl = 604800
 
 [paths]
 ; used by diskover socket server
@@ -68,6 +71,8 @@ readsize = 65536
 ; continuous scanner
 ; time to sleep (seconds) between checking for directory changes
 sleeptime = 0.1
+; number of threads for checking directories
+threads = 8
 
 [gource]
 ; should be set to same in diskover-gource.sh
