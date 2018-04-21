@@ -30,7 +30,7 @@ def get_md5(file_path):
     output = subprocess.Popen(cmd, stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE).communicate()[0]
     for line in output.splitlines():
-        checksum = line
+        checksum = line.decode('utf-8')
     return checksum
 
 
