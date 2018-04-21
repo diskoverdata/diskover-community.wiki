@@ -102,7 +102,7 @@ def get_unix_perms(file_path):
         linenum += 1
     unixperms = ''
     for perm in unixperms_arr:
-        unixperms += perm
+        unixperms += perm.decode('utf-8')
     return unixperms
 
 
