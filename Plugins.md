@@ -6,6 +6,8 @@ Two functions named `add_mappings` and `add_meta` are required in the plugin. Se
 
 To list all plugins, run `diskover.py --listplugins`.
 
+**When adding new plugins or changing plugin code, you need to restart the bot workers to load in the new plugins.**
+
 Example plugin for files:
 
 ```
