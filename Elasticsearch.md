@@ -47,6 +47,8 @@ diskover creates the following fields for 'directory' doc type:
 | `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                          |
 | `last_access`        | Last access date                            | `2017-05-04T06:03:34`                          |
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                          |
+| `hardlinks`          | Hardlink count                              | `3`                                         |
+| `inode`              | Inode number                                | `652490`                                    |
 | `tag`                | File tag for diskover-web                   | `untagged`                                  |
 | `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
 | `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`                          |
