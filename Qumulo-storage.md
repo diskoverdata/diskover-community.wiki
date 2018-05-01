@@ -6,15 +6,7 @@ Install Python qumulo-api module to allow diskover to use the Qumulo storage api
 
 **Python 2.7. is only supported, no Python 3 module**
 
-Edit diskover.cfg qumulo section for your environment (uncomment cluster, api_user, api_password)
-
-`[qumulo]`
-`; Qumulo host`
-`;cluster = 172.16.129.10`
-`; Qumulo api user`
-`;api_user = admin`
-`; Qumulo api password`
-`;api_password = admin`
+Edit diskover.cfg qumulo section (see diskover.cfg.sample) for your environment (uncomment and set cluster, api_user, api_password)
 
 Run diskover using the `--qumulo` cli option which will use the Qumulo api instead of nfs/cifs mount to crawl the tree and fetch metadata.
 
