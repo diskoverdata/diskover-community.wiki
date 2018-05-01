@@ -10,4 +10,4 @@ Run diskover using the `--qumulo` cli option which will use the Qumulo api inste
 
 Indices are required to be named `diskover-qumulo-indexname` when using --qumulo.
 
-** Qumulo api does not support access time so that has been removed from indices created with --qumulo. Added is creation_time field.
+**Qumulo api does not support access time so that has been removed from indices created with --qumulo. Added is creation_time field.**
