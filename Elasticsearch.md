@@ -40,7 +40,9 @@ diskover creates the following fields for 'directory' doc type:
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `filename`           | Name of directory                           | `"dir2"`                                 |
 | `filesize`           | File size of directory                      | `39247234`                                      |
-| `items`              | Number of files in directory                | `498`                                      |
+| `items`              | Number of files+subdirs in directory        | `40001`                                      |
+| `items_files`        | Number of files in directory                | `32000`                                      |
+| `items_subdirs`      | Number of subdirs in directory              | `8000`                                      |
 | `path_parent  `      | Parent path of directory (keyword)          | `"/tmp/dir1"`                            |
 | `owner`              | Owner name                                  | `"cpark"`                                   |
 | `group`              | Group name                                  | `"staff"`                                   |
