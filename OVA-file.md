@@ -15,7 +15,7 @@ There are two ova image files, **diskover_ver.ova** is for the main crawl job di
 The ova's were created using VMware ovftool 4.2.0, sha256 algorithm. You can import into esxi using this tool.
 https://www.vmware.com/support/developer/ovf/
 
-## Configure OVA for your environment
+## Configure diskover_ver.ova for your environment
 
 After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
 
@@ -42,3 +42,26 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 7. To update to the latest release of diskover/diskover-web, run `update-diskover.sh`
 
 8. diskover is located in /usr/local/diskover and diskover-web is in /var/www/diskover-web
+
+
+## Configure diskover_workerbot_ver.ova for your environment
+
+After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
+
+1. Adjust cpu/memory for your environment. I built it using 2 processor cores and 512mb memory but it would be ideal this is at least 4 processor cores and 1-2gb memory ( depending on how many bots you want to run in this single vm, default is 8 bots (processes) ). You may need to upgrade the ova's hardware version number to increase cpu/ram, it was built with version 7 for compatibility.
+
+2. Adjust network adapter(s), was built using share/nat mode and dhcp.
+
+3. The primary virtual hard disk is 20 gb for the OS and applications.
+
+4. Once you've made these adjustments and booted into the OS you will need to make a few config changes.
+
+* Change the password for the diskover user, default password is diskover.
+* Adjust date/time/timezone and ntp for your location.
+* Adjust apt repository download mirrors for your location.
+* Adjust diskover.cfg in /usr/local/diskover and set your redis host and elasticsearch host, this is used by diskover_worker_bot.py.
+* Restart diskover-bot-launcher service `sudo systemctl restart diskover-bot-launcher` (auto starts at boot)
+
+5. To update to the latest release of diskover/diskover-web, run `update-diskover.sh`
+
+6. diskover is located in /usr/local/diskover.
