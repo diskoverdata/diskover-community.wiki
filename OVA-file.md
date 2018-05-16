@@ -23,6 +23,7 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 4. Once you've made these adjustments and booted into the OS you will need to set up your new hard disk and make a few config changes.
 
+* Change the password for the diskover user, default password is diskover.
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
 * Partition and format (make a new filesystem) on the second virtual hard disk, mount it and set it to mount at boot.
