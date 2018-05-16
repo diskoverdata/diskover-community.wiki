@@ -59,9 +59,11 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Change the password for the diskover user, default password is diskover.
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
-* Adjust diskover.cfg in /usr/local/diskover and set your redis host and elasticsearch host, this is used by diskover_worker_bot.py.
+* Edit diskover.cfg in /usr/local/diskover and set your redis host and elasticsearch host, this is used by diskover_worker_bot.py.
 * Restart diskover-bot-launcher service `sudo systemctl restart diskover-bot-launcher` (auto starts at boot)
 
 5. To update to the latest release of diskover/diskover-web, run `update-diskover.sh`
 
 6. diskover is located in /usr/local/diskover.
+
+7. **You need to create identical nfs/cifs mount point paths as used by the main diskover.py crawler/dispatcher in the other vm.**
