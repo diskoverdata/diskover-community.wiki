@@ -60,7 +60,7 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
 * Edit diskover.cfg in /usr/local/diskover and set your redis host and elasticsearch host, this is used by diskover_worker_bot.py.
-* Edit diskover-bot-launcher.sh in /usr/local/diskover and set the amount of worker bots (processes) you want to start.
+* Edit diskover-bot-launcher.sh in /usr/local/diskover and set the amount of worker bots (processes) you want to start (default is 8).
 * Restart diskover-bot-launcher service `sudo systemctl restart diskover-bot-launcher` (auto starts at boot)
 * By default this systemd script is set to run diskover-bot-launcher.sh and all bots using the diskover user. If you want the bots to run as root user you will have to edit the systemd script in /etc/systemd/system/diskover-bot-launcher.service and reload systemd using `sudo systemctl daemon-reload` and then restart diskover-bot-launcher service.
 
