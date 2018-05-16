@@ -6,9 +6,9 @@ If you don't want to set up everything yourself, I have an OVA file running the 
 
 ## Difference between the OVA files
 
-There are two ova image files, diskover_ver.ova is for the main crawl job dispatcher, queue and web software for diskover and diskover-web (Python2/3, Elasticsearch, Oracle Java, Redis, RQ, Nginx, PHP, Kibana, etc). 
+There are two ova image files, **diskover_ver.ova** is for the main crawl job dispatcher, queue and web software for diskover and diskover-web (Python2/3, Elasticsearch, Oracle Java, Redis, RQ, Nginx, PHP, Kibana, etc). 
 
-diskover_workerbot_ver.ova contains just Python and the files necessary to run the worker bots (it's a lean min. install to help you run many bots on network to help with crawl).***
+**diskover_workerbot_ver.ova** contains just Python and the files necessary to run the worker bots (it's a lean min. install to help you run many bots on network to help with crawl).***
 
 
 ## Configure OVA for your environment
