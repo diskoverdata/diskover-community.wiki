@@ -23,5 +23,4 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 6. ufw (Ubuntu's built-in firewall) is deactivated by default, if you want to protect it with ufw firewall please enable and configure. (ES is on port 9200, Kibana 5601, Redis 6379, rq-dashboard 9181, diskover-web 8000)
 
-7. To update to the latest release of diskover/diskover-web on github, run 
-`update-diskover.sh`
+7. To update to the latest release of diskover/diskover-web, run `update-diskover.sh`
