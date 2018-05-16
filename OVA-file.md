@@ -10,7 +10,7 @@ There are two ova image files, **diskover_ver.ova** is for the main crawl job di
 
 **diskover_workerbot_ver.ova** contains just Python and the files necessary to run the worker bots (it's a lean minimal install designed to run many bots on network to help with crawl).
 
-## Importing to vmware esxi
+## Importing to VMware esxi
 
 The ova's were created using VMware ovftool 4.2.0, sha256 algorithm. You can import into esxi using the below tool.
 https://www.vmware.com/support/developer/ovf/
