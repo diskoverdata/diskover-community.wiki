@@ -4,7 +4,14 @@ If you don't want to set up everything yourself, I have an OVA file running the 
 
 **The image file is running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover.**
 
-**There are two ova image files, diskover_ver.ova is for the main crawl job dispatcher, queue and web software for diskover and diskover-web (Python2/3, Elasticsearch, Oracle Java, Redis, RQ, Nginx, PHP, Kibana, etc). diskover_workerbot_ver.ova contains just Python and the files necessary to run the worker bots (it's a lean min. install to help you run many bots on network to help with crawl).***
+** Difference between the OVA files
+
+There are two ova image files, diskover_ver.ova is for the main crawl job dispatcher, queue and web software for diskover and diskover-web (Python2/3, Elasticsearch, Oracle Java, Redis, RQ, Nginx, PHP, Kibana, etc). 
+
+diskover_workerbot_ver.ova contains just Python and the files necessary to run the worker bots (it's a lean min. install to help you run many bots on network to help with crawl).***
+
+
+** Configure OVA for your environment
 
 After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
 
