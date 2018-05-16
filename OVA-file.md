@@ -2,7 +2,7 @@
 
 If you don't want to set up everything yourself, I have an OVA file running the latest version of diskover. Fastest and best way to get up and running with diskover. Contact me cpark16@gmail.com for pricing and download link.
 
-**The image file is running Ubuntu Server 18.04 LTS 64-bit.**
+**The image file is running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover**
 
 After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
 
@@ -12,11 +12,11 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 3. The primary virtual hard disk is 20 gb for the OS and applications. You will need to attach another hard disk which will be used for Elasticsearch data (indices, etc). Depending on amount of files being indexed, your indices could be 50+ GB each.
 
-4. Once you've made these adjustments and booted into the OS you will need to set up your new hard disk and make a few config changes. 
+4. Once you've made these adjustments and booted into the OS you will need to set up your new hard disk and make a few config changes.
 
 * Partition and format (make a new filesystem) on the second virtual hard disk, mount it and set it to mount at boot.
 * Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/defaults/elasticsearch for your new virtual hard drive mount point path.
-* Adjust java heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.opt.
+* Adjust java jvm heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.options.
 * Restart elasticsearch `sudo systemctl restart elasticsearch`
 
 5. Everything is set to start on boot already, Elasticsearch, Kibana, Redis, rq-dashboard, diskover-web and bind to ip 0.0.0.0 (all interface).
