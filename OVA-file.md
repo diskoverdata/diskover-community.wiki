@@ -4,6 +4,8 @@ If you don't want to set up everything yourself, I have an OVA file running the 
 
 **The image file is running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover.**
 
+**There are two ova image files, diskover_ver.ova is for the main crawl job dispatcher, queue and web software for diskover and diskover-web (Python2/3, Elasticsearch, Redis, RQ, Nginx, PHP, Kibana, etc). diskover_workerbot_ver.ova contains just Python and the files necessary to run the worker bots (it's a lean min. install to help you run many bots on network to help with crawl).***
+
 After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
 
 1. Adjust cpu/memory for your environment. I built it using 2 processor cores and 1gb memory but it would be ideal this is at least 8 cores and 8-64gb memory (depending on how many bots/parallel crawls you want to run in this single vm). You may need to upgrade the ova's hardware version number to increase cpu/ram, it was built with version 7 for compatibility.
@@ -14,6 +16,8 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 4. Once you've made these adjustments and booted into the OS you will need to set up your new hard disk and make a few config changes.
 
+* Adjust date/time/timezone and ntp for your location.
+* Adjust apt repository download mirrors for your location.
 * Partition and format (make a new filesystem) on the second virtual hard disk, mount it and set it to mount at boot.
 * Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/defaults/elasticsearch for your new virtual hard drive mount point path.
 * Adjust java jvm heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.options.
