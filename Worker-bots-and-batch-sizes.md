@@ -1,6 +1,10 @@
 # Worker Bots
 
-Worker bots are started by running `python diskover_worker_bot.py`. Worker bots can be run from any host on the network to create your own "bot net" as long as it can connect to Redis and ES (settings in diskover.cfg) and have the same nfs/cifs mountpoint as rootdir (-d path) used by diskover.py crawler/job dispatcher. To see cli options for worker bots use -h. **If you are going to run worker bots on hosts other than localhost (ES/Redis host), you will need to edit redis config file (usually located in /etc/redis/redis.conf) and set protected-mode to no (default is yes).**
+Worker bots are started by running `python diskover_worker_bot.py`. Worker bots can be run from any host on the network to create your own "bot net" as long as it can connect to Redis and ES (settings in diskover.cfg) and have the same nfs/cifs mountpoint as rootdir (-d path) used by diskover.py crawler/job dispatcher.
+
+To see cli options for worker bots use -h.
+
+**If you are going to run worker bots on hosts other than localhost (ES/Redis host), you will need to edit redis config file (usually located in /etc/redis/redis.conf) and set protected-mode to no (default is yes).**
 
 When diskover.py first starts crawling it looks at top-level directories in rootdir (-d /path) and creates a thread for each directory (maxdepth 1). Each directory is walked any any directories (and it's files) are enqueued into Redis. Worker bots consume these directory jobs in the queue and will crawl the directory and all its file's meta and bulk load the data into ES index after scraping the meta.
 
