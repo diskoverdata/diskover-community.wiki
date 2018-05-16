@@ -1,0 +1,26 @@
+# OVA image file (for vmware, etc)
+
+If you don't want to set up everything yourself, I have an OVA file running the latest version of diskover. Fastest and best way to get up and running with diskover. Contact me cpark16@gmail.com for pricing and download link.
+
+**The image file is running Ubuntu Server 18.04 LTS 64-bit.**
+
+After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
+
+1. Adjust cpu/memory for your environment. I built it using 2 processor cores and 1gb memory but it would be ideal this is at least 8 cores and 8-64gb memory (depending on how many bots/parallel crawls you want to run in this single vm). You may need to upgrade the ova's hardware version number to increase cpu/ram, it was built with version 7 for compatibility.
+
+2. Adjust network adapter(s), was built using share/nat mode and dhcp.
+
+3. The primary virtual hard disk is 20 gb for the OS and applications. You will need to attach another hard disk which will be used for Elasticsearch data (indices, etc). Depending on amount of files being indexed, your indices could be 50+ GB each.
+
+4. Once you've made these adjustments and booted into the OS you will need to set up your new hard disk and make a few config changes. 
+
+* Partition and format (make a new filesystem) on the second virtual hard disk, mount it and set it to mount at boot.
+* Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/defaults/elasticsearch for your new virtual hard drive mount point path.
+* Adjust java heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.opt.
+* Restart elasticsearch `sudo systemctl restart elasticsearch`
+
+5. Everything is set to start on boot already, Elasticsearch, Kibana, Redis, rq-dashboard, diskover-web and bind to ip 0.0.0.0 (all interface).
+
+6. ufw (Ubuntu's built-in firewall) is deactivated by default, if you want to protect it with ufw firewall please enable and configure. (ES is on port 9200, Kibana 5601, Redis 6379, rq-dashboard 9181, diskover-web 8000)
+
+7. 
