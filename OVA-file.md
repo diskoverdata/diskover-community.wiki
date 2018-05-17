@@ -42,6 +42,37 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 7. diskover is located in /usr/local/diskover and diskover-web is in /var/www/diskover-web
 
+8. If you would like to have bots in this vm start up on boot, you can create a systemd script.
+
+`cd /etc/systemd/system`
+`sudo touch diskover-bot-launcher.service`
+
+Edit diskover-bot-launcher.service and add
+
+`
+[Unit]
+Description=diskover worker bot launcher
+
+[Service]
+Type=oneshot
+User=diskover
+Group=diskover
+WorkingDirectory=/usr/local/diskover
+ExecStart=/usr/local/diskover/diskover-bot-launcher.sh
+ExecStop=/usr/local/diskover/diskover-bot-launcher.sh -k && sleep 3
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+`
+
+Save the file and run
+
+`sudo systemctl daemon-reload`
+`sudo systemctl enable diskover-bot-launcher.service`
+`sudo systemctl start diskover-bot-launcher.service`
+`sudo systemctl status diskover-bot-launcher.service`
+
 
 ## Configure diskover_workerbot_ver.ova for your environment
 
