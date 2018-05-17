@@ -23,14 +23,14 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 2. Adjust network adapter(s), was built using share/nat mode and dhcp.
 
-3. The primary virtual hard disk is 20 gb for the OS and applications. You will need to attach another hard disk which will be used for Elasticsearch data (indices, etc). Depending on amount of files being indexed, your indices could be 50+ GB each.
+3. The primary virtual hard disk is 20 gb for the OS and applications. You will need to attach another hard disk which will be used for Elasticsearch data (indices, logs, etc). Depending on amount of files being indexed, your indices could be 50+ GB each. Ideally you will want to use locally attached ssd disk on the host (nfs data storage will be slow for ES).
 
 4. Once you've made these adjustments and booted into the OS you will need to set up your new hard disk and make a few config changes.
 
 * Change the password for the diskover user, default password is diskover.
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
-* Partition and format (make a new filesystem) on the second virtual hard disk, mount it and set it to mount at boot. Set owner/group of second disk mount point directory to elasticsearch user.
+* Partition and format (make a new filesystem using ext4) on the second virtual hard disk, mount it and set it to mount at boot. Set owner/group of second disk mount point directory to elasticsearch user.
 * Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/default/elasticsearch for your new virtual hard drive mount point path. You will need to use sudo (sudo -s) to edit the files in /etc/elasticsearch.
 * Adjust java jvm heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.options.
 * Restart elasticsearch `sudo systemctl restart elasticsearch`
