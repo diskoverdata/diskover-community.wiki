@@ -39,9 +39,7 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 6. ufw (Ubuntu's built-in firewall) is deactivated by default, if you want to protect it with ufw firewall please enable and configure. (ES is on port 9200, Kibana 5601, Redis 6379, rq-dashboard 9181, diskover-web 8000)
 
-7. To update to the latest release of diskover/diskover-web, run `update-diskover.sh`
-
-8. diskover is located in /usr/local/diskover and diskover-web is in /var/www/diskover-web
+7. diskover is located in /usr/local/diskover and diskover-web is in /var/www/diskover-web
 
 
 ## Configure diskover_workerbot_ver.ova for your environment
@@ -64,8 +62,10 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Restart diskover-bot-launcher service `sudo systemctl restart diskover-bot-launcher` (auto starts at boot)
 * By default this systemd script is set to run diskover-bot-launcher.sh and all bots using the diskover user. If you want the bots to run as root user you will have to edit the systemd script in /etc/systemd/system/diskover-bot-launcher.service and reload systemd using `sudo systemctl daemon-reload` and then restart diskover-bot-launcher service.
 
-5. To update to the latest release of diskover/diskover-web, run `update-diskover.sh` . If you get an error about local changes being overwritten by merge, run `git fetch --all && git reset --hard origin/master && update-diskover.sh` .
+5. diskover is located in /usr/local/diskover.
 
-6. diskover is located in /usr/local/diskover.
+6. **You need to create identical nfs/cifs mount point paths as used by the main diskover.py crawler/dispatcher in the other vm.**
 
-7. **You need to create identical nfs/cifs mount point paths as used by the main diskover.py crawler/dispatcher in the other vm.**
+## Updating to the latest version of diskover/diskover-web
+
+To update to the latest release of diskover/diskover-web, run `update-diskover.sh` . If you get an error about local changes being overwritten by merge, run `git fetch --all && git reset --hard origin/master && update-diskover.sh` .
