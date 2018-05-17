@@ -15,6 +15,8 @@ There are two ova image files, **diskover_ver.ova** is for the main crawl job di
 The ova's were created using VMware ovftool 4.2.0, sha256 algorithm. You can import into esxi using this tool.
 https://www.vmware.com/support/developer/ovf/. If you have trouble importing into esxi, here is a vmware kb page explaining how to convert the ova to sha1. https://kb.vmware.com/s/article/2151537.
 
+***
+
 ## Configure diskover_ver.ova for your environment
 
 After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
@@ -42,7 +44,9 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 7. diskover is located in /usr/local/diskover and diskover-web is in /var/www/diskover-web
 
-8. If you would like to have bots in this vm start up on boot, you can create a systemd script.
+8. If you would like to have bots in this vm start up on boot, you can create a systemd service for running diskover-bot-launcher.sh. To set the amount of bots to start, edit /usr/local/diskover/diskover-bot-launcher.sh.
+
+Create the systemd service
 
 `cd /etc/systemd/system`
 
@@ -50,20 +54,22 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 Edit diskover-bot-launcher.service and add
 
-> [Unit]
-> Description=diskover worker bot launcher
+```
+[Unit]
+Description=diskover worker bot launcher
 
-> [Service]
-> Type=oneshot
-> User=diskover
-> Group=diskover
-> WorkingDirectory=/usr/local/diskover
-> ExecStart=/usr/local/diskover/diskover-bot-launcher.sh
-> ExecStop=/usr/local/diskover/diskover-bot-launcher.sh -k && sleep 3
-> RemainAfterExit=yes
+[Service]
+Type=oneshot
+User=diskover
+Group=diskover
+WorkingDirectory=/usr/local/diskover
+ExecStart=/usr/local/diskover/diskover-bot-launcher.sh
+ExecStop=/usr/local/diskover/diskover-bot-launcher.sh -k && sleep 3
+RemainAfterExit=yes
 
-> [Install]
-> WantedBy=multi-user.target
+[Install]
+WantedBy=multi-user.target
+```
 
 Save the file and run
 
@@ -75,6 +81,8 @@ Save the file and run
 
 `sudo systemctl status diskover-bot-launcher.service`
 
+
+***
 
 ## Configure diskover_workerbot_ver.ova for your environment
 
@@ -99,6 +107,9 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 5. diskover is located in /usr/local/diskover.
 
 6. **You need to create identical nfs/cifs mount point paths as used by the main diskover.py crawler/dispatcher in the other vm.**
+
+
+***
 
 ## Updating to the latest version of diskover/diskover-web
 
