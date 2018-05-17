@@ -2,7 +2,7 @@
 
 If you don't want to set up everything yourself, I have OVA files for running the latest version of diskover/diskover-web and worker bots. Fastest and best way to get up and running with diskover. [contact me](mailto:cpark16@gmail.com) for pricing and download link.
 
-**The image files are running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover. If you want to run bots or crawler as root, please use sudo command.**
+**The image files are running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover. If you want to run bots or crawler as root, use sudo command.**
 
 ## Difference between the OVA files
 
