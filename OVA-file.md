@@ -32,7 +32,7 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Change the password for the diskover user, default password is diskover.
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
-* Partition and format (make a new filesystem using ext4) on the second virtual hard disk, mount it and set it to mount at boot. Set owner/group of second disk mount point directory to elasticsearch user.
+* Partition and format (make a new filesystem using ext4) on the second virtual hard disk, mount it and set it to mount at boot. Move over any existing directories/files in old es data dir /var/lib/elasticsearch/. Set owner/group of second disk mount point directory and all dirs/files to elasticsearch:elasticsearch.
 * Adjust Elasticsearch data directory paths (data and log dir) in /etc/elasticsearch/elasticsearch.yml and /etc/default/elasticsearch for your new virtual hard drive mount point path. You will need to use sudo (sudo -s) to edit the files in /etc/elasticsearch.
 * Adjust java jvm heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.options.
 * Restart elasticsearch `sudo systemctl restart elasticsearch`
