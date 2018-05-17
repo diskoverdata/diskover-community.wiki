@@ -2,7 +2,7 @@
 
 If you don't want to set up everything yourself, I have OVA files for running the latest version of diskover/diskover-web and worker bots. Fastest and best way to get up and running with diskover. [contact me](mailto:cpark16@gmail.com) for pricing and download link.
 
-**The image files are running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover.**
+**The image files are running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover. If you want to run bots or crawler as root, please use sudo command**
 
 ## Difference between the OVA files
 
@@ -30,8 +30,8 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Change the password for the diskover user, default password is diskover.
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
-* Partition and format (make a new filesystem) on the second virtual hard disk, mount it and set it to mount at boot.
-* Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/defaults/elasticsearch for your new virtual hard drive mount point path.
+* Partition and format (make a new filesystem) on the second virtual hard disk, mount it and set it to mount at boot. Set owner/group of second disk mount point directory to elasticsearch user.
+* Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/default/elasticsearch for your new virtual hard drive mount point path.
 * Adjust java jvm heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.options.
 * Restart elasticsearch `sudo systemctl restart elasticsearch`
 * Check ES is running with `sudo systemctl status elasticsearch`
