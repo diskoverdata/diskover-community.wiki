@@ -50,21 +50,20 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 Edit diskover-bot-launcher.service and add
 
-`[Unit]`
-`Description=diskover worker bot launcher`
+> [Unit]
+> Description=diskover worker bot launcher
 
-`[Service]`
-`Type=oneshot`
-`User=diskover`
-`Group=diskover`
-`WorkingDirectory=/usr/local/diskover`
-`ExecStart=/usr/local/diskover/diskover-bot-launcher.sh`
-`ExecStop=/usr/local/diskover/diskover-bot-launcher.sh -k && sleep 3`
-`RemainAfterExit=yes`
+> [Service]
+> Type=oneshot
+> User=diskover
+> Group=diskover
+> WorkingDirectory=/usr/local/diskover
+> ExecStart=/usr/local/diskover/diskover-bot-launcher.sh
+> ExecStop=/usr/local/diskover/diskover-bot-launcher.sh -k && sleep 3
+> RemainAfterExit=yes
 
-`[Install]`
-`WantedBy=multi-user.target`
-
+> [Install]
+> WantedBy=multi-user.target
 
 Save the file and run
 
