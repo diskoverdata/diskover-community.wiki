@@ -37,6 +37,7 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Adjust java jvm heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.options.
 * Restart elasticsearch `sudo systemctl restart elasticsearch`
 * Check ES is running with `sudo systemctl status elasticsearch`
+* Check ES with `curl 'http://localhost:9200/?pretty'` . If no connection try changing bind ip in elasticsearch.yml to 127.0.0.1 or your vm ip.
 
 5. Everything is set to start on boot already, Elasticsearch, Kibana, Redis, rq-dashboard, diskover-web and bind to ip 0.0.0.0 (all interface).
 
