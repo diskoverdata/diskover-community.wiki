@@ -34,6 +34,7 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/defaults/elasticsearch for your new virtual hard drive mount point path.
 * Adjust java jvm heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.options.
 * Restart elasticsearch `sudo systemctl restart elasticsearch`
+* Check ES is running with `sudo systemctl status elasticsearch`
 
 5. Everything is set to start on boot already, Elasticsearch, Kibana, Redis, rq-dashboard, diskover-web and bind to ip 0.0.0.0 (all interface).
 
