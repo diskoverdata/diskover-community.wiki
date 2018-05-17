@@ -68,4 +68,10 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 ## Updating to the latest version of diskover/diskover-web
 
-To update to the latest release of diskover/diskover-web, run `update-diskover.sh` . If you get an error about local changes being overwritten by merge, run `git fetch --all && git reset --hard origin/master && update-diskover.sh` .
+To update to the latest release of diskover/diskover-web, run `update-diskover.sh` . If you get an error about local changes being overwritten by merge, run
+
+`cd /usr/local/diskover && git fetch --all && git reset --hard origin/master`
+
+`cd /var/www/diskover-web && git fetch --all && git reset --hard origin/master`
+
+`update-diskover.sh`
