@@ -31,7 +31,7 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
 * Partition and format (make a new filesystem) on the second virtual hard disk, mount it and set it to mount at boot. Set owner/group of second disk mount point directory to elasticsearch user.
-* Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/default/elasticsearch for your new virtual hard drive mount point path.
+* Adjust Elasticsearch data directory path in /etc/elasticsearch/elasticsearch.yml and /etc/default/elasticsearch for your new virtual hard drive mount point path. You will need to use sudo (sudo -s) to edit the files in /etc/elasticsearch.
 * Adjust java jvm heap size (image is set to 512mb), you will want to adjust to half of your vm memory (up to max 31 gb heap size). This can be set in /etc/elasticsearch/jvm.options.
 * Restart elasticsearch `sudo systemctl restart elasticsearch`
 * Check ES is running with `sudo systemctl status elasticsearch`
