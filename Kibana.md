@@ -1,4 +1,4 @@
-For the index pattern use `diskover-*`. **Make sure the `Index contains time-based events` box is `unchecked`** when you create index patterns. You could also use `modified_time` as your timestamp if you want to filter using time ranges in Kibana. This could be useful if you didn't run the crawl using an old `-m` modified file time.
+For the index pattern use `diskover-*` (click advanced options and set id to `diskover-*` as well). **Make sure the `Index contains time-based events` box is `unchecked`** when you create index patterns. You could also use `modified_time` or `indexed_date` as your timestamp if you want to filter using time ranges in Kibana. This could be useful if you didn't run the crawl using an old `-m` modified file time, etc.
 
 ## diskover dashboards
 
