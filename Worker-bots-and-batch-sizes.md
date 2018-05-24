@@ -25,10 +25,10 @@ The best way to monitor worker bots is to use `rq info` or `rq-dashboard`. Insta
 
 # Stuck / idle workers in RQ/Redis
 
-Workers can become stuck/idle and still showing up in rqinfo/rqdashboard. To flush them use the below python script.
+Workers can become stuck/idle and still showing up in rqinfo/rqdashboard. To flush them created a new file called `killredisconn.py` and add the below python script. Run with `python killredisconn.py`. 
 
-`
-#!/usr/bin/env python
+
+`#!/usr/bin/env python
 """
 Kills idle redis connections
 """
@@ -46,5 +46,4 @@ regex = re.compile(pattern)
 for match in regex.finditer(cl):
     if int(match.group(2)) > idle_max:
         r.execute_command("client", "kill", match.group(1))
-
 `
