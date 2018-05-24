@@ -29,4 +29,4 @@ Workers can become stuck/idle from cold shutdowns (SIGKILL), instead of warm shu
 
 If workers are still showing in rqinfo and rq-dashboard, kill/clear any failed jobs in rq-dashboard and run
 
-`rq-info flushall`
+`redis-cli flushall`
