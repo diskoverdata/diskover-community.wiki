@@ -22,13 +22,13 @@ find and tag duplicate files in index:
 
 `{"action": "finddupes", "index": "diskover-2017.04.22"}`
 
-crawl directory and save to index:
+crawl directory using adaptive batch and save to index:
 
-`{"action": "crawl", "path": "/Users/cp", "index": "diskover-2017.10.06"}`
+`{"action": "crawl", "path": "/Users/cp", "index": "diskover-2017.10.06", "adaptivebatch": "True"}`
 
-crawl directory (recursive) using 8 threads and save to default index:
+crawl directory (recursive) using batchsize of 25 and save to default index:
 
-`{"action": "crawl", "path": "/Users/cp/Downloads", "threads": 8}`
+`{"action": "crawl", "path": "/Users/cp/Downloads", "batchsize": 25}`
 
 reindex directory (non-recursive) and update default index:
 
