@@ -12,11 +12,11 @@ diskover includes a socket server and will listen by default on port 9999 TCP fo
 
 nc (netcat) example:
 
-`echo -n '{"action": "finddupes"}' | nc 127.0.0.1 9999`
+`echo -n '{"action": "crawl", "path": "/Users/shirosai/Library", "index": "diskover-test", "adaptivebatch": "True"}' | nc 127.0.0.1 9999`
 
 curl example:
 
-`curl -X POST -d '{"action": "crawl", "path": "/Users/shirosai/Library", "index": "diskover-test"}' 127.0.0.1:9999`
+`curl -X POST -d '{"action": "crawl", "path": "/Users/shirosai/Library", "index": "diskover-test", "adaptivebatch": "True"}' 127.0.0.1:9999`
 
 find and tag duplicate files in index:
 
