@@ -1,8 +1,9 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-n] [-M MAXDEPTH] [-b BATCHSIZE] [-a] [-r]
-                   [-R] [-D] [-C INDEX2] [-l] [-B] [--qumulo] [--gourcert]
-                   [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
+                   [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-B] [--qumulo]
+                   [--gourcert] [--gourcemt] [-q] [-v] [--debug]
+                   [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -32,6 +33,10 @@ optional arguments:
                         their dupe_md5 field
   -C INDEX2, --copytags INDEX2
                         Copy tags from index2 to index
+  -H INDEX2, --hotdirs INDEX2
+                        Find hot dirs by calculating change percents from
+                        index2 (prev index) and update change_percent fields
+                        in index
   -l, --listen          Start socket server and listen for remote commands
   -B, --crawlbot        Starts up crawl bot continuous scanner to scan for dir
                         changes in index
