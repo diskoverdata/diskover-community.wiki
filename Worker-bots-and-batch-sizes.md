@@ -31,6 +31,6 @@ If workers are still showing in rqinfo and rq-dashboard, kill/clear any failed j
 
 `redis-cli flushall`
 
-# Running worker bots in verbose/debug logging mode
+# Troubleshooting crawl/worker bots
 
 By default worker bot logs are turned off (set to False in diskover.cfg). **Turning on will slow down the crawl** but could be used for debugging workers during crawl. Also running diskover with verbose or debug flags can help with troubleshooting any crawl issues.
