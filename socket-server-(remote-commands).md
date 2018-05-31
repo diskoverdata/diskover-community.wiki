@@ -28,7 +28,7 @@ crawl directory using adaptive batch and save to index:
 
 crawl directory (recursive) using batchsize of 25 and save to default index:
 
-`{"action": "crawl", "path": "/Users/cp/Downloads", "batchsize": 25}`
+`{"action": "crawl", "path": "/Users/cp/Downloads", "batchsize": "25"}`
 
 reindex directory (non-recursive) and update default index:
 
