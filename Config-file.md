@@ -15,6 +15,12 @@ dirs = .*,.snapshot,.Snapshot
 ; files you want to exclude from crawl, case-sensitive, can include wildcards (.*, *.doc or NULLEXT for files with no extension)
 files = .*,Thumbs.db,.DS_Store,._.DS_Store,.localized,desktop.ini
 
+[includes]
+; directory names and absolute paths you want to include (whitelist), case-sensitive
+;dirs = .recycle
+; files you want to include (whitelist), case-sensitive
+;files =
+
 [elasticsearch]
 ; uncomment the below three lines if you are using AWS ES
 ;aws = False
@@ -31,7 +37,7 @@ indexname = diskover-index
 ; timeout for connection to ES (default is 10)
 timeout = 30
 ; number of connections kept open to ES when crawling (default is 10)
-maxsize = 10
+maxsize = 20
 ; max retries for ES operations (default is 0)
 maxretries = 10
 ; wait for at least yellow status before bulk uploading (default is False), set to True if you want to wait
@@ -50,6 +56,13 @@ port = 6379
 ; how long directory times lives in Redis (seconds) (default 1 week)
 ; used for -I index2 when comparing directory times to get metadata from index2 instead of off disk
 dirtimesttl = 604800
+
+[workerbot]
+; enable bot logs (True or False)
+botlogs = False
+; log file directory to store worker logs
+; log files are named diskover_bot_worker_<workername>_<time>_log
+logfiledir = /tmp
 
 [paths]
 ; used by diskover socket server
@@ -77,4 +90,12 @@ threads = 8
 [gource]
 ; should be set to same in diskover-gource.sh
 maxfilelag = 0.1
+
+[qumulo]
+; Qumulo host
+;cluster = 172.16.129.10
+; Qumulo api user
+;api_user = admin
+; Qumulo api password
+;api_password = admin
 ```
