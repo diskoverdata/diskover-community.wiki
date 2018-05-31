@@ -1,5 +1,7 @@
 ## Speeding up crawl times
 
+Using the cli argument -a (adaptive batch flag) will help to speed up crawl times. By default, diskover runs using a batchsize (-b flag) of 25.
+
 diskover **skips empty files** by default (unless -s 0 flag) and will **only index files >= `modified time` and >= `minimum file size`** from the command line options. Directories which have not been modified >= `modified time` will also not be crawled or indexed. Default is 0 mtime. Excluding certain files/directories will help speed up crawl times as well. **Running with verbose logging will increase crawl times**.
 
 **Excluding files and directories (for example .\* files/directories) is another good way to reduce crawl times and index size.**
