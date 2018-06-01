@@ -44,12 +44,12 @@ diskover creates the following fields for 'directory' doc type:
 
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
-| `filename`           | Name of directory                           | `"dir2"`                                 |
+| `filename`           | Name of directory                           | `"dir2"`                                   |
 | `filesize`           | File size of directory                      | `39247234`                                      |
 | `items`              | Number of files+subdirs in directory        | `40001`                                      |
 | `items_files`        | Number of files in directory                | `32000`                                      |
 | `items_subdirs`      | Number of subdirs in directory              | `8000`                                      |
-| `path_parent  `      | Parent path of directory (keyword)          | `"/tmp/dir1"`                            |
+| `path_parent  `      | Parent path of directory (keyword)          | `"/tmp/dir1"`                              |
 | `owner`              | Owner name                                  | `"cpark"`                                   |
 | `group`              | Group name                                  | `"staff"`                                   |
 | `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                          |
@@ -59,13 +59,11 @@ diskover creates the following fields for 'directory' doc type:
 | `inode`              | Inode number                                | `652490`                                    |
 | `tag`                | File tag for diskover-web                   | `untagged`                                  |
 | `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
-| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`                         
-|
-| `change_percent_filesize`      | Used by hotdirs                   | ``                          
-|
+| `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`               |
+| `change_percent_filesize`      | Used by hotdirs                   | ``                                         |
 | `change_percent_items`      | Used by hotdirs                   | ``                                            |
-| `change_percent_items_files`      | Used by hotdirs                   | ``                                            |
-| `change_percent_items_subdirs`      | Used by hotdirs                   | ``                                            |
+| `change_percent_items_files`      | Used by hotdirs                   | ``                                      |
+| `change_percent_items_subdirs`      | Used by hotdirs                   | ``                                    
 
 diskover creates the following fields for 'diskspace' doc type:
 
