@@ -25,7 +25,7 @@ diskover creates the following fields for 'file' doc type:
 | `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                       |
 | `last_access`        | Last access date                            | `2017-05-04T06:03:34`                       |
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                      |
-| `worker_name`        | Worker that crawled file                    | `shirosai-MBP.60226`                                         |
+| `worker_name`        | Worker that crawled file                    | `"shirosai-MBP.60226"`                                         |
 | `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`                          |
 | `filesize`           | File size in bytes                          | `50502536`                                  |
 | `filename`           | Original file name                          | `"mypic.png"`                               |
@@ -35,10 +35,10 @@ diskover creates the following fields for 'file' doc type:
 | `group`              | Group name                                  | `"staff"`                                   |
 | `hardlinks`          | Hardlink count                              | `1`                                         |
 | `inode`              | Inode number                                | `652490`                                    |
-| `filehash`           | MD5 hash of filesize/last_modified          | `3a6949b4b74846a482016d0779560327`          |
-| `tag`                | File tag for diskover-web                   | `untagged`                                  |
-| `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
-| `dupe_md5`           | Duplicate file md5 sum                      | `13703a5daa54c30216101b069c58fc3a`                                     |
+| `filehash`           | MD5 hash of filesize/last_modified          | `"3a6949b4b74846a482016d0779560327"`          |
+| `tag`                | File tag for diskover-web                   | `"untagged"`                                  |
+| `tag_custom`         | Custom file tag for diskover-web            | `"version 8"`                                  |
+| `dupe_md5`           | Duplicate file md5 sum                      | `"13703a5daa54c30216101b069c58fc3a"`                                     |
 
 diskover creates the following fields for 'directory' doc type:
 
@@ -57,13 +57,15 @@ diskover creates the following fields for 'directory' doc type:
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                          |
 | `hardlinks`          | Hardlink count                              | `3`                                         |
 | `inode`              | Inode number                                | `652490`                                    |
-| `tag`                | File tag for diskover-web                   | `untagged`                                  |
-| `tag_custom`         | Custom file tag for diskover-web            | `version 8`                                  |
+| `tag`                | File tag for diskover-web                   | `"untagged"`                                  |
+| `tag_custom`         | Custom file tag for diskover-web            | `"version 8"`                                  |
 | `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`               |
-| `change_percent_filesize`      | Used by hotdirs                   | ``                                         |
-| `change_percent_items`      | Used by hotdirs                   | ``                                            |
-| `change_percent_items_files`      | Used by hotdirs                   | ``                                      |
-| `change_percent_items_subdirs`      | Used by hotdirs                   | ``                                    
+| `worker_name`        | Worker that crawled dir                     | `"shirosai-MBP.60226"`                                         |
+| `change_percent_filesize`      | Used by hotdirs                   | `0.234`                                         |
+| `change_percent_items`         | Used by hotdirs                   | `0.321`                                            |
+| `change_percent_items_files`   | Used by hotdirs                   | `0.182`                                      |
+| `change_percent_items_subdirs` | Used by hotdirs                   | `0.0`                                    
+
 
 diskover creates the following fields for 'diskspace' doc type:
 
