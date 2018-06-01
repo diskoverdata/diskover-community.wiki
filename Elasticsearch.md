@@ -4,6 +4,12 @@ diskover creates an index with the name from the config file or from the cli opt
 
 If you are doing crawls every week for example, you could name the indices diskover-2017.04.09, diskover-2017.04.16, diskover-2017.04.23, etc. **Index names are required to be `diskover-<string>`**.
 
+## Ageing/retiring indices
+These links may help you with managing your indices.
+https://www.elastic.co/guide/en/elasticsearch/guide/current/retiring-data.html
+https://www.elastic.co/guide/en/elasticsearch/client/curator/current/index.html
+https://www.elastic.co/blog/managing-time-based-indices-efficiently
+
 ## Append data to existing index
 
 If you are running parallel `diskover.py` processes you will need to use the `-n or --nodelete` cli argument to append data to an existing index. See below diagram for example of running multiple diskover.py processes and adding to single index. `diskover_worker_bot.py` processes add to the same index by default.
