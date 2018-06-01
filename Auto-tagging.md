@@ -10,5 +10,6 @@ To get worker bots to auto-tag, run diskover using the -A or --autotag cli arg.
 
 Below are some examples of patterns which will set "delete" tag and "autotag" custom tag for temporary/cache files and directories which have modified AND change times >90 days AND contain the words "Application Support" OR "Containers" in their full path names:
 
-files = [{"name": [], "ext": ["tmp*", "TMP*", "temp*", "TEMP*", "cache*", "CACHE*"], "path": ["Application Support", "Containers"], "mtime": 90, "atime": 0, "ctime": 90, "tag": "delete", "tag_custom": "autotag"}]
-dirs = [{"name": ["tmp", "TMP", "temp", "TEMP", "Temp", "cache*", "CACHE*", "Cache*"], "path": ["Application Support", "Containers"], "mtime": 90, "atime": 0, "ctime": 90, "tag": "delete", "tag_custom": "autotag"}]
+`files = [{"name": [], "ext": ["tmp*", "TMP*", "temp*", "TEMP*", "cache*", "CACHE*"], "path": ["Application Support", "Containers"], "mtime": 90, "atime": 0, "ctime": 90, "tag": "delete", "tag_custom": "autotag"}]`
+
+`dirs = [{"name": ["tmp", "TMP", "temp", "TEMP", "Temp", "cache*", "CACHE*", "Cache*"], "path": ["Application Support", "Containers"], "mtime": 90, "atime": 0, "ctime": 90, "tag": "delete", "tag_custom": "autotag"}]`
