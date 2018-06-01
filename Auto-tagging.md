@@ -1,5 +1,3 @@
-# Worker bot auto tagging
-
 To get worker bots to auto-tag, run diskover using the -A or --autotag cli arg.
 
 * pattern dictionaries are stored in two lists (one for files, one for dirs) in diskover.cfg "autotag" section (see diskover.cfg.sample) for diskover bots to use when auto-tagging, values are case-sensitive
