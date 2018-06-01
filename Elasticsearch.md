@@ -61,9 +61,9 @@ diskover creates the following fields for 'directory' doc type:
 | `tag_custom`         | Custom file tag for diskover-web            | `"version 8"`                                  |
 | `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`               |
 | `worker_name`        | Worker that crawled dir                     | `"shirosai-MBP.60226"`                                         |
-| `change_percent_filesize`      | Used by hotdirs                   | `0.234`                                         |
-| `change_percent_items`         | Used by hotdirs                   | `0.321`                                            |
-| `change_percent_items_files`   | Used by hotdirs                   | `0.182`                                      |
+| `change_percent_filesize`      | Used by hotdirs                   | `11.23`                                         |
+| `change_percent_items`         | Used by hotdirs                   | `2.10`                                            |
+| `change_percent_items_files`   | Used by hotdirs                   | `5.18`                                      |
 | `change_percent_items_subdirs` | Used by hotdirs                   | `0.0`                                    
 
 
