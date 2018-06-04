@@ -25,7 +25,7 @@ The best way to monitor worker bots is to use `rq info` or `rq-dashboard`. Insta
 
 # Stuck / idle workers in RQ/Redis
 
-Workers can become stuck/idle from cold shutdowns (SIGKILL), instead of warm shutdown (SIGINT or SIGTERM), and show up in rqinfo/rqdashboard. They will _**eventually**_ expire but if you want to flush them change into the directory where diskover is and run `sh diskover-bot-launcher.sh -r` or `python killredisconn.py`.
+Workers can become stuck/idle from cold shutdowns (SIGKILL), instead of warm shutdown (SIGINT or SIGTERM), and show up in rqinfo/rqdashboard. They will _**eventually**_ expire but if you want to flush them change into the directory where diskover is and run `sh diskover-bot-launcher.sh -R` or `python killredisconn.py`.
 
 If workers are still showing in rqinfo and rq-dashboard, kill/clear any failed jobs in rq-dashboard and run
 
