@@ -25,12 +25,17 @@ The best way to monitor worker bots is to use `rq info` or `rq-dashboard`. Insta
 
 # Stuck / idle workers in RQ/Redis
 
-Workers can become stuck/idle from cold shutdowns (SIGKILL), instead of warm shutdown (SIGINT or SIGTERM), and show up in rqinfo/rqdashboard. They will _**eventually**_ expire but if you want to flush them change into the directory where diskover is and run `sh diskover-bot-launcher.sh -R` or `python killredisconn.py`.
+Workers can become stuck/idle from cold shutdowns (SIGKILL), instead of warm shutdown (SIGINT or SIGTERM), and show up in rqinfo/rqdashboard. They will _**eventually**_ expire but if you want to flush them change into the directory where diskover is and run `sh diskover-bot-launcher.sh -R` or `python killredisconn.py`. To force remove clients from Redis run `sh diskover-bot-launcher.sh -f` or `python killredisconn.py -f` .
 
 If workers are still showing in rqinfo and rq-dashboard, kill/clear any failed jobs in rq-dashboard and run
 
 `redis-cli flushall`
 
 # Troubleshooting crawl/worker bots
+
+If bots are stuck see above for steps to remove bots from Redis. To flush out any jobs in `diskover_crawl` and `failed` rq queues run:
+
+`rq remove failed`
+`rq remove diskover-crawl`
 
 By default worker bot logs are turned off (set to False in diskover.cfg). **Turning on will slow down the crawl** but could be used for debugging workers during crawl. Also running diskover with verbose or debug flags can help with troubleshooting any crawl issues.
