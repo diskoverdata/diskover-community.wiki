@@ -27,6 +27,7 @@ There are several optimizations you can make for faster crawl times See [optimiz
 
 ## Benchmarks
 
+June 5, 2018, diskover v1.5.0-rc9
 ```
 158,620,810 files / 2,117,367 directories 788.69 TB used (1.36 PB total)
 5h 23m elapsed crawl time
