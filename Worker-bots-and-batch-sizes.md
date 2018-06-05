@@ -33,10 +33,14 @@ If workers are still showing in rqinfo and rq-dashboard, kill/clear any failed j
 
 # Troubleshooting crawl/worker bots
 
-If bots are stuck see above for steps to remove bots from Redis. To flush out any jobs in `diskover_crawl` and `failed` rq queues run:
+If bots are stuck see above for steps to remove bots from Redis.
 
-`rq remove failed`
+Looking in RQ queues for any Python stack trace errors can sometimes help to see why jobs are failing.
 
-`rq remove diskover-crawl`
+To flush out any jobs in `diskover_crawl` and `failed` rq queues run:
+
+`rq empty failed`
+
+`rq empty diskover-crawl`
 
 By default worker bot logs are turned off (set to False in diskover.cfg). **Turning on will slow down the crawl** but could be used for debugging workers during crawl. Also running diskover with verbose or debug flags can help with troubleshooting any crawl issues.
