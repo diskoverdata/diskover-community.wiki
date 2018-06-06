@@ -23,3 +23,15 @@ To see a list of options runs `sh diskover-gource.sh -h`.
 `$ python diskover.py --gourcemt -i diskover-2017.06.21 > diskover_gource.log`
 
 `$ sh diskover-gource.sh -m diskover_gource.log`
+
+## Running over ssh to a separate machine
+You would need to have python2/3 installed on it with the elasticsearch 5 python module.
+
+If you are running Windows 10, it has the ability to run bash scripts so maybe this will help you.
+https://www.howtogeek.com/261591/how-to-create-and-run-bash-shell-scripts-on-windows-10/
+
+Or on your Windows 10 box if you don't want to install python, you could redirect ssh stdout to a pipe (you will need to install an ssh client on windows 10, I have not tested this)
+
+`ssh user@diskovervm '( python diskover.py --gourcert -i diskover-indexname )' | sh diskover-gource.sh -r`
+
+https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/
