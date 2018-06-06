@@ -4,6 +4,10 @@ diskover creates an index with the name from the config file or from the cli opt
 
 If you are doing crawls every week for example, you could name the indices diskover-2017.04.09, diskover-2017.04.16, diskover-2017.04.23, etc. **Index names are required to be `diskover-<string>`**.
 
+## Creating an index per share
+
+It could be beneficial to create an index per share and create separate mounts for each share. That way you could run parallel crawls (diskover.py processes) to different indices and would get better crawl performance.
+
 ## Ageing/retiring indices
 These links may help you with managing your indices.
 https://www.elastic.co/guide/en/elasticsearch/guide/current/retiring-data.html
