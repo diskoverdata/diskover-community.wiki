@@ -24,8 +24,8 @@ To see a list of options runs `sh diskover-gource.sh -h`.
 
 `$ sh diskover-gource.sh -m diskover_gource.log`
 
-## Running over ssh to a separate machine
-You would need to have python2/3 installed on it with the elasticsearch 5 python module.
+## Running gource on a different machine
+You would need to have diskover downloaded, python2/3 installed with the elasticsearch 5 python module.
 
 If you are running Windows 10, it has the ability to run bash scripts so maybe this will help you.
 https://www.howtogeek.com/261591/how-to-create-and-run-bash-shell-scripts-on-windows-10/
