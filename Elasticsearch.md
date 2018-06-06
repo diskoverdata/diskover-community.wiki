@@ -16,7 +16,7 @@ https://www.elastic.co/blog/managing-time-based-indices-efficiently
 
 ## Append data to existing index
 
-If you are running parallel `diskover.py` processes and want any new data to be added to an existing index (don't delete the index), you will need to use the `-n or --nodelete` cli argument to append data to the index. See below diagram for example of running multiple diskover.py processes and adding to single index. `diskover_worker_bot.py` processes add to the same index by default (from the -i indexname flag).
+If you are running parallel `diskover.py` processes and want any new data to be added to an existing index (don't delete the index), you will need to use the `-n or --nodelete` cli argument to append data to the index. See below diagram for example of running multiple diskover.py processes and adding to single index. `diskover_worker_bot.py` processes add to the same index by default (from the -i indexname flag). **Keep in mind this could create duplicate es doc data as no check is done before adding to an existing index if that doc (file/dir) already exists.**
 
 ![diskover-diagram](https://github.com/shirosaidev/diskover/blob/master/docs/diskover-diagram.png?raw=true)
 
