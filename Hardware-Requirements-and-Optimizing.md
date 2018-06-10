@@ -38,6 +38,7 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/bulk.html
 * Some good information about optimizing and checking for any Redis issues:
 
 https://redis.io/topics/latencys
+
 https://scalegrid.io/blog/6-crucial-redis-monitoring-metrics/
 
 * Installing x-pack for Elasticsearch monitoring in Kibana, good to see ES cpu/mem/indexing rate/etc performance metrics during crawl and diskover-web usage:
