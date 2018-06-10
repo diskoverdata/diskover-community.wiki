@@ -35,6 +35,11 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/bulk.html
 
 * Running as many bots as your have cores or double the amount of cores can help with lowering crawl times. Distributing the crawl to multiple computers can also significantly reduce crawling times if indexing a very large storage server. GNU parallel could help with this to distribute crawls over ssh.
 
-* Some good information about optimizing and checking Redis latency issues
+* Some good information about optimizing and checking for any Redis issues:
 
-https://redis.io/topics/latency
+https://redis.io/topics/latencys
+https://scalegrid.io/blog/6-crucial-redis-monitoring-metrics/
+
+* Installing x-pack for Elasticsearch monitoring in Kibana, good to see ES cpu/mem/indexing rate/etc performance metrics during crawl and diskover-web usage:
+
+https://www.elastic.co/products/x-pack
