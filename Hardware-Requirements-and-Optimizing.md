@@ -2,7 +2,7 @@ There are several things you can do to make sure diskover and diskover-web are r
 
 * You will ideally want to run it on as many virtual cores that you can throw at it (20-40) so you can run many bots to help with the crawl. diskover itself is not memory intensive, but Elasticsearch (ES) and Redis like memory, so 8-32gb would be ideal. You will want to put the ES data/logs on as fast storage as you have attached to the vm, ssd/nvme/etc. The more files/dirs you are crawling, the more bots you will want to run. Bare min I would run it on would be 4gb mem and 4 cpu core, which would let you run about 8-10 bots.
 
-* If you can run it on bare-metal with ssd raid or nvme that is the preferred option for diskover and Elasticsearch. If not, try to give your VM maybe 20-40 cores and 64 GB memory so you can run many worker bots and increase the size of Java heap memory for ES.
+* If you can run it on bare-metal with ssd raid or nvme that is the preferred option for diskover and Elasticsearch. If not, try to give your VM maybe 20-40 cores and at least 8-16 GB memory so you can run many worker bots and increase the size of Java heap memory for ES (half of your mem up to 30GB).
 
 * You can optimize your index size using the diskover.cfg and adjusting the shards and replicas options. Default is 5 shards and 1 replica, but you could adjust based on number of nodes and your index size to get faster performance and smaller indices. You might want to lower the number of replicas and shards since there is no upside of having them on a 1 node setup. This way you save on memory and cpu by not doing unneccessary work.
 
