@@ -44,3 +44,7 @@ https://scalegrid.io/blog/6-crucial-redis-monitoring-metrics/
 * Installing x-pack for Elasticsearch monitoring in Kibana, good to see ES cpu/mem/indexing rate/etc performance metrics during crawl and diskover-web usage:
 
 https://www.elastic.co/products/x-pack
+
+* Good article for tuning ES for faster indexing during crawl:
+
+https://qbox.io/blog/maximize-guide-elasticsearch-indexing-performance-part-1
