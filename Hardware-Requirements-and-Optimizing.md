@@ -15,7 +15,7 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/replica-shards.html
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html
 
-* Increase index buffer size and lock memory (no swap) in elasticsearch.yml:
+* Increase index buffer size and turn on memory lock (no swap) in elasticsearch.yml:
 
 indices.memory.index_buffer_size: "1g"
 
