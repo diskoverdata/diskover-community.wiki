@@ -8,10 +8,11 @@ If you are doing crawls every week for example, you could name the indices disko
 
 It could be beneficial to create an index per share and create separate mounts for each share. That way you could run parallel crawls (diskover.py processes) to different indices and would get better crawl performance.
 
-## Combining indices after running multiple diskover.py crawl dispatchers using different rootdirs (-d /path).
-Force merge:
+## Combining indices
+You can use one of the below after running multiple diskover.py crawl dispatchers using different rootdirs (-d /path) and wanting the data to be/appear in a single index.
+* Force merge:
 https://www.elastic.co/guide/en/elasticsearch/reference/5.4/indices-forcemerge.html
-Index aliases:
+* Index aliases:
 https://cambium.consulting/articles/2018/2/22/our-favorite-elasticsearch-features-part-2-index-aliases
 
 ## Ageing/retiring indices
