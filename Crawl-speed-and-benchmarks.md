@@ -23,7 +23,7 @@ You could also speed up the crawl by running parallel `diskover.py` processes or
 
 ## Optimizing
 
-There are several optimizations you can make for faster crawl times See [optimizing](https://github.com/shirosaidev/diskover/wiki/Optimizing) page.
+There are several optimizations you can make for faster crawl times See [optimizing](https://github.com/shirosaidev/diskover/wiki/Hardware-Requirements-and-Optimizing) page.
 
 ## Benchmarks
 
