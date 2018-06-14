@@ -47,4 +47,4 @@ https://www.elastic.co/products/x-pack
 
 * Good article for tuning ES for faster indexing during crawl:
 
-https://qbox.io/blog/maximize-guide-elasticsearch-indexing-performance-part-1
+https://qbox.io/blog/maximize-guide-elasticsearch-indexing-performance-part-2
