@@ -1,9 +1,9 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
-                   [-I INDEX2] [-n] [-M MAXDEPTH] [-b BATCHSIZE] [-a] [-r]
-                   [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-B] [--qumulo]
-                   [--gourcert] [--gourcemt] [-q] [-v] [--debug]
-                   [--listplugins] [-V]
+                   [-I INDEX2] [-n] [-M MAXDEPTH] [-b BATCHSIZE] [-a] [-A]
+                   [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-B] [--qumulo]
+                   [--s3 FILE [FILE ...]] [--gourcert] [--gourcemt] [-q] [-v]
+                   [--debug] [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -27,6 +27,8 @@ optional arguments:
                         (default: 25)
   -a, --adaptivebatch   Adaptive batch size for sending to worker bots
                         (intelligent crawl)
+  -A, --autotag         Get bots to auto-tag files/dirs based on patterns in
+                        config
   -r, --reindex         Reindex directory (non-recursive)
   -R, --reindexrecurs   Reindex directory and all subdirs (recursive)
   -D, --finddupes       Find duplicate files in existing index and update
@@ -41,6 +43,8 @@ optional arguments:
   -B, --crawlbot        Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --qumulo              Qumulo storage type, use Qumulo api instead of scandir
+  --s3 FILE [FILE ...]  Import AWS S3 inventory csv file(s) (gzipped) to
+                        diskover index
   --gourcert            Get realtime crawl data from ES for gource
   --gourcemt            Get file mtime data from ES for gource
   -q, --quiet           Runs with no output
