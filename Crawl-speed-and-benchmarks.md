@@ -37,3 +37,14 @@ Intel core i7 cpu, 16 gb ram, nvme for es data/logs (bare metal)
 Quantum StorNext storage
 32 worker bots running on same host
 ```
+
+June 15, 2018, diskover v1.5.0-rc10
+```
+73,939 files / 8,271 directories 107.13 GB used (111.89 GB total)
+37s elapsed crawl time
+
+MacBook Pro (late 2013) Intel core i5 cpu, 4 gb ram, ssd es data/logs
+512 mb java heap size
+crawling local ssd
+8 worker bots running on same host
+```
