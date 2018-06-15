@@ -1,1 +1,0 @@
-**Since v1.5.0, diskover calculates directory sizes/item counts at the end of crawling.** When the diskover.py crawler/dispatcher exits, any remaining jobs in RQ will be dir size calculation jobs which are ES cpu bound tasks.
