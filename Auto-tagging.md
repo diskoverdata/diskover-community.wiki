@@ -1,12 +1,12 @@
 To get worker bots to auto-tag, run diskover using the -A or --autotag cli arg.
 
-* pattern dictionaries are stored in two lists (one for files, one for dirs) in diskover.cfg "autotag" section (see diskover.cfg.sample) for diskover bots to use when auto-tagging, values are case-sensitive
+* Pattern dictionaries are stored in two lists (one for files, one for dirs) in diskover.cfg "autotag" section (see diskover.cfg.sample) for diskover bots to use when auto-tagging, values are case-sensitive.
 
-* can include wildcard for ext, name or path like tmp* or TMP* or *tmp or *TMP* etc
+* You can include wildcard for ext, name or path like tmp* or TMP* or *tmp or *TMP* etc.
 
-* You can have as many patterns as you want in each `files` and `dirs` lists (in between the []). Patterns are matched and applied in order of list, so patterns that match at end will overwrite tags for patterns that matched previously
+* You can have as many patterns as you want in each `files` and `dirs` lists (in between the []). Once a file/dir matches a pattern it's tags are set and no more patterns are checked against the file/dir.
 
-* pattern keys are an AND operation, so name, ext, path, etc must match if supplied, you can set to 0 for times and [] (empty list) for name, ext, path, etc if you don't want to include those in pattern matching
+* Pattern keys are an **AND** operation, so name, ext, path, etc must match if supplied, you can set to 0 for times and [] (empty list) for name, ext, path, etc if you don't want to include those in pattern matching.
 
 ## Example patterns
 
