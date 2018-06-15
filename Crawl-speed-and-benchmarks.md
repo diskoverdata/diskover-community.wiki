@@ -34,7 +34,7 @@ June 5, 2018, diskover v1.5.0-rc9
 
 Intel core i7 cpu, 16 gb ram, nvme for es data/logs (bare metal)
 8 gb java heap size
-Quantum StorNext storage
+crawling Quantum StorNext storage
 32 worker bots running on same host
 ```
 
