@@ -31,6 +31,10 @@ files = .*,Thumbs.db,.DS_Store,._.DS_Store,.localized,desktop.ini
 ;files = [{"name": [], "name_exclude": [], "ext": ["tmp*", "TMP*", "temp*", "TEMP*", "cache*", "CACHE*"], "path": ["*/Application Support/*", "*/Containers/*"], "path_exclude": [], "mtime": 90, "atime": 0, "ctime": 90, "tag": "delete", "tag_custom": "autotag"}]
 ;dirs = [{"name": ["*tmp*", "*TMP*", "*temp*", "*TEMP*", "*Temp*", "*cache*", "*CACHE*", "*Cache*"], "name_exclude": ["*templates*", "*Templates*"], "path": ["*/Application Support/*", "*/Containers/*"], "path_exclude": [], "mtime": 90, "atime": 0, "ctime": 90, "tag": "delete", "tag_custom": "autotag"}]
 
+[treewalk]
+; number of processes to run when doing parallel tree walking of rootdir
+procs = 8
+
 [elasticsearch]
 ; uncomment the below three lines if you are using AWS ES
 ;aws = False
@@ -58,17 +62,24 @@ chunksize = 1000
 shards = 5
 ; number of replicas for index (default is 1)
 replicas = 1
+; the below settings are to optimize ES for crawling
+; index refresh interval (default is 1s), set to -1 to disable refresh during crawl (fastest performance but no index searches), after crawl is set back to 1s
+indexrefresh = 30s
+; disable replicas during crawl - set to True to turn off replicas or False to keep on (default False), after crawl is set back to replicas value above
+disablereplicas = True
+; transaction log flush threshold size (default 512mb)
+translogsize = 1gb
 
 [redis]
 host = 127.0.0.1
 port = 6379
 ;password =
-; how long directory times lives in Redis (seconds) (default 1 week)
+; how long directory keys lives in Redis (seconds)
 ; used for -I index2 when comparing directory times to get metadata from index2 instead of off disk
 dirtimesttl = 604800
 
 [workerbot]
-; enable bot logs (True or False)
+; enable bot logs (True or False), bot logs will slow down crawl, use for debugging only
 botlogs = False
 ; log file directory to store worker logs
 ; log files are named diskover_bot_worker_<workername>_<time>_log
@@ -89,6 +100,10 @@ port = 9999
 [dupescheck]
 ; read size (bytes) for md5 sum check
 readsize = 65536
+; max size (bytes) of files to check
+maxsize = 1073741824
+; bytes to check at start and end of file before doing md5 sum check
+checkbytes = 8
 
 [crawlbot]
 ; continuous scanner
