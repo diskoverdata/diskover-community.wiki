@@ -4,7 +4,7 @@ To import an Amazon S3 inventory file with diskover run:
 
 Multiple inventory files can be imported at same time by separating with space. **Files are required to be gzipped csv (csv.gz extension)**. You do not need to extract it ahead of time, diskover will read in the compressed file.
 
-Index names are required to be diskover-s3-<indexname>
+Index names are required to be `diskover-s3-<indexname>`
 
 Additional Elasticsearch fields are added to index mapping for S3 indices:
 
