@@ -1,9 +1,10 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
-                   [-I INDEX2] [-n] [-M MAXDEPTH] [-b BATCHSIZE] [-a] [-A]
-                   [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-B] [--qumulo]
-                   [--s3 FILE [FILE ...]] [--gourcert] [--gourcemt] [-q] [-v]
-                   [--debug] [--listplugins] [-V]
+                   [-I INDEX2] [-n] [-M MAXDEPTH] [-c MAXDCDEPTH]
+                   [-b BATCHSIZE] [-a] [-A] [-r] [-R] [-D] [-C INDEX2]
+                   [-H INDEX2] [-l] [-B] [--qumulo] [--s3 FILE [FILE ...]]
+                   [--gourcert] [--gourcemt] [-q] [-v] [--debug]
+                   [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -22,6 +23,9 @@ optional arguments:
   -n, --nodelete        Add data to existing index (default: overwrite index)
   -M MAXDEPTH, --maxdepth MAXDEPTH
                         Maximum directory depth to crawl (default: 100)
+  -c MAXDCDEPTH, --maxdcdepth MAXDCDEPTH
+                        Maximum directory depth to calculate directory
+                        sizes/items (default: 10)
   -b BATCHSIZE, --batchsize BATCHSIZE
                         Batch size (dir count) for sending to worker bots
                         (default: 25)
@@ -42,7 +46,8 @@ optional arguments:
   -l, --listen          Start socket server and listen for remote commands
   -B, --crawlbot        Starts up crawl bot continuous scanner to scan for dir
                         changes in index
-  --qumulo              Qumulo storage type, use Qumulo api instead of scandir
+  --qumulo              euemulo storage type, use Qumulo api instead of
+                        scandir
   --s3 FILE [FILE ...]  Import AWS S3 inventory csv file(s) (gzipped) to
                         diskover index
   --gourcert            Get realtime crawl data from ES for gource
