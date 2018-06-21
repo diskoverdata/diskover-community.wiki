@@ -55,9 +55,9 @@ wait = False
 ; chunk size for ES bulk operations (default is 500)
 chunksize = 1000
 ; number of shards for index (default is 5)
-shards = 5
+shards = 1
 ; number of replicas for index (default is 1)
-replicas = 1
+replicas = 0
 ; the below settings are to optimize ES for crawling
 ; index refresh interval (default is 1s), set to -1 to disable refresh during crawl (fastest performance but no index searches), after crawl is set back to 1s
 indexrefresh = 30s
@@ -70,9 +70,21 @@ translogsize = 1gb
 host = 127.0.0.1
 port = 6379
 ;password =
-; how long directory keys lives in Redis (seconds)
+; cache directory times in Redis
 ; used for -I index2 when comparing directory times to get metadata from index2 instead of off disk
+; set to True to cache dir times or False to turn off (default False)
+cachedirtimes = False
+; how long in seconds directory keys lives in Redis (default 1 day)
 dirtimesttl = 604800
+
+[adaptivebatch]
+; adaptive batch settings when using -a (intelligent crawling)
+; batchsize (numbers of dirs) to start at
+startsize = 50
+; maximum size of batch
+maxsize = 500
+; when adjusting batch size use this for +/- (increase when queues is > 0, decrease when 0)
+stepsize = 10
 
 [workerbot]
 ; enable bot logs (True or False), bot logs will slow down crawl, use for debugging only
@@ -80,6 +92,8 @@ botlogs = False
 ; log file directory to store worker logs
 ; log files are named diskover_bot_worker_<workername>_<time>_log
 logfiledir = /tmp
+; multithreaded es bulk add (to enable set to True, to disable set to False)
+multithreadbulkadd = True
 
 [paths]
 ; used by diskover socket server
@@ -105,7 +119,7 @@ checkbytes = 8
 ; continuous scanner
 ; time to sleep (seconds) between checking for directory changes
 sleeptime = 0.1
-; number of threads for checking directories
+; number of threads for checking directories, setting this to num of cores x2 is a good starting point
 threads = 8
 
 [gource]
