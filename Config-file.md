@@ -1,8 +1,10 @@
 diskover will read a local config file `diskover.cfg`. **It needs to be in the same directory as `diskover.py`**.
 
+diskover.cfg.sample should be copied to diskover.cfg and modified for your env.
+
 **Any changes to the config file, make sure and restart any workers to they read the new config.**
 
-Here you can exclude any directories and files you don't want to index separated by `,` (**spaces after comma are treated as part of file/directory name**).
+In diskover.cfg you can exclude any directories and files you don't want to index separated by `,` (**spaces after comma are treated as part of file/directory name**).
 
 Elasticsearch hostname (endpoint), port and index name are also set here. If you are using AWS ES, set `aws = True` and `port = 443` and set the host to the endpoint in your AWS ES console. If you are running Elasticsearch on your localhost or lan, comment out or set `aws = False` and the default port is `9200`. **If you installed Elasticsearch X-Pack, uncomment and set user/password for http-auth**.
 
