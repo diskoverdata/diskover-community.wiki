@@ -77,6 +77,10 @@ cachedirtimes = False
 ; how long in seconds directory keys lives in Redis (default 1 day)
 dirtimesttl = 604800
 
+[treethreads]
+; number of threads to use for tree walking down directories in rootdir (cores x 2 might be a good start)
+threads = 8
+
 [adaptivebatch]
 ; adaptive batch settings when using -a (intelligent crawling)
 ; batchsize (numbers of dirs) to start at
@@ -92,8 +96,6 @@ botlogs = False
 ; log file directory to store worker logs
 ; log files are named diskover_bot_worker_<workername>_<time>_log
 logfiledir = /tmp
-; multithreaded es bulk add (to enable set to True, to disable set to False)
-multithreadbulkadd = True
 
 [paths]
 ; used by diskover socket server
