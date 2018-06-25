@@ -15,7 +15,7 @@ $ sudo python /path/to/diskover.py -m 180 -s 1024
 
 Running multiple worker bots (a good start is around cpu cores x 2) will help speed up crawls and consume the queue faster. Increasing batch size (dir count) to send to worker bots or trying -a for adaptive batch might also help.
 
-Using the -I (--index2) flag and providing a previous index will use metadata from the previous index in ES rather than stat calls to the disk when the directory modified times (last_modified) times are the same. The directory and all it's files metadata will be pulled from ES rather than off disk.
+Using the -I (--index2) flag and providing a previous index will use metadata from the previous index in ES rather than stat calls to the disk when the directory modified times (last_modified) times are the same. The directory and all it's files metadata will be pulled from ES rather than off disk. **Requires enabling directory times to be cached in Redis (setting in diskover.cfg).**
 
 You could also speed up the crawl by running parallel `diskover.py` processes or using GNU parallel with ssh to different machines (or a render farm) and bulk loading into the same `diskover-<name>` index in Elasticsearch. Below is a diagram showing this example.
 
