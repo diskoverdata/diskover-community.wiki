@@ -1,6 +1,6 @@
 To find duplicate files in an existing index (after crawl finishes), run:
 
-`python diskover.py -i <INDEX> --finddupes`.
+`python diskover.py -i <INDEX> --finddupes`
 
 ## How does diskover find dupes?
 
