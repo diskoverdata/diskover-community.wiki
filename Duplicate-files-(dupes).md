@@ -2,7 +2,17 @@ To find duplicate files in an existing index (after crawl finishes), run:
 
 `python diskover.py -i <INDEX> --finddupes`.
 
-Files which have same [filehash](https://github.com/shirosaidev/diskover/wiki/Elasticsearch#filehash) will have their first and last few bytes compared and also MD5 sum comparison to verify if actual duplicate file. If they  are duplicates, the files will have their `dupe_md5` field set to their md5sum. Default for new crawls sets `dupe_md5` to "" (empty). You can also set minimum file size (MB) using `-s` or `--minsize`. Run more diskover_worker_bots.py to help with the dupe checking redis queue.
+## How does diskover find dupes?
+
+diskover uses an algorithm using 3 passes for finding duplicate files.
+
+1. When a crawl is run, each file doc has a [filehash](https://github.com/shirosaidev/diskover/wiki/Elasticsearch#filehash) field entry which is a md5 hash of the file's filesize+mtime values.
+
+2. Files which have same filehash will have their first and last few bytes (setting in diskover.cfg) compared and a md5 byte hash will be generated of the byte data (data is encoded in base64 before md5 hashing. 
+
+3. If there are files with matching byte hashes, an MD5 checksum is performed on each file to verify if actual duplicate file. If they are duplicates, the files will have their `dupe_md5` field set to their md5sum.
+
+Default for new crawls sets `dupe_md5` to "" (empty). You can also set minimum file size (MB) using `-s` or `--minsize`. Run more diskover_worker_bots.py to help with the dupe checking redis queue.
 
 In the config file there is a `readsize` option under `dupescheck` section for adjusting the amount of bytes to read in at a time (to avoid loading whole file into memory). Adjust this depending on the size of the files being md5 sum checked. 65536 bytes (64KB) is the default.
 
