@@ -10,6 +10,6 @@ Edit diskover.cfg qumulo section (see diskover.cfg.sample) for your environment 
 
 Run diskover using the `--qumulo` cli option which will use the Qumulo api instead of nfs/cifs mount to crawl the tree and fetch metadata.
 
-Indices are required to be named `diskover-qumulo-indexname` when using --qumulo.
+Indices are required to be named `diskover_qumulo-<indexname>` when using --qumulo.
 
 **Qumulo api does not support access time so that has been removed from indices created with --qumulo. Added is creation_time field.**
