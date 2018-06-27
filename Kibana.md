@@ -8,6 +8,10 @@ To use the diskover dashboards, import the saved objects file `export.json` into
 
 If nothing is showing in the dashboard, go to `Management > Index Patterns > diskover-*` and then hit the `refresh icon`.
 
+## Kibana scripted field
+
+This is used for combining the fields `filename` with `path_parent` to create a `fullpath` field which is used by diskover dashboards. To create the scripted field, go to the management tab in Kibana and click the diskover-* index pattern. Then click the scripted fields tab and click add scripted field. The name should be `fullpath` and language `painless`, set type and format to `string`. In the script box enter in `doc['path_parent'].value + '/' + doc['filename'].value` and then save the field.
+
 ## Kibana Field Formatting
 
 This will help make the dashboard easier to read like in the screenshot for filesize and dates. In Kibana go to `Management > Index Patterns > diskover-*`. In the `Fields tab` click the `edit icon` under controls column for `filesize` field. Change the format to `bytes` and click `Update Field`. For `access_time, modified_time, and change_time`, edit the fields and change the format to `date` and set the format pattern to `MM-DD-YYYY, HH:mm` and click `Update Field`.
