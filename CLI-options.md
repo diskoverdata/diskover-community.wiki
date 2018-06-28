@@ -25,10 +25,10 @@ optional arguments:
                         Maximum directory depth to crawl (default: 100)
   -c MAXDCDEPTH, --maxdcdepth MAXDCDEPTH
                         Maximum directory depth to calculate directory
-                        sizes/items (default: 10)
+                        sizes/items (default: 100)
   -b BATCHSIZE, --batchsize BATCHSIZE
                         Batch size (dir count) for sending to worker bots
-                        (default: 25)
+                        (default: 50)
   -a, --adaptivebatch   Adaptive batch size for sending to worker bots
                         (intelligent crawl)
   -A, --autotag         Get bots to auto-tag files/dirs based on patterns in
