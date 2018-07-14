@@ -12,8 +12,7 @@ There are two ova image files, **diskover_ver.ova** is for the main crawl job di
 
 ## Importing to VMware esxi
 
-The ova's were created using VMware ovftool 4.2.0, sha256 algorithm. You can import into esxi using this tool.
-https://www.vmware.com/support/developer/ovf/. If you have trouble importing into esxi, here is a vmware kb page explaining how to convert the ova to sha1. https://kb.vmware.com/s/article/2151537. If you get an error saying "Unable to access file... end of OVA file reached..." see this page https://oitibs.com/fix-esxi-failed-to-deploy-ovf/ .
+The ova's were created using VMware ovftool 4.2.0, sha1 algorithm and level 9 compression. You can import into esxi using this tool https://www.vmware.com/support/developer/ovf/ .
 
 ***
 
