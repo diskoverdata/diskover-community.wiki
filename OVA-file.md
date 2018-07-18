@@ -31,6 +31,8 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Change the password for the diskover user, default password is diskover.
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
+* Copy diskover.cfg.sample to diskover.cfg in /usr/local/diskover and make any changes you want for your env.
+* Edit diskover-bot-launcher.sh in /usr/local/diskover and set the amount of worker bots (processes) you want to start (default is 8).
 * Partition and format (make a new filesystem using ext4) on the second virtual hard disk, mount it and set it to mount at boot.
 * Move (not copy) over any existing directories/files from old es data dir /var/lib/elasticsearch/ (this directory needs to be empty after for ES to start). Set owner/group of second disk mount point directory and all dirs/files to elasticsearch:elasticsearch.
 * Adjust Elasticsearch data directory paths (data and log dir) in /etc/elasticsearch/elasticsearch.yml and /etc/default/elasticsearch for your new virtual hard drive mount point path. You will need to use sudo (sudo -s) to edit the files in /etc/elasticsearch.
@@ -100,7 +102,7 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Change the password for the diskover user, default password is diskover.
 * Adjust date/time/timezone and ntp for your location.
 * Adjust apt repository download mirrors for your location.
-* Edit diskover.cfg in /usr/local/diskover and set your redis host and elasticsearch host, this is used by diskover_worker_bot.py.
+* Copy diskover.cfg.sample to diskover.cfg in /usr/local/diskover. Edit diskover.cfg and set your redis host and elasticsearch host, this is used by diskover_worker_bot.py.
 * Edit diskover-bot-launcher.sh in /usr/local/diskover and set the amount of worker bots (processes) you want to start (default is 8).
 * Restart diskover-bot-launcher service `sudo systemctl restart diskover-bot-launcher` (auto starts at boot)
 * By default this systemd script is set to run diskover-bot-launcher.sh and all bots using the diskover user. If you want the bots to run as root user you will have to edit the systemd script in /etc/systemd/system/diskover-bot-launcher.service and reload systemd using `sudo systemctl daemon-reload` and then restart diskover-bot-launcher service.
