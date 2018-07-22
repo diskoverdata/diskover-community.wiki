@@ -22,11 +22,15 @@ find and tag duplicate files in index:
 
 `{"action": "finddupes", "index": "diskover-2017.04.22"}`
 
+find hotdirs calculating change percents from prev. index2:
+
+`{"action": "hotdirs", "index": "diskover-2017.04.22", "index2": "diskover-2017.04.15"}`
+
 crawl directory using adaptive batch and save to index:
 
 `{"action": "crawl", "path": "/Users/cp", "index": "diskover-2017.10.06", "adaptivebatch": "True"}`
 
-crawl directory (recursive) using batchsize of 25 and save to default index:
+crawl directory (recursive) using batchsize of 25 and save to default index (in diskover.cfg):
 
 `{"action": "crawl", "path": "/Users/cp/Downloads", "batchsize": "25"}`
 
