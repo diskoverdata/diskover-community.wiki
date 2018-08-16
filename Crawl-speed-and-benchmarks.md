@@ -55,5 +55,5 @@ Aug 15, 2018, diskover v1.5.0-rc14
 58s elapsed crawl time
 
 docker in unraid storage
-8 worker bots running in single diskover docker image
+8 worker bots running in single diskover docker container
 ```
