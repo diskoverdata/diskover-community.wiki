@@ -84,10 +84,10 @@ diskover creates the following fields for 'diskspace' doc type:
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                                 |
-| `total`              | Total disk space of path                    | `120137519104`                                     |
-| `used`               | Used disk space of path                     | `106067390464`                                    |
-| `free`               | Free disk space of path                     | `14070128640`                                    |
-| `available`          | Available disk space of path                | `13807984640`                                   |
+| `total`              | Total disk space of path (bytes)            | `120137519104`                                     |
+| `used`               | Used disk space of path (bytes)             | `106067390464`                                    |
+| `free`               | Free disk space of path (bytes)             | `14070128640`                                    |
+| `available`          | Available disk space of path (bytes)        | `13807984640`                                   |
 | `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`                          |
 
 diskover creates the following fields for 'crawlstat' doc type:
@@ -95,7 +95,7 @@ diskover creates the following fields for 'crawlstat' doc type:
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                            |
-| `state`              | running,finished_crawl,finished_dircalc     | `"running"`                              |
+| `state`              | State of crawl: running, finished_crawl, finished_dircalc     | `"running"`                              |
 | `crawl_time`         | Elapsed time of crawl (seconds)             | `86.539`                      |
 | `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`             |
 
