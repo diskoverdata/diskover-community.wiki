@@ -25,9 +25,7 @@ https://www.elastic.co/blog/managing-time-based-indices-efficiently
 
 ## Append data to existing index
 
-If you are running parallel `diskover.py` processes and want any new data to be added to an existing index (don't delete the index), you will need to use the `-n or --nodelete` cli argument to append data to the index. See below diagram for example of running multiple diskover.py processes and adding to single index. `diskover_worker_bot.py` processes add to the same index by default (from the -i indexname flag). **Keep in mind this could create duplicate es doc data as no check is done before adding to an existing index if that doc (file/dir) already exists.**
-
-![diskover-diagram](https://github.com/shirosaidev/diskover/blob/master/docs/diskover-diagram.png?raw=true)
+If you want any new data to be added to an existing index (don't delete the index), you will need to use the `-n or --nodelete` cli argument to append data to the index. **Keep in mind this could create duplicate es doc data as no check is done before adding to an existing index if that doc (file/dir) already exists.**
 
 ## Generated fields
 
@@ -74,6 +72,7 @@ diskover creates the following fields for 'directory' doc type:
 | `tag_custom`         | Custom file tag for diskover-web            | `"version 8"`                                  |
 | `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`               |
 | `worker_name`        | Worker that crawled dir                     | `"shirosai-MBP.60226"`                                         |
+| `crawl_time`         | Elapsed time (sec) to crawl dir             | `0.245`                                         |
 | `change_percent_filesize`      | Used by hotdirs                   | `11.23`                                         |
 | `change_percent_items`         | Used by hotdirs                   | `2.10`                                            |
 | `change_percent_items_files`   | Used by hotdirs                   | `5.18`                                      |
@@ -96,8 +95,8 @@ diskover creates the following fields for 'crawlstat' doc type:
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
 | `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                            |
-| `worker_name`        | Worker bot name (hostname.pid)              | `shirosai-MBP.32690`                     |
-| `crawl_time`         | Elapsed time of crawl (seconds)             | `86.53970193862915`                      |
+| `state`              | running,finished_crawl,finished_dircalc     | `"running"`                              |
+| `crawl_time`         | Elapsed time of crawl (seconds)             | `86.539`                      |
 | `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`             |
 
 diskover creates the following fields for 'worker' doc type:
@@ -107,8 +106,8 @@ diskover creates the following fields for 'worker' doc type:
 | `worker_name`        | Worker bot name (hostname.pid)              | `shirosai-MBP.32690`                     |
 | `dircount`           | Number of directories processed             | `9999`                                   |
 | `filecount`          | Number of files processed                   | `9999`                                   |
-| `bulk_time`          | Elapsed time to bulk add to ES (seconds)    | `0.0443170071`                           |
-| `crawl_time`         | Elapsed time to crawl items (seconds)       | `0.0047168732`                           |
+| `bulk_time`          | Elapsed time to bulk add to ES (seconds)    | `0.044`                                   |
+| `crawl_time`         | Elapsed time to crawl items (seconds)       | `0.005`                                  |
 | `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`             |
 
 **Note: All date fields are stored as UTC time in Elasticsearch. diskover-web displays dates in UTC, Kibana displays dates using your local timezone.**
