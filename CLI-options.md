@@ -1,7 +1,7 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-n] [-M MAXDEPTH] [-c MAXDCDEPTH]
-                   [-b BATCHSIZE] [-a] [-A] [-r] [-R] [-D] [-C INDEX2]
+                   [-b BATCHSIZE] [-a] [-A] [-O] [-r] [-R] [-D] [-C INDEX2]
                    [-H INDEX2] [-l] [-B] [--qumulo] [--s3 FILE [FILE ...]]
                    [--gourcert] [--gourcemt] [-q] [-v] [--debug]
                    [--listplugins] [-V]
@@ -19,7 +19,8 @@ optional arguments:
                         Elasticsearch index name (default: from config)
   -I INDEX2, --index2 INDEX2
                         Compare directory times with previous index to get
-                        metadata from index2 instead of off disk
+                        metadata from index2 instead of off disk (requires
+                        cached dir times in Redis)
   -n, --nodelete        Add data to existing index (default: overwrite index)
   -M MAXDEPTH, --maxdepth MAXDEPTH
                         Maximum directory depth to crawl (default: 100)
@@ -33,6 +34,7 @@ optional arguments:
                         (intelligent crawl)
   -A, --autotag         Get bots to auto-tag files/dirs based on patterns in
                         config
+  -O, --optimizeindex   Optimize index at end of crawl (reduce size)
   -r, --reindex         Reindex directory (non-recursive)
   -R, --reindexrecurs   Reindex directory and all subdirs (recursive)
   -D, --finddupes       Find duplicate files in existing index and update
@@ -46,8 +48,7 @@ optional arguments:
   -l, --listen          Start socket server and listen for remote commands
   -B, --crawlbot        Starts up crawl bot continuous scanner to scan for dir
                         changes in index
-  --qumulo              euemulo storage type, use Qumulo api instead of
-                        scandir
+  --qumulo              Qumulo storage type, use Qumulo api instead of scandir
   --s3 FILE [FILE ...]  Import AWS S3 inventory csv file(s) (gzipped) to
                         diskover index
   --gourcert            Get realtime crawl data from ES for gource
