@@ -36,7 +36,6 @@ diskover creates the following fields for 'file' doc type:
 | `last_modified`      | Last modification date                      | `2017-03-15T19:26:28`                       |
 | `last_access`        | Last access date                            | `2017-05-04T06:03:34`                       |
 | `last_change`        | Last change date                            | `2017-04-20T05:21:49`                      |
-| `worker_name`        | Worker that crawled file                    | `"shirosai-MBP.60226"`                                         |
 | `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`                          |
 | `filesize`           | File size in bytes                          | `50502536`                                  |
 | `filename`           | Original file name                          | `"mypic.png"`                               |
@@ -71,7 +70,6 @@ diskover creates the following fields for 'directory' doc type:
 | `tag`                | File tag for diskover-web                   | `"untagged"`                                  |
 | `tag_custom`         | Custom file tag for diskover-web            | `"version 8"`                                  |
 | `indexing_date`      | Indexing date                               | `2017-05-17T06:09:12.738997`               |
-| `worker_name`        | Worker that crawled dir                     | `"shirosai-MBP.60226"`                                         |
 | `crawl_time`         | Elapsed time (sec) to crawl dir             | `0.245`                                         |
 | `change_percent_filesize`      | Used by hotdirs                   | `11.23`                                         |
 | `change_percent_items`         | Used by hotdirs                   | `2.10`                                            |
@@ -94,9 +92,9 @@ diskover creates the following fields for 'crawlstat' doc type:
 
 |         Field        |                Description                  |                    Example                  |
 |----------------------|---------------------------------------------|---------------------------------------------|
-| `path`               | Path of directory crawled (keyword)         | `"/tmp/dir1"`                            |
+| `path`               | Rootpath crawled (keyword)                  | `"/tmp/dir1"`                            |
 | `state`              | State of crawl: running, finished_crawl, finished_dircalc     | `"running"`                              |
-| `crawl_time`         | Elapsed time of crawl (seconds)             | `86.539`                      |
+| `crawl_time`         | Elapsed time of crawl (seconds)             | `86.539`                                 |
 | `indexing_date`      | Indexing date                               | `2017-11-30T08:38:24.458789`             |
 
 diskover creates the following fields for 'worker' doc type:
