@@ -4,6 +4,8 @@ There are several things you can do to make sure diskover and diskover-web are r
 
 * If you can run it on bare-metal with ssd raid or nvme that is the preferred option for diskover and Elasticsearch. If not, try to give your VM maybe 20-40 cores and at least 8-16 GB memory so you can run many worker bots and increase the size of Java heap memory for ES (half of your mem up to 30GB).
 
+* Different network storage mount types can also really affect crawl speeds. Smb/cifs v1 is not recommended as it is very slow to crawl. Use smb/cifs v2 or v3 or nfs. Ideally you will run the diskover processes as close to the storage as possible such as in docker directly running on the storage.
+
 * You can optimize your index size using the diskover.cfg and adjusting the shards and replicas options. Default is 5 shards and 1 replica, but you could adjust based on number of nodes and your index size to get faster performance and smaller indices. You might want to lower the number of replicas and shards since there is no upside of having them on a 1 node setup. This way you save on memory and cpu by not doing unnecessary work.
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/overallocation.html
@@ -29,8 +31,6 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/indexing-performance
 * Setting Elasticsearch bulk size for your environment in the diskover.cfg.
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/bulk.html
-
-* Different network storage mount types can also help or hurt performance of crawls. Smb/cifs v1 is not recommended as it is very slow to crawl. Use smb/cifs v2 or v3 or nfs.
 
 * Setting max ES connections in diskover.cfg. Sets the amount of connections left open to ES while crawling.
 
