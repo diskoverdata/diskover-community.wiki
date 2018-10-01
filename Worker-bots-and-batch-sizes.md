@@ -6,7 +6,7 @@ To see cli options for worker bots use -h.
 
 **If you are going to run worker bots on hosts other than localhost (ES/Redis host), you will need to edit redis config file (usually located in /etc/redis/redis.conf) and set protected-mode to no (default is yes).**
 
-When diskover.py first starts crawling it looks at top-level directories in rootdir (-d /path) and creates a thread for each directory (maxdepth 1). Each directory is walked any any directories (and it's files) are enqueued into Redis. Worker bots consume these directory jobs in the queue and will crawl the directory and all its file's meta and bulk load the data into ES index after scraping the meta.
+When diskover.py first starts crawling it starts walking the tree from top-level directory rootdir (-d /path) down. Any directory (and it's files) are enqueued into Redis. Worker bots consume these directory jobs in the queue and will crawl the directory and all its file's meta and bulk load the data into ES index after scraping the meta.
 
 At the end of crawling worker bots also help with calculating directory sizes and updating ES index directory docs filesize and items fields.
 
@@ -16,8 +16,7 @@ In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, 
 
 # Batch sizes
 
-Batch size -b flag is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. If you find that workers are idle, try to reduce the batch size, if the queue size is very large you could increase or add more workers. There is also adaptive batch using -a which auto adjusts the batch size during crawl.
-
+Batch size -b flag is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. If you find that workers are idle, try to reduce the batch size, if the queue size is very large you could increase or add more workers. There is also adaptive batch using -a which auto adjusts the batch size during crawl (recommended).
 
 # Monitoring worker bots
 
