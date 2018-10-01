@@ -13,7 +13,7 @@ $ cd /path/you/want/to/crawl
 $ sudo python /path/to/diskover.py -m 180 -s 1024
 ```
 
-Running multiple worker bots (a good start is around cpu cores x 2) will help speed up crawls and consume the queue faster. Adjusting **threads** setting in diskover.cfg **treethreads** section to be cpu cores x2 will also help to speed up crawling and keep bots busy.
+Running multiple worker bots (a good start is around cpu cores x 2) will help speed up crawls and consume the queue faster.
 
 Using the -I (--index2) flag and providing a previous index will use metadata from the previous index in ES rather than stat calls to the disk when the directory modified times (last_modified) times are the same. The directory and all it's files metadata will be pulled from ES rather than off disk. **Requires enabling directory times to be cached in Redis (setting in diskover.cfg).**
 
