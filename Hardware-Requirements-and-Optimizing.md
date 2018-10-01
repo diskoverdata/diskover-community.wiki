@@ -4,7 +4,7 @@ There are several things you can do to make sure diskover and diskover-web are r
 
 * If you can run it on bare-metal with ssd raid or nvme that is the preferred option for diskover and Elasticsearch. If not, try to give your VM maybe 20-40 cores and at least 8-16 GB memory so you can run many worker bots and increase the size of Java heap memory for ES (half of your mem up to 30GB).
 
-* You can optimize your index size using the diskover.cfg and adjusting the shards and replicas options. Default is 5 shards and 1 replica, but you could adjust based on number of nodes and your index size to get faster performance and smaller indices. You might want to lower the number of replicas and shards since there is no upside of having them on a 1 node setup. This way you save on memory and cpu by not doing unneccessary work.
+* You can optimize your index size using the diskover.cfg and adjusting the shards and replicas options. Default is 5 shards and 1 replica, but you could adjust based on number of nodes and your index size to get faster performance and smaller indices. You might want to lower the number of replicas and shards since there is no upside of having them on a 1 node setup. This way you save on memory and cpu by not doing unnecessary work.
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/overallocation.html
 
@@ -30,11 +30,7 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/indexing-performance
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/bulk.html
 
-
-* Mount options can also help performance of crawls, here are a few to try for optimizing for read only nfs. Since we are running on local network and just grabbing meta we can use udp and keep the read sizes low to reduce overhead. **Note, smb v1 is not recommended as it is very slow to crawl. Use smb v2 or v3 or nfs.**
-
-`-o ro,udp,proto=udp,noatime,nodiratime,rsize=1024,dsize=1024,vers=3,rdirplus,nosuid,nodev`
-
+* Different network storage mount types can also help or hurt performance of crawls. Smb/cifs v1 is not recommended as it is very slow to crawl. Use smb/cifs v2 or v3 or nfs.
 
 * Setting max ES connections in diskover.cfg. Sets the amount of connections left open to ES while crawling.
 
