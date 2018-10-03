@@ -12,4 +12,8 @@ Run diskover using the `--qumulo` cli option which will use the Qumulo api inste
 
 Indices are required to be named `diskover_qumulo-<indexname>` when using --qumulo.
 
+Example to start crawl:
+
+`python diskover.py --qumulo -i diskover_qumulo-index1 -d /rootdir`
+
 **Qumulo api does not support access time so that has been removed from indices created with --qumulo. Added is creation_time field.**
