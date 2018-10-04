@@ -56,8 +56,8 @@ docker in unraid storage
 
 Oct 4, 2018, diskover v1.5.0-rc17
 ```
-73,071 files / 8,524 directories 101.02 GB used (111.89 GB total)
-19s elapsed crawl time
+73,150 files / 8,532 directories 101.04 GB used (111.89 GB total)
+16s elapsed crawl time
 
 MacBook Pro (late 2013) Intel core i5 cpu, 4 gb ram, ssd es data/logs
 512 mb java heap size
