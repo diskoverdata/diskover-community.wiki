@@ -24,6 +24,9 @@ To see a list of options runs `sh diskover-gource.sh -h`.
 
 `$ sh diskover-gource.sh -m diskover_gource.log`
 
+## Speed up crawl rate
+To change the relative speed of the crawling, decrease the maxfilelag setting in diskover.cfg to for example 0.01 and also change to same value in diskover-gource.sh. Default is 0.1.
+
 ## Running gource on a different machine
 On the machine with gource, you would need to have diskover downloaded, python2/3 installed with the elasticsearch 5 python module.
 
