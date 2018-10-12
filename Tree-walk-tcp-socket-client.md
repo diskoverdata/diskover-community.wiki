@@ -19,4 +19,4 @@ TREEWALK_METHOD can be one of **oswalk**, **scandir** or **ls**. scandir and ls 
 ROOTDIR_LOCAL is the local directory path on the storage that you want to tree walk from.
 ROOTDIR_REMOTE is the mount that the crawl bots see to the same directory on storage as ROOTDIR_LOCAL, this path replaces ROOTDIR_LOCAL by the client before sending to diskover proxy so bots can locate that path on their end.
 
-Experiment with the batch size to get the best queue fill rate in Redis and best optimization of the tcp connection. The client sends 4 simultaneous tcp streams (threads) of pickle data to the diskover proxy.
+Experiment with the batch size to get the best queue fill rate in Redis and best optimization of the tcp connection. The client sends up to THREADS simultaneous tcp streams of pickle data to the diskover proxy.
