@@ -8,13 +8,13 @@ Next, start the diskover dispatcher in socket server mode (proxy) for the tree w
 
 And now to start the tree walk client on your storage locally
 
-Usage: diskover-treewalk-client.py TCP_IP TCP_PORT BATCH_SIZE THREADS TREEWALK_METHOD ROOTDIR_LOCAL ROOTDIR_REMOTE
+`Usage: diskover-treewalk-client.py TCP_IP TCP_PORT BATCH_SIZE THREADS TREEWALK_METHOD ROOTDIR_LOCAL ROOTDIR_REMOTE`
 
 `python diskover-treewalk-client.py socketserverip 9998 10 4 oswalk /ifs/data /mnt/isilon`
 
 THREADS is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
 
-TREEWALK_METHOD can be one of oswalk, scandir or ls. scandir and ls might be faster than oswalk so try one of those if oswalk is not tree walking fast enough.
+TREEWALK_METHOD can be one of **oswalk**, **scandir** or **ls**. scandir and ls might be faster than oswalk so try one of those if oswalk is not tree walking fast enough.
 
 ROOTDIR_LOCAL is the local directory path on the storage that you want to tree walk from.
 ROOTDIR_REMOTE is the mount that the crawl bots see to the same directory on storage as ROOTDIR_LOCAL, this path replaces ROOTDIR_LOCAL by the client before sending to diskover proxy so bots can locate that path on their end.
