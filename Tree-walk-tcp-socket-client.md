@@ -1,4 +1,4 @@
-The tree walk client can run directly on the storage using Python 2 or 3 with no extra python dependencies from pip. If you are finding nfs/cifs crawls slow, this might help.
+The tree walk client can run directly on the storage using Python 2 or 3 with no extra python dependencies from pip. If you are finding nfs/cifs crawls slow or queue at 0 a lot of bots not being busy enough, this might help.
 
 First you need to start the diskover dispatcher in socket server mode (proxy) for the tree walk client to communicate with and send batches of directory listings (pickle).
 
