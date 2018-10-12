@@ -1,0 +1,14 @@
+The tree walk client can run directly on the storage using Python 2 or 3 with no extra python dependencies from pip. If you are finding nfs/cifs crawls slow, this might help.
+
+First you need to start the diskover dispatcher in socket server mode (proxy) for the tree walk client to communicate with and send batches of directory listings (pickle).
+
+`python diskover.py -i diskover-indexname -d /mnt/isilon/somedir -a -L --debug`
+
+And now to start the tree walk client on your storage locally
+
+Usage: diskover-treewalk-client.py TCP_IP TCP_PORT BATCH_SIZE ROOTDIR_LOCAL ROOTDIR_REMOTE
+
+`python diskover-treewalk-client.py socketserverip 9998 10 /ifs/data /mnt/isilon`
+
+ROOTDIR_LOCAL is the local directory path on the storage
+ROOTDIR_REMOTE is the mount that the crawl bots see to the same directory on storage as ROOTDIR_LOCAL, this path gets translated by the client before sending to diskover proxy so bots can locate that path on their end.
