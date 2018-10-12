@@ -14,7 +14,7 @@ And now to start the tree walk client on your storage locally
 
 THREADS is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
 
-TREEWALK_METHOD can be one of **oswalk**, **scandir** or **ls**. scandir and ls might be faster than oswalk so try one of those if oswalk is not tree walking fast enough. **ls is buggy**
+TREEWALK_METHOD can be one of **oswalk**, **scandir** or **ls**. scandir and ls might be faster than oswalk so try one of those if oswalk is not tree walking fast enough. **_ls is buggy_**
 
 ROOTDIR_LOCAL is the local directory path on the storage that you want to tree walk from.
 ROOTDIR_REMOTE is the mount that the crawl bots see to the same directory on storage as ROOTDIR_LOCAL, this path replaces ROOTDIR_LOCAL by the client before sending to diskover proxy so bots can locate that path on their end.
