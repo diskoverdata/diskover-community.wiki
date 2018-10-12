@@ -2,7 +2,7 @@ The tree walk client can run directly on the storage using Python 2 or 3 with no
 
 First you need to start the diskover dispatcher in socket server mode (proxy) for the tree walk client to communicate with and send batches of directory listings (pickle).
 
-`python diskover.py -i diskover-indexname -d /mnt/isilon/somedir -a -L --debug`
+`python diskover.py -i diskover-indexname -d /mnt/isilon -a -L --debug`
 
 And now to start the tree walk client on your storage locally
 
