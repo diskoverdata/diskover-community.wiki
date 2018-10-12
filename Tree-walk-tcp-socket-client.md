@@ -10,7 +10,7 @@ And now to start the tree walk client on your storage locally
 
 `Usage: diskover-treewalk-client.py TCP_IP TCP_PORT BATCH_SIZE THREADS TREEWALK_METHOD ROOTDIR_LOCAL ROOTDIR_REMOTE`
 
-`python diskover-treewalk-client.py socketserverip 9998 10 4 oswalk /ifs/data /mnt/isilon`
+`python diskover-treewalk-client.py 192.168.2.3 9998 10 4 oswalk /ifs/data /mnt/isilon`
 
 THREADS is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
 
