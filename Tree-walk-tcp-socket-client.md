@@ -12,3 +12,5 @@ Usage: diskover-treewalk-client.py TCP_IP TCP_PORT BATCH_SIZE ROOTDIR_LOCAL ROOT
 
 ROOTDIR_LOCAL is the local directory path on the storage
 ROOTDIR_REMOTE is the mount that the crawl bots see to the same directory on storage as ROOTDIR_LOCAL, this path gets translated by the client before sending to diskover proxy so bots can locate that path on their end.
+
+Experiment with the batch size to get the best queue fill rate in Redis and best optimization of the tcp connection. The client send 4 simultaneous tcp stream of pickle data to the diskover proxy.
