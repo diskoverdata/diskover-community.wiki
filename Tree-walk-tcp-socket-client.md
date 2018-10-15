@@ -8,9 +8,11 @@ Next, start the diskover dispatcher in socket server mode (proxy) for the tree w
 
 And now to start the tree walk client on your storage locally
 
-`Usage: diskover-treewalk-client.py <host> <post> <batch_size> <num_connections> <treewalk_method> <rootdir_local> <rootdir_remote>`
+`Usage: diskover-treewalk-client.py <host> <port> <batch_size> <num_connections> <treewalk_method> <rootdir_local> <rootdir_remote>`
 
 `python diskover-treewalk-client.py 192.168.2.3 9998 50 5 scandir /ifs/data /mnt/isilon`
+
+**host** and **port** are the ip or hostname and port (default 9998) of the diskover socket server.
 
 **num_connections** is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
 
