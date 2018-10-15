@@ -8,15 +8,17 @@ Next, start the diskover dispatcher in socket server mode (proxy) for the tree w
 
 And now to start the tree walk client on your storage locally
 
-`Usage: diskover-treewalk-client.py TCP_IP TCP_PORT BATCH_SIZE THREADS TREEWALK_METHOD ROOTDIR_LOCAL ROOTDIR_REMOTE`
+`Usage: diskover-treewalk-client.py <host> <post> <batch_size> <num_connections> <treewalk_method> <rootdir_local> <rootdir_remote>`
 
-`python diskover-treewalk-client.py 192.168.2.3 9998 10 4 oswalk /ifs/data /mnt/isilon`
+`python diskover-treewalk-client.py 192.168.2.3 9998 50 5 scandir /ifs/data /mnt/isilon`
 
-THREADS is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
+**num_connections** is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
 
-TREEWALK_METHOD can be one of **oswalk**, **scandir** or **ls**. scandir and ls might be faster than oswalk so try one of those if oswalk is not tree walking fast enough. * **_ls has bugs so avoid using it for now_** *
+**treewalk_method** can be one of **oswalk**, **scandir** or **ls**. scandir and ls might be faster than oswalk so try one of those if oswalk is not tree walking fast enough.
 
-ROOTDIR_LOCAL is the local directory path on the storage that you want to tree walk from.
-ROOTDIR_REMOTE is the mount that the crawl bots see to the same directory on storage as ROOTDIR_LOCAL, this path replaces ROOTDIR_LOCAL by the client before sending to diskover proxy so bots can locate that path on their end.
+**rootdir_local** is the local directory path on the storage that you want to tree walk from.
+**rootdir_remote** is the mount that the crawl bots see to the same directory on storage as **rootdir_local**, this path replaces **rootdir_local** by the client before sending to diskover proxy so bots can locate that path on their end.
 
-Experiment with the batch size to get the best queue fill rate in Redis and best optimization of the tcp connection. The client sends up to THREADS simultaneous tcp streams of pickle data to the diskover proxy.
+Experiment with the batch size to get the best queue fill rate in Redis and best optimization of the tcp connection. The client sends up to num_connections simultaneous tcp streams of pickle data to the diskover proxy.
+
+**Going less than 50 batch size (number of directories), depending on how many files are in each directory, can have a negative impact on performance since more packets with less data are being sent. Also sending too small a batch size, depending again on number of files in each directory, can cause issues with the socket server receiving data.**
