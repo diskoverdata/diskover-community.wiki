@@ -21,4 +21,4 @@ And now to start the tree walk client on your storage locally
 
 Experiment with the batch size to get the best queue fill rate in Redis and best optimization of the tcp connection. The client sends up to num_connections simultaneous tcp streams of pickle data to the diskover proxy.
 
-Using less than 50 batch size (number of directories), depending on how many files are in each directory, can have a **negative impact on performance** since more packets with less data are being sent. Also sending too small a batch size, depending again on number of files in each directory, can **cause issues with the socket server receiving data**.
+Using less than 50 batch size (number of directories), depending on how many files are in each directory, can have a negative impact on performance since more packets with less data are being sent. Also sending too small a batch size, depending again on number of files in each directory, can cause issues with the socket server receiving data.
