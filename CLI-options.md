@@ -2,14 +2,15 @@
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-n] [-M MAXDEPTH] [-c MAXDCDEPTH]
                    [-b BATCHSIZE] [-a] [-A] [-O] [-r] [-R] [-D] [-C INDEX2]
-                   [-H INDEX2] [-l] [-B] [--qumulo] [--s3 FILE [FILE ...]]
+                   [-H INDEX2] [-l] [-L] [-B] [--qumulo]
+                   [--s3 FILE [FILE ...]] [--dircalcsonly] [--dircalcsgen]
                    [--gourcert] [--gourcemt] [-q] [-v] [--debug]
                    [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
   -d ROOTDIR, --rootdir ROOTDIR
-                        Directory to start crawling from
+                        Directory to start crawling from (default: .)
   -m DAYS, --mtime DAYS
                         Minimum days ago for modified time (default: 0)
   -s BYTES, --minsize BYTES
@@ -45,12 +46,19 @@ optional arguments:
                         Find hot dirs by calculating change percents from
                         index2 (prev index) and update change_percent fields
                         in index
-  -l, --listen          Start socket server and listen for remote commands
+  -l, --listen          Start tcp socket server and listen for remote commands
+  -L, --listentwc       Start tcp socket server and listen for messages from
+                        diskover treewalk client
   -B, --crawlbot        Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --qumulo              Qumulo storage type, use Qumulo api instead of scandir
   --s3 FILE [FILE ...]  Import AWS S3 inventory csv file(s) (gzipped) to
                         diskover index
+  --dircalcsonly        Calculate sizes and item counts for each directory doc
+                        in existing index
+  --dircalcsgen         Same as dircalcs but yields directory docs instead of
+                        waiting for all docs to be returned (fills queue as
+                        results are returned)
   --gourcert            Get realtime crawl data from ES for gource
   --gourcemt            Get file mtime data from ES for gource
   -q, --quiet           Runs with no output
