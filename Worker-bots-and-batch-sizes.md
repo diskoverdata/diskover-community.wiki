@@ -38,8 +38,6 @@ Looking in RQ queues for any Python stack trace errors can sometimes help to see
 
 To flush out any jobs in `diskover_crawl` and `failed` rq queues run:
 
-`rq empty failed`
-
-`rq empty diskover-crawl`
+`rq empty failed && rq empty diskover_crawl`
 
 By default worker bot logs are turned off (set to False in diskover.cfg). **Turning on will slow down the crawl** but could be used for debugging workers during crawl. Also running diskover with verbose or debug flags can help with troubleshooting any crawl issues.
