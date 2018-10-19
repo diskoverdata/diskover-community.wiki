@@ -16,7 +16,7 @@ And now to start the tree walk client on your storage locally
 
 **num_connections** is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
 
-**treewalk_method** can be one of **oswalk**, **scandir** or **ls**. scandir and ls might be faster than oswalk so try one of those if oswalk is not tree walking fast enough.
+**treewalk_method** can be one of **oswalk**, **scandir**, **ls** or **metaspider**. scandir and ls might be faster than oswalk so try one of those if oswalk is not tree walking fast enough. Metaspider method will collect all meta data locally and send it over to diskover proxy which then sends it to the bots to process. This eliminates the bots from doing meta stat calls over nfs/cifs which can help to index very large storage systems. Spider threads are adjustable at the top of the client script by setting NUM_SPIDERS.
 
 **rootdir_local** is the local directory path on the storage that you want to tree walk from.
 **rootdir_remote** is the mount that the crawl bots see to the same directory on storage as **rootdir_local**, this path replaces **rootdir_local** by the client before sending to diskover proxy so bots can locate that path on their end.
