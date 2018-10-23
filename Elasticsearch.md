@@ -1,3 +1,5 @@
+This is a really good guide and I recommend reading this first to understand Elasticsearch and how to set up a cluster https://thoughts.t37.net/designing-the-perfect-elasticsearch-cluster-the-almost-definitive-guide-e614eabc1a87.
+
 ## Indices
 
 diskover creates an index with the name from the config file or from the cli option `-i`. **If an existing index exists with the same name, it will be deleted and a new index created, unless `-n or --nodelete` cli argument is used**. 
