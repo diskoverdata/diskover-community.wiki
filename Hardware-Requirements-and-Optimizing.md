@@ -1,3 +1,5 @@
+This is a really good guide and I recommend reading this first to understand Elasticsearch and how to set up a cluster https://thoughts.t37.net/designing-the-perfect-elasticsearch-cluster-the-almost-definitive-guide-e614eabc1a87.
+
 There are several things you can do to make sure diskover and diskover-web are running as fast as possible.
 
 * You will ideally want to run it on as many virtual cores that you can throw at it (20-40) so you can run many bots to help with the crawl. diskover itself is not memory intensive, but Elasticsearch (ES) and Redis like memory, so 8-32gb would be ideal. You will want to put the ES data/logs on as fast storage as you have attached to the vm, ssd/nvme/etc. The more files/dirs you are crawling, the more bots you will want to run. Bare min I would run it on would be 4gb mem and 4 cpu core, which would let you run about 8-10 bots.
