@@ -33,6 +33,7 @@ optional arguments:
                         (default: 50)
   -a, --adaptivebatch   Adaptive batch size for sending to worker bots
                         (intelligent crawl)
+  --lswalk              Use ls walk instead of scandir walk
   -A, --autotag         Get bots to auto-tag files/dirs based on patterns in
                         config
   -O, --optimizeindex   Optimize index at end of crawl (reduce size)
