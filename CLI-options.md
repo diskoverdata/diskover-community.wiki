@@ -1,8 +1,8 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-n] [-M MAXDEPTH] [-c MAXDCDEPTH]
-                   [-b BATCHSIZE] [-a] [-A] [-O] [-r] [-R] [-D] [-C INDEX2]
-                   [-H INDEX2] [-l] [-L] [-B] [--qumulo]
+                   [-b BATCHSIZE] [-a] [--lswalk] [-A] [-O] [-r] [-R] [-D]
+                   [-C INDEX2] [-H INDEX2] [-l] [-L] [-B] [--qumulo]
                    [--s3 FILE [FILE ...]] [--dircalcsonly] [--dircalcsgen]
                    [--gourcert] [--gourcemt] [-q] [-v] [--debug]
                    [--listplugins] [-V]
