@@ -3,9 +3,8 @@ usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-n] [-M MAXDEPTH] [-c MAXDCDEPTH]
                    [-b BATCHSIZE] [-a] [--lswalk] [-A] [-O] [-r] [-R] [-D]
                    [-C INDEX2] [-H INDEX2] [-l] [-L] [-B] [--qumulo]
-                   [--s3 FILE [FILE ...]] [--dircalcsonly] [--dircalcsgen]
-                   [--gourcert] [--gourcemt] [-q] [-v] [--debug]
-                   [--listplugins] [-V]
+                   [--s3 FILE [FILE ...]] [--dircalcsonly] [--gourcert]
+                   [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -58,9 +57,6 @@ optional arguments:
   --dircalcsonly        Calculate sizes and item counts for each directory doc
                         in existing index (done automatically after each
                         crawl)
-  --dircalcsgen         During dir calcs, uses generator to yield directory
-                        docs instead of waiting for all docs to be returned
-                        (fills queue as ES results are returned)
   --gourcert            Get realtime crawl data from ES for gource
   --gourcemt            Get file mtime data from ES for gource
   -q, --quiet           Runs with no output
