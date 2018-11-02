@@ -1,8 +1,8 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
-                   [-I INDEX2] [-n] [-M MAXDEPTH] [-c MAXDCDEPTH]
-                   [-b BATCHSIZE] [-a] [--lswalk] [-A] [-O] [-r] [-R] [-D]
-                   [-C INDEX2] [-H INDEX2] [-l] [-L] [-B] [--qumulo]
+                   [-I INDEX2] [-M MAXDEPTH] [-c MAXDCDEPTH] [-b BATCHSIZE]
+                   [-a] [--lswalk] [-A] [-O] [-r] [-R] [-D] [-C INDEX2]
+                   [-H INDEX2] [-l] [-L] [-B] [--qumulo]
                    [--s3 FILE [FILE ...]] [--dircalcsonly] [--gourcert]
                    [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
 
@@ -21,23 +21,26 @@ optional arguments:
                         Compare directory times with previous index to get
                         metadata from index2 instead of off disk (requires
                         cached dir times in Redis)
-  -n, --nodelete        Add data to existing index (default: overwrite index)
   -M MAXDEPTH, --maxdepth MAXDEPTH
-                        Maximum directory depth to crawl (default: 100)
+                        Maximum directory depth to crawl (default: None), does
+                        not work with lswalk
   -c MAXDCDEPTH, --maxdcdepth MAXDCDEPTH
                         Maximum directory depth to calculate directory
-                        sizes/items (default: 100)
+                        sizes/items (default: None)
   -b BATCHSIZE, --batchsize BATCHSIZE
                         Batch size (dir count) for sending to worker bots
                         (default: 50)
   -a, --adaptivebatch   Adaptive batch size for sending to worker bots
                         (intelligent crawl)
-  --lswalk              Use ls walk instead of scandir walk
+  --lswalk              Use ls walk instead of scandir walk, does not work
+                        with maxdepth
   -A, --autotag         Get bots to auto-tag files/dirs based on patterns in
                         config
   -O, --optimizeindex   Optimize index at end of crawl (reduce size)
-  -r, --reindex         Reindex directory (non-recursive)
-  -R, --reindexrecurs   Reindex directory and all subdirs (recursive)
+  -r, --reindex         Reindex directory (non-recursive), data is added to
+                        existing index
+  -R, --reindexrecurs   Reindex directory and all subdirs (recursive), data is
+                        added to existing index
   -D, --finddupes       Find duplicate files in existing index and update
                         their dupe_md5 field
   -C INDEX2, --copytags INDEX2
