@@ -8,7 +8,11 @@ Next, start the diskover dispatcher in socket server mode (proxy) for the tree w
 
 And now to start the tree walk client on your storage locally
 
+### Usage
+
 `Usage: diskover-treewalk-client.py <host> <port> <batch_size> <num_connections> <treewalk_method> <rootdir_local> <rootdir_remote>`
+
+### Example
 
 `python diskover-treewalk-client.py 192.168.2.3 9998 50 5 scandir /ifs/data /mnt/isilon`
 
