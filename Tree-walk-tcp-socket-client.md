@@ -46,7 +46,7 @@ optional arguments:
 
 ### Example
 
-`python diskover-treewalk-client.py 192.168.2.3 9998 50 5 scandir /ifs/data /mnt/isilon`
+`python diskover-treewalk-client.py -p 192.168.2.3 -r /ifs/data -R /mnt/isilon`
 
 **host** and **port** are the ip or hostname and port (default 9998) of the diskover socket server.
 
