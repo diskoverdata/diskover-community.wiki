@@ -55,7 +55,7 @@ optional arguments:
 **treewalk_method** can be one of **oswalk**, **scandir**, **ls**, **lsthreaded** or **metaspider**. scandir, ls or lsthreaded might be faster than oswalk so try one of those if oswalk is not tree walking fast enough. lsthreaded threads are adjustable at the top of the client script by setting NUM_LS_THREADS. Metaspider method will collect all meta data locally and send it over to diskover proxy which then sends it to the bots to process. This eliminates the bots from doing meta stat calls over nfs/cifs which could help to index very large storage systems. Spider threads are adjustable at the top of the client script by setting NUM_SPIDERS.
 
 **rootdir_local** is the local directory path on the storage that you want to tree walk from.
-**rootdir_remote** is the mount that the crawl bots see to the same directory on storage as **rootdir_local**, this path replaces **rootdir_local** by the client before sending to diskover proxy so bots can locate that path on their end.
+**rootdir_remote** is the mount that the crawl bots see to the same directory on storage as **rootdir_local**, this path replaces **rootdir_local** by the client before sending to diskover proxy so bots can locate that path on their end. Set this to the same path (-d path) as used when starting diskover.py proxy.
 
 Experiment with the batch size to get the best queue fill rate in Redis and best optimization of the tcp connection. The client sends up to num_connections simultaneous tcp streams of pickle data to the diskover proxy.
 
