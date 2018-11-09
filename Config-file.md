@@ -84,6 +84,8 @@ dirtimesttl = 604800
 db = 0
 ; rq default time out in sec (default 86400)
 timeout = 86400
+; rq default ttl for key/results (default 500)
+ttl = 500
 ; rq queue names to use (default is diskover, diskover_crawl, diskover_calcdir)
 queue = diskover
 queuecrawl = diskover_crawl
