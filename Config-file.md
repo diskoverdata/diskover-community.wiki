@@ -12,6 +12,10 @@ Elasticsearch hostname (endpoint), port and index name are also set here. If you
 
 The `readsize` option under `dupescheck` section is for adjusting the amount of bytes to read in at a time when md5 sum checking (to avoid loading whole file into memory). Adjust this depending on the size of the files being checked. 65536 bytes (64KB) is the default.
 
+If you are using the tree walk client, set socketlistener host to 0.0.0.0 or the ip of your host running diskover.py proxy server.
+
+If you are crawling a very large file tree, you may need to lower the default 500 sec ttl (time to live) value for redis to not store keys/return values too long which could cause memory issues. You may also want to enable memory limits and policies in redis config to evict keys.
+
 Lines beginning with `;` are comments and ignored by diskover.
 
 ```
