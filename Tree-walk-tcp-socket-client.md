@@ -29,7 +29,7 @@ optional arguments:
                         Number of tcp connections to use (default: 5)
   -t TREEWALK_METHOD, --twmethod TREEWALK_METHOD
                         Tree walk method to use. Options are: oswalk, scandir,
-                        lswalk, lsthreaded, metaspider (default: scandir)
+                        ls, lsthreaded, metaspider (default: scandir)
   -r ROOTDIR_LOCAL, --rootdirlocal ROOTDIR_LOCAL
                         Local path on storage to crawl from
   -R ROOTDIR_REMOTE, --rootdirremote ROOTDIR_REMOTE
