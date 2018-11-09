@@ -10,7 +10,7 @@ And now to start the tree walk client on your storage locally
 
 ### CLI options
 
-`
+```
 usage: diskover-treewalk-client.py [-h] -p HOST [-P PORT] [-b BATCH_SIZE]
                                    [-n NUM_CONNECTIONS] [-t TREEWALK_METHOD]
                                    -r ROOTDIR_LOCAL -R ROOTDIR_REMOTE
@@ -42,7 +42,7 @@ optional arguments:
                         Number of threads for lsthreaded treewalk method
                         (default: 8)
   -V, --version         Prints version and exits
-`
+```
 
 ### Example
 
