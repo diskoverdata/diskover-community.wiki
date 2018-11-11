@@ -1,10 +1,10 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-M MAXDEPTH] [-c MAXDCDEPTH] [-b BATCHSIZE]
-                   [-a] [--lswalk] [-A] [-O] [-r] [-R] [-D] [-C INDEX2]
-                   [-H INDEX2] [-l] [-L] [-B] [--qumulo]
-                   [--s3 FILE [FILE ...]] [--dircalcsonly] [--gourcert]
-                   [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
+                   [-a] [-A] [-O] [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l]
+                   [-L] [-B] [--qumulo] [--s3 FILE [FILE ...]]
+                   [--dircalcsonly] [--gourcert] [--gourcemt] [-q] [-v]
+                   [--debug] [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -22,8 +22,7 @@ optional arguments:
                         metadata from index2 instead of off disk (requires
                         cached dir times in Redis)
   -M MAXDEPTH, --maxdepth MAXDEPTH
-                        Maximum directory depth to crawl (default: None), does
-                        not work with lswalk
+                        Maximum directory depth to crawl (default: None)
   -c MAXDCDEPTH, --maxdcdepth MAXDCDEPTH
                         Maximum directory depth to calculate directory
                         sizes/items (default: None)
@@ -32,8 +31,6 @@ optional arguments:
                         (default: 50)
   -a, --adaptivebatch   Adaptive batch size for sending to worker bots
                         (intelligent crawl)
-  --lswalk              Use ls walk instead of scandir walk, does not work
-                        with maxdepth
   -A, --autotag         Get bots to auto-tag files/dirs based on patterns in
                         config
   -O, --optimizeindex   Optimize index at end of crawl (reduce size)
