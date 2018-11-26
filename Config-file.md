@@ -2,7 +2,7 @@ diskover will read a local config file `diskover.cfg`. **It needs to be in the s
 
 diskover.cfg.sample should be copied to diskover.cfg and modified for your env.
 
-**Any changes to the config file, make sure and restart any workers to they read the new config.**
+**Any changes to the config file, make sure and restart any worker bots so they read the new config.**
 
 You can use a different config file by setting the env variable DISKOVER_CONFIG to location of the alt config.
 
@@ -86,8 +86,8 @@ cachedirtimes = False
 dirtimesttl = 604800
 ; database to use (default is 0)
 db = 0
-; rq default time out in sec (default 86400)
-timeout = 86400
+; rq job default time out in sec (default 180)
+timeout = 3600
 ; rq default ttl for key/results (default 500)
 ttl = 500
 ; rq queue names to use (default is diskover, diskover_crawl, diskover_calcdir)
