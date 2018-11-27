@@ -1,10 +1,10 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-M MAXDEPTH] [-c MAXDCDEPTH] [-b BATCHSIZE]
-                   [-a] [-A] [-O] [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l]
-                   [-L] [-B] [--qumulo] [--s3 FILE [FILE ...]]
-                   [--dircalcsonly] [--gourcert] [--gourcemt] [-q] [-v]
-                   [--debug] [--listplugins] [-V]
+                   [-a] [-T WALKTHREADS] [-A] [-O] [-r] [-R] [-D] [-C INDEX2]
+                   [-H INDEX2] [-l] [-L] [-B] [--qumulo]
+                   [--s3 FILE [FILE ...]] [--dircalcsonly] [--gourcert]
+                   [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -31,6 +31,9 @@ optional arguments:
                         (default: 50)
   -a, --adaptivebatch   Adaptive batch size for sending to worker bots
                         (intelligent crawl)
+  -T WALKTHREADS, --walkthreads WALKTHREADS
+                        Number of threads for treewalk (default: cpu core
+                        count x 2)
   -A, --autotag         Get bots to auto-tag files/dirs based on patterns in
                         config
   -O, --optimizeindex   Optimize index at end of crawl (reduce size)
