@@ -26,15 +26,19 @@ Options:
                         Number of tcp connections to use (default: 5)
   -t TREEWALK_METHOD, --twmethod=TREEWALK_METHOD
                         Tree walk method to use. Options are: oswalk, scandir,
-                        metaspider (default: scandir)
+                        pscandir, metaspider (default: scandir)
   -r ROOTDIR_LOCAL, --rootdirlocal=ROOTDIR_LOCAL
                         Local path on storage to crawl from
   -R ROOTDIR_REMOTE, --rootdirremote=ROOTDIR_REMOTE
                         Mount point directory for diskover and bots that is
                         same location as rootdirlocal
+  -T NUM_SCANDIR_THREADS, --pscandirthreads=NUM_SCANDIR_THREADS
+                        Number of threads for pscandir treewalk method
+                        (default: cpu core count x 2)
+  -l, --ls              Use ls subprocess to get directories for pscandir
   -s NUM_SPIDERS, --metaspiderthreads=NUM_SPIDERS
                         Number of threads for metaspider treewalk method
-                        (default: 8)
+                        (default: cpu core count x 2)
   -e EXCLUDED_DIR, --excludeddir=EXCLUDED_DIR
                         Additional directory to exclude (default: .snapshot
                         .zfs)
@@ -42,13 +46,13 @@ Options:
 
 ### Example
 
-`python diskover-treewalk-client.py -p 192.168.2.3 -r /ifs/data -R /mnt/isilon`
+`python diskover-treewalk-client.py -p 192.168.2.3 -t pscandir -r /ifs/data -R /mnt/isilon`
 
 **host** and **port** are the ip or hostname and port (default 9998) of the diskover socket server.
 
 **num_connections** is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
 
-**treewalk_method** can be one of **oswalk**, **scandir**, or **metaspider**. scandir is default. Metaspider method will collect all meta data locally and send it over to diskover proxy which then sends it to the bots to process. This eliminates the bots from doing meta stat calls over nfs/cifs which could help to index very large storage systems. Spider threads are adjustable by setting --metaspiderthreads NUM_SPIDERS.
+**treewalk_method** can be one of **oswalk**, **scandir**, **pscandir**, or **metaspider**. scandir is default. Metaspider method will collect all meta data locally and send it over to diskover proxy which then sends it to the bots to process. This eliminates the bots from doing meta stat calls over nfs/cifs which could help to index very large storage systems. Spider threads are adjustable by setting --metaspiderthreads NUM_SPIDERS.
 
 **rootdir_local** is the local directory path on the storage that you want to tree walk from.
 **rootdir_remote** is the mount that the crawl bots see to the same directory on storage as **rootdir_local**, this path replaces **rootdir_local** by the client before sending to diskover proxy so bots can locate that path on their end. Set this to the same path (-d path) as used when starting diskover.py proxy.
