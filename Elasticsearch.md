@@ -25,10 +25,6 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/retiring-data.html
 https://www.elastic.co/guide/en/elasticsearch/client/curator/current/index.html
 https://www.elastic.co/blog/managing-time-based-indices-efficiently
 
-## Append data to existing index
-
-If you want any new data to be added to an existing index (don't delete the index), you will need to use the `-n or --nodelete` cli argument to append data to the index. **Keep in mind this could create duplicate es doc data as no check is done before adding to an existing index if that doc (file/dir) already exists.**
-
 ## Generated fields
 
 diskover creates the following fields for 'file' doc type:
