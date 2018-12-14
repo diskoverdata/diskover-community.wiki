@@ -92,7 +92,7 @@ def add_mappings(mappings):
     """Returns a dict with additional es mappings"""
     mappings['mappings']['file']['properties'].update({
         'diskusage': {
-            'type': "keyword"
+            'type': "long"
         }
     })
     return mappings
