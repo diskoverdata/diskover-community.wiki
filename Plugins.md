@@ -70,19 +70,13 @@ for more information.
 """
 
 import os
-import platform
 
 
 def get_du_size(file_path):
     """Returns an int with disk usage size (in bytes)
     of file using os.lstat
     """
-    if ['BSD', 'Darwin'] in platform.system():
-        blocksize = 4096
-    elif platform.system() == 'Linux':
-        blocksize = 512
-    else:
-        blocksize = st.st_blksize
+    blocksize = 512
     st = os.lstat(file_path)
     du = st.st_blocks * blocksize
     return du
