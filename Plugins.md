@@ -55,7 +55,7 @@ def add_meta(file_path):
 
 ## Note
 
-** **This is just an example plugin, it is far more efficient to run diskover.py --finddupes after a crawl has ran to find duplicate files based on md5 checksums.** **
+** **This is just an example plugin, it is far more efficient to run diskover.py --finddupes after a crawl has ran to find duplicate files based on md5 checksums. Also, using subprocess for every file instead of using Python library or ctypes module can slow down crawl significantly.** **
 
 Example plugin for file doc type to add field for disk usage size:
 
