@@ -74,7 +74,7 @@ import platform
 
 
 def get_du_size(file_path):
-    """Returns and int with disk usage size (in bytes)
+    """Returns an int with disk usage size (in bytes)
     of file using os.lstat
     """
     if ['BSD', 'Darwin'] in platform.system():
