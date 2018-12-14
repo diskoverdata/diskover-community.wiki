@@ -82,7 +82,7 @@ def get_du_size(file_path):
     elif platform.system() == 'Linux':
         blocksize = 512
     else:
-        blocksize = 512
+        blocksize = st.st_blksize
     st = os.lstat(file_path)
     du = st.st_blocks * blocksize
     return du
