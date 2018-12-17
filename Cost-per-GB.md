@@ -10,7 +10,7 @@ To get worker bots to store cost per GB in file and directory docs, run diskover
 
 ## Example patterns
 
-Set cost per gb to 0.05 cents for cache paths which have modified AND change times >90 days AND contain the directory names "Cache" OR "cache" in their full path names:
+Set cost per gb to 0.05 cents for paths which contain the directory names "Cache" OR "cache" in their full path names:
 
 `paths = [{"path": ["*/Cache/*", "*/cache/*"], "path_exclude": [], "costpergb": 0.05}]`
 
