@@ -8,4 +8,4 @@ diskover includes a a crawl bot continuous scanning mode that will scan for dire
 `$ python diskover_worker_bot.py`
 
 ### start main crawl-bot scanner and job dispatcher using an existing index
-`$ python diskover.py -i diskover-2017.12.14 -B`
+`$ python diskover.py -i diskover-2017.12.14 --crawlbot`
