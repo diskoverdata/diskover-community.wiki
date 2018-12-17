@@ -14,6 +14,6 @@ Set cost per gb to 0.05 cents for paths which contain the directory names "Cache
 
 `paths = [{"path": ["*/Cache/*", "*/cache/*"], "path_exclude": [], "costpergb": 0.05}]`
 
-Set cost per gb to 0.02 for all files/dirs with mtime (modified time) and ctime (change time) > 180 days with:
+Set cost per gb to 0.02 cents for all files/dirs with mtime (modified time) and ctime (change time) > 180 days with:
 
 `dates = [{"mtime": 180, "atime": 0, "ctime": 180, "costpergb": 0.02}]`
