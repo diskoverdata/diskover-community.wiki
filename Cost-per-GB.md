@@ -1,6 +1,6 @@
 To get worker bots to store cost per GB in file and directory docs, run diskover using the -G or --costpergb cli arg.
 
-* Pattern dictionaries are stored in two lists (one for paths, one for dates) in diskover.cfg "storagecosts" section (see diskover.cfg.sample) for diskover bots to use when setting costs, values are case-sensitive.
+* Pattern dictionaries are stored in two lists (one for paths, one for dates) in diskover.cfg "storagecost" section (see diskover.cfg.sample) for diskover bots to use when setting costs, values are case-sensitive.
 
 * You can include wildcard for paths like `*/tmp/*` or `*/TMP/*` or `*/tmp` etc.
 
