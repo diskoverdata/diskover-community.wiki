@@ -1,10 +1,11 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-M MAXDEPTH] [-c MAXDCDEPTH] [-b BATCHSIZE]
-                   [-a] [-T WALKTHREADS] [-A] [-O] [-r] [-R] [-D] [-C INDEX2]
-                   [-H INDEX2] [-l] [-L] [-B] [--qumulo]
-                   [--s3 FILE [FILE ...]] [--dircalcsonly] [--gourcert]
-                   [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
+                   [-a] [-T WALKTHREADS] [-A] [-G] [-S] [-B BLOCKSIZE] [-O]
+                   [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
+                   [--crawlbot] [--qumulo] [--s3 FILE [FILE ...]]
+                   [--dircalcsonly] [--gourcert] [--gourcemt] [-q] [-v]
+                   [--debug] [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -36,6 +37,13 @@ optional arguments:
                         count x 2)
   -A, --autotag         Get bots to auto-tag files/dirs based on patterns in
                         config
+  -G, --costpergb       Store cost per GB in files/dirs based on cost and
+                        patterns in config
+  -S, --sizeondisk      Store size on disk (disk usage size) using block count
+                        x blocksize instead of file size
+  -B BLOCKSIZE, --blocksize BLOCKSIZE
+                        Blocksize (in bytes) used for --sizeondisk (default:
+                        512)
   -O, --optimizeindex   Optimize index at end of crawl (reduce size)
   -r, --reindex         Reindex directory (non-recursive), data is added to
                         existing index
@@ -52,7 +60,7 @@ optional arguments:
   -l, --listen          Start tcp socket server and listen for remote commands
   -L, --listentwc       Start tcp socket server and listen for messages from
                         diskover treewalk client
-  -B, --crawlbot        Starts up crawl bot continuous scanner to scan for dir
+  --crawlbot            Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --qumulo              Qumulo storage type, use Qumulo api instead of scandir
   --s3 FILE [FILE ...]  Import AWS S3 inventory csv file(s) (gzipped) to
