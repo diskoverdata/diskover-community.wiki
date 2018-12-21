@@ -57,48 +57,6 @@ def add_meta(file_path):
 
 ** **This is just an example plugin, it is far more efficient to run diskover.py --finddupes after a crawl has ran to find duplicate files based on md5 checksums. Also, using subprocess for every file instead of using Python library or ctypes module can slow down crawl significantly.** **
 
-Example plugin for file doc type to add field for disk usage size:
-
-```
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""diskover file disk usage size plugin - This is an example plugin
-for diskover file system crawler. It adds extra
-meta data (disk usage size of each file) to diskover index.
-See README.md or https://github.com/shirosaidev/diskover
-for more information.
-"""
-
-import os
-
-
-def get_du_size(file_path):
-    """Returns an int with disk usage size (in bytes)
-    of file using os.lstat
-    """
-    blocksize = 512
-    st = os.lstat(file_path)
-    du = st.st_blocks * blocksize
-    return du
-
-
-def add_mappings(mappings):
-    """Returns a dict with additional es mappings"""
-    mappings['mappings']['file']['properties'].update({
-        'diskusage': {
-            'type': "long"
-        }
-    })
-    return mappings
-
-
-def add_meta(file_path):
-    """Returns a dict with additional file meta data"""
-    du = get_du_size(file_path)
-    meta = {"diskusage": du}
-    return meta
-```
-
 
 ## Directories
 
