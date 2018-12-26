@@ -43,7 +43,6 @@ https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-
 
 If you are running diskover in docker with no ssh you could redirect the output to a log file on mounted network share and then mount that same share on windows machine:
 
-### example
 in bash on windows machine:
 
 `$ tail -f /mnt/somedir/diskover_gource.log | sh diskover-gource.sh -r`
