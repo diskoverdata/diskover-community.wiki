@@ -40,3 +40,12 @@ Or on your Windows 10 box if you don't want to install python, you could redirec
 `ssh user@diskovervm '( python diskover.py --gourcert -i diskover-indexname )' | sh diskover-gource.sh -r`
 
 https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/
+
+If you are running diskover in docker with no ssh you could redirect the output to a log file on mounted network share and then mount that same share on windows machine:
+
+### example
+in bash on windows machine:
+`$ tail -f /mnt/somedir/diskover_gource.log | sh diskover-gource.sh -r`
+
+in bash on diskover docker container:
+`$ python diskover.py --gourcert -i diskover-indexname > /mnt/somedir/diskover_gource.log`
