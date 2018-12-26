@@ -45,7 +45,7 @@ Or on your Windows 10 box if you don't want to install python, you could redirec
 https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/
 
 ### Option 3
-If you are running diskover in docker with no ssh you could redirect the output to a log file on mounted network share and then mount that same share on windows machine:
+If you are running diskover in docker with no ssh you could redirect the output to a log file on mounted network share and then mount that same share on windows machine (untested):
 
 in bash on windows machine:
 
