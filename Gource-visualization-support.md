@@ -45,7 +45,9 @@ If you are running diskover in docker with no ssh you could redirect the output 
 
 ### example
 in bash on windows machine:
+
 `$ tail -f /mnt/somedir/diskover_gource.log | sh diskover-gource.sh -r`
 
 in bash on diskover docker container:
+
 `$ python diskover.py --gourcert -i diskover-indexname > /mnt/somedir/diskover_gource.log`
