@@ -30,17 +30,21 @@ To change the relative speed of the crawling, decrease the maxfilelag setting in
 If the video rendering is sluggish, change resolution in diskover-gource.sh to 1280x720. Default is 1920x1080.
 
 ## Running gource on a different machine
+
+### Option 1 (recommended)
 On the machine with gource, you would need to have diskover downloaded, python2/3 installed with the elasticsearch 5 python module.
 
 If you are running Windows 10, it has the ability to run bash scripts (to run diskover-gource.sh) so maybe this will help you.
 https://www.howtogeek.com/261591/how-to-create-and-run-bash-shell-scripts-on-windows-10/
 
+### Option 2
 Or on your Windows 10 box if you don't want to install python, you could redirect ssh stdout to a pipe (you will need to install an ssh client on windows 10, I have not tested this)
 
 `ssh user@diskovervm '( python diskover.py --gourcert -i diskover-indexname )' | sh diskover-gource.sh -r`
 
 https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/
 
+### Option 3
 If you are running diskover in docker with no ssh you could redirect the output to a log file on mounted network share and then mount that same share on windows machine:
 
 in bash on windows machine:
