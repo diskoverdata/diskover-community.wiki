@@ -1,6 +1,6 @@
 diskover will read a local config file `diskover.cfg`. **It needs to be in the same directory as `diskover.py`**.
 
-diskover.cfg.sample should be copied to diskover.cfg and modified for your env.
+diskover.cfg.sample should be copied to diskover.cfg and modified for your env. **diskover will exit and warn if sections are missing from your config file, copy over any missing sections from diskover.cfg.sample to your diskover.cfg.**
 
 **Any changes to the config file, make sure and restart any worker bots so they read the new config.**
 
@@ -129,6 +129,8 @@ startsize = 50
 maxsize = 500
 ; when adjusting batch size use this for +/- (increases when queue is 0, decreases when > 0)
 stepsize = 10
+; max number of files in batch, above is ignored if file limit reached (default 50000)
+maxfiles = 50000
 
 [paths]
 ; used by diskover socket server
