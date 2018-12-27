@@ -36,6 +36,6 @@ If bots are stuck see above for steps to remove bots from Redis.
 
 Looking in RQ queues for any Python stack trace errors can sometimes help to see why jobs are failing.
 
-To flush out any jobs in `diskover_crawl` and `failed` rq queues run:
+To flush out any jobs in diskover rq queues run:
 
-`rq empty failed && rq empty diskover_crawl`
+`rq empty failed diskover_crawl diskover diskover_calcdir`
