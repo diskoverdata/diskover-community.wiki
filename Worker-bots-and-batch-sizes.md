@@ -32,7 +32,7 @@ If workers are still showing in rqinfo and rq-dashboard, kill/clear any failed j
 
 # Troubleshooting crawl/worker bots
 
-If bots are stuck see above for steps to remove bots from Redis.
+If bots are stuck or `rq info` is not showing the correct number of bots, see above for steps to remove/flush bots from Redis.
 
 Looking in RQ failed queue for any Python stack trace errors can help to see why jobs are failing.
 
