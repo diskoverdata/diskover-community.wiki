@@ -3,7 +3,7 @@ usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-M MAXDEPTH] [-c MAXDCDEPTH] [-b BATCHSIZE]
                    [-a] [-T WALKTHREADS] [-A] [-G] [-S] [-B BLOCKSIZE] [-O]
                    [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
-                   [--crawlbot] [--qumulo] [--s3 FILE [FILE ...]]
+                   [--dirsonly] [--crawlbot] [--qumulo] [--s3 FILE [FILE ...]]
                    [--dircalcsonly] [--gourcert] [--gourcemt] [-q] [-v]
                    [--debug] [--listplugins] [-V]
 
@@ -60,6 +60,8 @@ optional arguments:
   -l, --listen          Start tcp socket server and listen for remote commands
   -L, --listentwc       Start tcp socket server and listen for messages from
                         diskover treewalk client
+  --dirsonly            Don't include files in batch sent to bots, only send
+                        dirs, bots scan for files
   --crawlbot            Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --qumulo              Qumulo storage type, use Qumulo api instead of scandir
