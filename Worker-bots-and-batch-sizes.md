@@ -34,7 +34,7 @@ If workers are still showing in rqinfo and rq-dashboard, kill/clear any failed j
 
 If bots are stuck see above for steps to remove bots from Redis.
 
-Looking in RQ queues for any Python stack trace errors can sometimes help to see why jobs are failing.
+Looking in RQ failed queue for any Python stack trace errors can help to see why jobs are failing.
 
 To flush out any jobs in diskover rq queues run:
 
