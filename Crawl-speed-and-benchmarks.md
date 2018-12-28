@@ -64,3 +64,12 @@ MacBook Pro (late 2013) Intel core i5 cpu, 4 gb ram, ssd es data/logs
 crawling local ssd
 8 worker bots running on same host
 ```
+
+Dec 27, 2018, diskover v1.5.0-rc26
+```
+1,392,049 files / 348,606 directories ? TB used (? TB total)
+3m 51s elapsed crawl time
+
+docker in unraid storage
+8 worker bots running in single diskover docker container
+```
