@@ -67,7 +67,7 @@ crawling local ssd
 
 Dec 27, 2018, diskover v1.5.0-rc26
 ```
-1,392,049 files / 348,606 directories ? TB used (? TB total)
+1,392,049 files / 348,606 directories 20.3 TB used (24 TB total)
 3m 51s elapsed crawl time
 
 docker in unraid storage
