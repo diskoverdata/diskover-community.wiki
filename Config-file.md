@@ -120,11 +120,11 @@ ttl = 500
 queue = diskover
 queuecrawl = diskover_crawl
 queuecalcdir = diskover_calcdir
-; redis connection socket settings
-retryontimeout = True
-socketkeepalive = True
-socketconnecttimeout = 10
-sockettimeout = 60
+; redis connection socket timeouts
+socketconnecttimeout = 30
+sockettimeout = 300
+; rq worker ttl heartbeat (in seconds) sent to prevent timeout (default 420)
+workerttl = 180
 
 [adaptivebatch]
 ; adaptive batch settings when using -a (intelligent crawling)
