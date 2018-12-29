@@ -27,7 +27,7 @@ Options:
   -t TREEWALK_METHOD, --twmethod=TREEWALK_METHOD
                         Tree walk method to use. Options are: oswalk, scandir,
                         pscandir, ls,
-                        lsthreaded, metaspider (default: scandir)
+                        lsthreaded, metaspider (default: pscandir)
   -r ROOTDIR_LOCAL, --rootdirlocal=ROOTDIR_LOCAL
                         Local path on storage to crawl from
   -R ROOTDIR_REMOTE, --rootdirremote=ROOTDIR_REMOTE
@@ -55,7 +55,7 @@ Options:
 
 **num_connections** is the number of threads to open for sending tcp streams to diskover socket server. Make sure to open as many or more socket connections in diskover.cfg in socket section for maxconnections.
 
-**treewalk_method** can be one of **oswalk**, **scandir**, **pscandir**, **ls**, **lsthreaded**, or **metaspider**. scandir is default. Metaspider method will collect all meta data locally and send it over to diskover proxy which then sends it to the bots to process. This eliminates the bots from doing meta stat calls over nfs/cifs which could help to index very large storage systems. Spider threads are adjustable by setting --metaspiderthreads NUM_SPIDERS.
+**treewalk_method** can be one of **oswalk**, **scandir**, **pscandir**, **ls**, **lsthreaded**, or **metaspider**. pscandir (parallel scandir) is default and uses multi-threaded scandir. Metaspider method will collect all meta data locally and send it over to diskover proxy which then sends it to the bots to process. This eliminates the bots from doing meta stat calls over nfs/cifs which could help to index very large storage systems. Spider threads are adjustable by setting --metaspiderthreads NUM_SPIDERS.
 
 **rootdir_local** is the local directory path on the storage that you want to tree walk from.
 **rootdir_remote** is the mount that the crawl bots see to the same directory on storage as **rootdir_local**, this path replaces **rootdir_local** by the client before sending to diskover proxy so bots can locate that path on their end. Set this to the same path (-d path) as used when starting diskover.py proxy.
