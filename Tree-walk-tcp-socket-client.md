@@ -26,7 +26,8 @@ Options:
                         Number of tcp connections to use (default: 5)
   -t TREEWALK_METHOD, --twmethod=TREEWALK_METHOD
                         Tree walk method to use. Options are: oswalk, scandir,
-                        pscandir, metaspider (default: scandir)
+                        pscandir, ls,
+                        lsthreaded, metaspider (default: scandir)
   -r ROOTDIR_LOCAL, --rootdirlocal=ROOTDIR_LOCAL
                         Local path on storage to crawl from
   -R ROOTDIR_REMOTE, --rootdirremote=ROOTDIR_REMOTE
@@ -35,9 +36,11 @@ Options:
   -T NUM_SCANDIR_THREADS, --pscandirthreads=NUM_SCANDIR_THREADS
                         Number of threads for pscandir treewalk method
                         (default: cpu core count x 2)
-  -l, --ls              Use ls subprocess to get directories for pscandir
   -s NUM_SPIDERS, --metaspiderthreads=NUM_SPIDERS
                         Number of threads for metaspider treewalk method
+                        (default: cpu core count x 2)
+  -l NUM_LS_THREADS, --lsthreads=NUM_LS_THREADS
+                        Number of threads for lsthreaded treewalk method
                         (default: cpu core count x 2)
   -e EXCLUDED_DIR, --excludeddir=EXCLUDED_DIR
                         Additional directory to exclude (default: .snapshot
