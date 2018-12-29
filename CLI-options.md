@@ -93,7 +93,7 @@ optional arguments:
 ```
 
 ```
-Usage: diskover-bot-launcher.sh [OPTION] [ROOTDIR]
+Usage: diskover-bot-launcher.sh [OPTION]
 
 Options:
 
