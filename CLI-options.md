@@ -91,3 +91,24 @@ optional arguments:
                         Set worker logging level to DEBUG, INFO, WARNING,
                         ERROR (default is INFO)
 ```
+
+```
+Usage: diskover-bot-launcher.sh [OPTION] [ROOTDIR]
+
+Options:
+
+  -w n          number of worker bots to start (default 8)
+  -b            burst mode (bots quit when no more jobs)
+  -s            show all bots running
+  -k            kill all bots
+  -r            restart all running bots
+  -R            remove any stuck/idle worker bot connections in Redis
+  -f            force remove all worker bot connections in Redis
+  -l n          logging level 0 = ERROR, 1 = WARNING, 2 = INFO, 3 = DEBUG
+  -V            displays version and exits
+  -h            displays this help message and exits
+
+diskover worker bot process launcher v1.6
+
+Adjust default paths and settings at top of script
+```
