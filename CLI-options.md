@@ -89,8 +89,6 @@ usage: diskover_worker_bot.py [-h] [-b] [-n] [-l LOGLEVEL]
 optional arguments:
   -h, --help            show this help message and exit
   -b, --burst           Burst mode (worker will quit after all work is done)
-  -n, --noreconnect     Don't reconnect on Redis timeout (default is to
-                        reconnect)
   -l LOGLEVEL, --loglevel LOGLEVEL
                         Set worker logging level to DEBUG, INFO, WARNING,
                         ERROR (default is INFO)
