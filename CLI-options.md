@@ -3,16 +3,18 @@ usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-M MAXDEPTH] [-c MAXDCDEPTH] [-b BATCHSIZE]
                    [-a] [-T WALKTHREADS] [-A] [-G] [-S] [-B BLOCKSIZE] [-O]
                    [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
-                   [--dirsonly] [--crawlbot] [--qumulo] [--s3 FILE [FILE ...]]
-                   [--dircalcsonly] [--gourcert] [--gourcemt] [-q] [-v]
-                   [--debug] [--listplugins] [-V]
+                   [--dirsonly] [--replacepath PATH PATH] [--crawlbot]
+                   [--qumulo] [--s3 FILE [FILE ...]] [--dircalcsonly]
+                   [--gourcert] [--gourcemt] [-q] [-v] [--debug]
+                   [--listplugins] [-V]
 
 optional arguments:
   -h, --help            show this help message and exit
   -d ROOTDIR, --rootdir ROOTDIR
                         Directory to start crawling from (default: .)
   -m DAYS, --mtime DAYS
-                        Minimum days ago for modified time (default: 0)
+                        Minimum (+num) / maximum (-num) days ago for file
+                        modified time (default: 0)
   -s BYTES, --minsize BYTES
                         Minimum file size in Bytes (default: 1 Bytes)
   -e, --indexemptydirs  Index empty directories (default: don't index)
@@ -62,6 +64,8 @@ optional arguments:
                         diskover treewalk client
   --dirsonly            Don't include files in batch sent to bots, only send
                         dirs, bots scan for files
+  --replacepath PATH PATH
+                        Replace path, example: --replacepath Z:\ /mnt/share/
   --crawlbot            Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --qumulo              Qumulo storage type, use Qumulo api instead of scandir
