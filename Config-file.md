@@ -16,7 +16,7 @@ The `readsize` option under `dupescheck` section is for adjusting the amount of 
 
 **If your rq jobs have many directories (batch size) and those directories have many files**, you may need to increase the 3600 sec (1 hour) rq job timeout value in redis section if you are getting failed jobs caused by timeouts.
 
-Lines beginning with `;` are comments and ignored by diskover.
+Lines beginning with `;` are comments and ignored by diskover, defaults are used.
 
 ```
 ; diskover config file
@@ -120,9 +120,6 @@ ttl = 500
 queue = diskover
 queuecrawl = diskover_crawl
 queuecalcdir = diskover_calcdir
-; redis connection socket timeouts
-socketconnecttimeout = 30
-sockettimeout = 300
 ; rq worker ttl heartbeat (in seconds) sent to prevent timeout (default 420)
 workerttl = 420
 
