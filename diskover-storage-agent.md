@@ -2,7 +2,7 @@ A simple http server for running on storage nodes to return dir lists. Can be ru
 
 ### Installation
 
-Copy diskover_storage_agent.py to somewhere on your storage server such as /usr/local/bin or /opt.
+Copy diskover_storage_agent.py to each node on your storage cluster.
 
 ### Usage
 
