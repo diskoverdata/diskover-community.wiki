@@ -3,9 +3,9 @@ A simple http server for running on storage nodes to return dir lists. Can be ru
 
 ### Usage
 
-Copy diskover_storage_agent.py to each node on your storage cluster.
+Copy diskover_storage_agent.py to each node (for example stornode1, stornode2) on your storage cluster.
 
-Run on each node (for example stornode1, stornode2) in storage cluster:
+On each node run:
 
 `$ python diskover_storage_agent.py -l 0.0.0.0 -p 9999 -c 5 -r /ifs/data /mnt/isilon`
 
