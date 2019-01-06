@@ -2,6 +2,23 @@ Run on each node (for example stornode1, stornode2) in storage cluster:
 
 `$ python diskover_storage_agent.py -l 0.0.0.0 -p 9999 -c 5 -r /ifs/data /mnt/isilon`
 
+```
+Usage: diskover_storage_agent.py [options]
+
+Options:
+  --version             show program's version number and exit
+  -h, --help            show this help message and exit
+  -l LISTEN, --listen=LISTEN
+                        IP address for diskover storage agent to listen on
+                        (default: 0.0.0.0)
+  -p PORT, --port=PORT  Port for diskover storage agent (default: 9999)
+  -c MAXCONNECTIONS, --maxconnections=MAXCONNECTIONS
+                        Maximum number of connections (default: 5)
+  -r PATH, --replacepath=PATH
+                        Replace returned paths, example: -r /ifs/data/
+                        /mnt/share/
+```
+
 in python import diskover_agent.py module:
 
 ```
