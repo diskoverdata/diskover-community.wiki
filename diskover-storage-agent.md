@@ -23,7 +23,7 @@ Options:
                         example: -r /mnt/share/ /ifs/data/
 ```
 
-in python import diskover_agent.py module:
+Example to access the http agents in python import diskover_agent.py module:
 
 ```
 >>> import diskover_agent
