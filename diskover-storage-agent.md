@@ -1,4 +1,4 @@
-A simple API http server for running on storage nodes. Requires python 2.6+ (no other dependencies).
+A simple http server for running on storage nodes to return dir lists. Requires python 2.6+ (no other dependencies).
 
 ### Usage
 
