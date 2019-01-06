@@ -7,7 +7,7 @@ in python import diskover_agent.py module:
 >>> import diskover_agent
 >>> c = diskover_agent.AgentConnection(hosts=['stornode1', 'stornode2'])
 >>> c.get_dir_list('/mnt/isilon/somedir')
-('/mnt/isilon/somedir', ['subdir1', 'subdir2'], ['file1.ext', 'file2.ext', 'file3.ext'])
+('/mnt/isilon/somedir', ['subdir1', 'subdir2'], ['file1.ext', 'file2.ext'])
 >>> c.get_last_host()
 stornode1
 >>> c.get_last_response_time()
