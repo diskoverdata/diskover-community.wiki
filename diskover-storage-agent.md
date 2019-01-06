@@ -1,8 +1,6 @@
-# diskover storage agent
-
 A simple API http server for running on storage nodes. Requires python 2.6+ (no other dependencies).
 
-## Usage
+### Usage
 
 Run on each node (for example stornode1, stornode2) in storage cluster:
 
