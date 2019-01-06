@@ -14,7 +14,7 @@ Options:
   -p PORT, --port=PORT  Port for diskover storage agent (default: 9999)
   -c MAXCONNECTIONS, --maxconnections=MAXCONNECTIONS
                         Maximum number of connections (default: 5)
-  -r PATH, --replacepath=PATH
+  -r PATH PATH, --replacepath=PATH PATH
                         Replace paths from remote to local,
                         example: -r /mnt/share/ /ifs/data/
 ```
