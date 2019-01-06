@@ -41,3 +41,16 @@ stornode2
 >>> c.get_last_response_time()
 0.0214
 ```
+
+In curl:
+
+```
+curl 'http://stornode1:9999/mnt/isilon/somedir'
+./
+../
+file1.ext
+file2.ext
+somesymlink.ext*
+subdir1/
+subdir2/
+```
