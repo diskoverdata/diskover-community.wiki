@@ -15,8 +15,8 @@ Options:
   -c MAXCONNECTIONS, --maxconnections=MAXCONNECTIONS
                         Maximum number of connections (default: 5)
   -r PATH, --replacepath=PATH
-                        Replace returned paths, example: -r /ifs/data/
-                        /mnt/share/
+                        Replace paths from remote to local,
+                        example: -r /mnt/share/ /ifs/data/
 ```
 
 in python import diskover_agent.py module:
