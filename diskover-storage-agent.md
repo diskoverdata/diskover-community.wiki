@@ -30,4 +30,10 @@ in python import diskover_agent.py module:
 stornode1
 >>> c.get_last_response_time()
 0.0326
+>>> c.get_dir_list('/mnt/isilon/someotherdir')
+('/mnt/isilon/someotherdir', ['subdira', 'subdirb'], ['filea.ext', 'fileb.ext'])
+>>> c.get_last_host()
+stornode2
+>>> c.get_last_response_time()
+0.0214
 ```
