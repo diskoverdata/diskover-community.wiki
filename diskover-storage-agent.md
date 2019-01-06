@@ -42,10 +42,10 @@ stornode2
 0.0214
 ```
 
-In curl:
+Example using curl:
 
 ```
-curl 'http://stornode1:9999/mnt/isilon/somedir'
+$ curl 'http://stornode1:9999/mnt/isilon/somedir'
 ./
 ../
 file1.ext
