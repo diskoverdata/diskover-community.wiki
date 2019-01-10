@@ -12,8 +12,8 @@ The most important ones are setting:
 
 If you are running redis and diskover and bots all on the same host, you could also switch to using unix socket for redis which will provide performance gain. See above url for how to and also check diskover.cfg.sample for required setting in redis section.
 
-To use rqinfo and rqdashboard with unix socket:
+To use rqinfo and rq-dashboard with unix socket:
 
 ```
-rqinfo --url unix:///tmp/redis.sock
+rqinfo -u unix:///tmp/redis.sock
 ```
