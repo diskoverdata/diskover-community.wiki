@@ -51,3 +51,7 @@ https://www.elastic.co/products/x-pack
 * Good article for tuning ES for faster indexing during crawl:
 
 https://qbox.io/blog/maximize-guide-elasticsearch-indexing-performance-part-2
+
+* Redis optimizing for best performance from worker bot queues:
+
+https://github.com/shirosaidev/diskover/wiki/Redis
