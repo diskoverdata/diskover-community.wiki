@@ -8,6 +8,8 @@ To get worker bots to auto-tag, run diskover using the -A or --autotag cli arg.
 
 * Pattern keys are an **AND** operation, so name, ext, path, etc must match if supplied, you can set to 0 for times and [] (empty list) for name, ext, path, etc if you don't want to include those in pattern matching.
 
+** * Remember to restart worker bots anytime you make changes to diskover.cfg**
+
 ## Example patterns
 
 Set tag to "delete" and custom tag to "autotag" for temporary/cache files and directories which have modified AND change times >90 days AND contain the directory names "Application Support" OR "Containers" in their full path names, directory names which have the words "templates" or "Templates" are excluded (this is for wildcard `*temp*` and `*Temp*`):
