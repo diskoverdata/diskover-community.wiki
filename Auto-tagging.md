@@ -8,7 +8,7 @@ To get worker bots to auto-tag, run diskover using the -A or --autotag cli arg.
 
 * Pattern keys are an **AND** operation, so name, ext, path, etc must match if supplied, you can set to 0 for times and [] (empty list) for name, ext, path, etc if you don't want to include those in pattern matching.
 
-**Remember to restart worker bots anytime you make changes to diskover.cfg**
+**Restart worker bots anytime you make changes to diskover.cfg**
 
 ## Example patterns
 
