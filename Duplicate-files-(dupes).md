@@ -18,6 +18,8 @@ In the config file there is a `readsize` option under `dupescheck` section for a
 
 Also in the config is `checkbytes` setting under `dupescheck` section for adjusting bytes (default 64 bytes) to check at start and end of file before doing md5 sum check, and a setting for `maxsize` (in bytes, default 1GB) for setting the maximum file size to check.
 
+## Restoring file times
+
 If you are using a CIFS/SMB mount (no noatime mount option like NFS), you can set `restoretimes` in `dupescheck` section to have the worker bots try to restore mtime/atime back to their original times after opening any files for byte check and md5.
 
 
