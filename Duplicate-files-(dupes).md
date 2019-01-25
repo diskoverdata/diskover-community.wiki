@@ -14,6 +14,8 @@ diskover uses an algorithm using 3 passes for finding duplicate files.
 
 Default for new crawls sets `dupe_md5` to "" (empty). You can also set minimum file size (MB) using `-s` or `--minsize`. Run more diskover_worker_bots.py to help with the dupe checking redis queue.
 
+## Dupes check settings
+
 In the config file there is a `readsize` option under `dupescheck` section for adjusting the amount of bytes to read in at a time (to avoid loading whole file into memory). Adjust this depending on the size of the files being md5 sum checked. 65536 bytes (64KB) is the default.
 
 Also in the config is `checkbytes` setting under `dupescheck` section for adjusting bytes (default 64 bytes) to check at start and end of file before doing md5 sum check, and a setting for `maxsize` (in bytes, default 1GB) for setting the maximum file size to check.
