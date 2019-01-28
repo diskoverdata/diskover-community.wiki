@@ -34,7 +34,7 @@ If the video rendering is sluggish, change resolution in diskover-gource.sh to 1
 ### Option 1 (recommended)
 On the machine with gource, you would need to have diskover downloaded, python2/3 installed with the elasticsearch 5 python module.
 
-If you are running Windows 10, it has the ability to run bash scripts (to run diskover-gource.sh) so maybe this will help you (gource needs to run from bash)
+If you are running Windows 10, it has the ability to run bash scripts (to run diskover-gource.sh and gource) so maybe this will help you.
 
 https://www.howtogeek.com/261591/how-to-create-and-run-bash-shell-scripts-on-windows-10/
 
