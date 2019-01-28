@@ -54,7 +54,7 @@ If you are running diskover in docker with no ssh you could redirect the output 
 
 in bash on windows machine:
 
-`$ tail -f /mnt/somedir/diskover_gource.log | sh diskover-gource.sh -r`
+`$ tail -f /mnt/somedir/diskover_gource.log | ./diskover-gource.sh -r`
 
 in bash on diskover docker container:
 
