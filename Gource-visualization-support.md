@@ -16,6 +16,8 @@ To see a list of options runs `sh diskover-gource.sh -h`.
 
 ## How to use
 
+Check gource is in path by running `which gource`. If not in path create a symlink in /usr/local/bin/ to gource binary.
+
 ### realtime crawl
 `$ python diskover.py --gourcert -i diskover-2017.06.21 | sh diskover-gource.sh -r`
 
