@@ -1,6 +1,6 @@
 ## Graphs
 
-To create graphs you need to install [X-Pack](https://www.elastic.co/downloads/x-pack). After X-Pack is installed, edit `diskover.cfg` for http auth credentials since X-Pack adds http auth to Elasticsearch and Kibana.
+To create graphs you need to install [X-Pack](https://www.elastic.co/guide/en/x-pack/5.6/installing-xpack.html). After X-Pack is installed, edit `diskover.cfg` for http auth credentials since X-Pack adds http auth to Elasticsearch and Kibana.
 
 ## Dupes graph
 
