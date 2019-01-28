@@ -19,12 +19,12 @@ To see a list of options runs `sh diskover-gource.sh -h`.
 Check gource is in path by running `which gource`. If not in path create a symlink in /usr/local/bin/ to gource binary.
 
 ### realtime crawl
-`$ python diskover.py --gourcert -i diskover-2017.06.21 | sh diskover-gource.sh -r`
+`$ python diskover.py --gourcert -i diskover-2017.06.21 | ./diskover-gource.sh -r`
 
 ### file modified time
 `$ python diskover.py --gourcemt -i diskover-2017.06.21 > diskover_gource.log`
 
-`$ sh diskover-gource.sh -m diskover_gource.log`
+`$ ./diskover-gource.sh -m diskover_gource.log`
 
 ## Speed up crawl rate
 To change the relative speed of the crawling, decrease the maxfilelag setting in diskover.cfg to for example 0.01 and also change to same value in diskover-gource.sh. Default is 0.1.
