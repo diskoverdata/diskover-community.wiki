@@ -42,15 +42,15 @@ https://www.howtogeek.com/261591/how-to-create-and-run-bash-shell-scripts-on-win
 
 https://www.howtogeek.com/261575/how-to-run-graphical-linux-desktop-applications-from-windows-10s-bash-shell/
 
-### Option 2
-Or on your Windows 10 box if you don't want to install python, you could redirect ssh stdout to a pipe (you will need to install an ssh client on windows 10, I have not tested this)
+### Option 2 (untested)
+Or on your Windows 10 box if you don't want to install python, you could redirect ssh stdout to a pipe (you will need to install an ssh client on windows 10)
 
 `ssh user@diskovervm '( python diskover.py --gourcert -i diskover-indexname )' | ./diskover-gource.sh -r`
 
 https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/
 
-### Option 3
-If you are running diskover in docker with no ssh you could redirect the output to a log file on mounted network share and then mount that same share on windows machine (untested):
+### Option 3 (untested)
+If you are running diskover in docker with no ssh you could redirect the output to a log file on mounted network share and then mount that same share on windows machine:
 
 in bash on windows machine:
 
