@@ -12,7 +12,7 @@ There are two types of diskover output for gource using the diskover flags `--go
 
 diskover uses a helper shell script `diskover-gource.sh` to process elasticsearch data for gource.
 
-To see a list of options runs `sh diskover-gource.sh -h`.
+To see a list of options runs `./diskover-gource.sh -h`.
 
 ## How to use
 
