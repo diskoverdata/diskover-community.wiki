@@ -45,7 +45,7 @@ https://www.howtogeek.com/261575/how-to-run-graphical-linux-desktop-applications
 ### Option 2
 Or on your Windows 10 box if you don't want to install python, you could redirect ssh stdout to a pipe (you will need to install an ssh client on windows 10, I have not tested this)
 
-`ssh user@diskovervm '( python diskover.py --gourcert -i diskover-indexname )' | sh diskover-gource.sh -r`
+`ssh user@diskovervm '( python diskover.py --gourcert -i diskover-indexname )' | ./diskover-gource.sh -r`
 
 https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/
 
