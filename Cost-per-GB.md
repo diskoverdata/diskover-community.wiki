@@ -2,7 +2,7 @@ To get worker bots to store cost per GB in file and directory docs, run diskover
 
 * Pattern dictionaries are stored in two lists (one for paths, one for times) in diskover.cfg "storagecost" section (see diskover.cfg.sample) for diskover bots to use when setting costs, values are case-sensitive.
 
-* You can include wildcard for paths like `*/tmp/*` or `*/TMP/*` or `*/tmp` etc.
+* You can include wildcard for paths like `*/tmp/*` or `*/TMP/*` or `*/tmp` etc. (wildcard can be at beginning or end or beginning and end)
 
 * You can have as many patterns as you want in each `paths` and `times` lists (in between the []). Once a file/dir matches a pattern it's costpergb is set and no more patterns are checked against the file/dir.
 
