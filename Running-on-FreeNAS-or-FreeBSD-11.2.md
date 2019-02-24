@@ -1,5 +1,7 @@
 # diskover on FreeNAS or FreeBSD 11.2
 
+See [reddit discussion](https://www.reddit.com/r/freenas/comments/at2p5k/diskover_storage_search_engine_and_analytics_now/).
+
 This is a bash script for installing and running diskover and diskover-web
 as a Jail on a FreeBSD or FreeNAS Jail. I will not go into detail about how to
 create and maintain a Jail. So I expect that you have a FreeBSD 11.2-RELEASE Jail
