@@ -4,7 +4,7 @@ If you don't want to set up everything yourself, I have OVA files for running th
 
 **The image files are running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover. If you want to run bots or crawler as root, use sudo command.**
 
-**See [updating](#updating-to-the-latest-version-of-diskoverdiskover-web) to get the latest version of diskover once the ova is running in vmware.**
+**See [updating section](#updating-to-the-latest-version-of-diskoverdiskover-web) to get the latest version of diskover once the ova is running in vmware.**
 
 ## Difference between the OVA files
 
