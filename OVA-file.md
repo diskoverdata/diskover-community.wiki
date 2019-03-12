@@ -58,9 +58,10 @@ $ cd /var/www/diskover-web/public && sudo chown www-data:www-data *.txt
 
 Create the systemd service
 
-`cd /etc/systemd/system`
-
-`sudo touch diskover-bot-launcher.service`
+```sh
+$ cd /etc/systemd/system
+$ sudo touch diskover-bot-launcher.service
+```
 
 Edit diskover-bot-launcher.service and add
 
@@ -83,14 +84,12 @@ WantedBy=multi-user.target
 
 Save the file and run
 
-`sudo systemctl daemon-reload`
-
-`sudo systemctl enable diskover-bot-launcher.service`
-
-`sudo systemctl start diskover-bot-launcher.service`
-
-`sudo systemctl status diskover-bot-launcher.service`
-
+```sh
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable diskover-bot-launcher.service
+$ sudo systemctl start diskover-bot-launcher.service
+$ sudo systemctl status diskover-bot-launcher.service
+```
 
 ***
 
@@ -125,12 +124,14 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 To update to the latest release of diskover/diskover-web, run `update-diskover.sh` as diskover user (all diskover directories are owned by this user). If you get an error about local changes being overwritten by merge, run
 
-`cd /usr/local/diskover && git fetch --all && git reset --hard origin/master`
-
-`cd /var/www/diskover-web && git fetch --all && git reset --hard origin/master`
-
-`update-diskover.sh`
+```sh
+$ cd /usr/local/diskover && git fetch --all && git reset --hard origin/master
+$ cd /var/www/diskover-web && git fetch --all && git reset --hard origin/master
+$ update-diskover.sh
+```
 
 Check if you have the latest recommended versions of Python modules using pip3
 
-`cd /usr/local/diskover && pip3 install -r requirements.txt`
+```sh
+$ cd /usr/local/diskover && pip3 install -r requirements.txt
+```
