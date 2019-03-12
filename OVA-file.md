@@ -123,3 +123,7 @@ To update to the latest release of diskover/diskover-web, run `update-diskover.s
 `cd /var/www/diskover-web && git fetch --all && git reset --hard origin/master`
 
 `update-diskover.sh`
+
+Check if you have the latest recommended versions of Python modules using pip3
+
+`cd /usr/local/diskover && pip3 install -r requirements.txt`
