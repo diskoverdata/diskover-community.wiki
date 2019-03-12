@@ -43,8 +43,10 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 * Check ES is running with `sudo systemctl status elasticsearch`
 * Check ES with `curl 'http://localhost:9200/?pretty'`
 * Set permissions for nginx user for diskover-web settings files
-`cd /var/www/diskover-web/src/diskover && chown www-data:www-data Constants.php`
-`cd /var/www/diskover-web/public && chown www-data:www-data *.txt`
+```sh
+$ cd /var/www/diskover-web/src/diskover && sudo chown www-data:www-data Constants.php
+$ cd /var/www/diskover-web/public && sudo chown www-data:www-data *.txt
+```
 
 5. Everything is set to start on boot already, Elasticsearch, Kibana, Redis, rq-dashboard, diskover-web and bind to ip 0.0.0.0 (all interface).
 
