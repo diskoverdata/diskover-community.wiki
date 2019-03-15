@@ -8,6 +8,8 @@ To use the diskover dashboards, import the saved objects file `export.json` into
 
 If nothing is showing in the dashboard, go to `Management > Index Patterns > diskover-*` and then hit the `refresh icon`.
 
+**If you see any errors/warnings on the dashboards after importing, you may need to import a few times to clear those up.**
+
 ## Kibana scripted field
 
 This is used for combining the fields `filename` with `path_parent` to create a `fullpath` field which is used by diskover dashboards. To create the scripted field, go to the management tab in Kibana and click the diskover-* index pattern. Then click the scripted fields tab and click add scripted field. The name should be `fullpath` and language `painless`, set type and format to `string`. In the script box enter in `doc['path_parent'].value + '/' + doc['filename'].value` and then save the field.
