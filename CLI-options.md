@@ -2,7 +2,7 @@
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-M MAXDEPTH] [-c MAXDCDEPTH] [-b BATCHSIZE]
                    [-a] [-T WALKTHREADS] [-A] [-G] [-S] [-B BLOCKSIZE] [-O]
-                   [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
+                   [-r] [-R] [-F] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
                    [--twcport PORT] [--dirsonly] [--replacepath PATH PATH]
                    [--crawlbot] [--crawlapi] [--s3 FILE [FILE ...]]
                    [--dircalcsonly] [--gourcert] [--gourcemt] [-q] [-v]
@@ -51,6 +51,8 @@ optional arguments:
                         existing index
   -R, --reindexrecurs   Reindex directory and all subdirs (recursive), data is
                         added to existing index
+  -F, --forcedropexisting
+                        Silently drop an existing index (if present)
   -D, --finddupes       Find duplicate files in existing index and update
                         their dupe_md5 field
   -C INDEX2, --copytags INDEX2
