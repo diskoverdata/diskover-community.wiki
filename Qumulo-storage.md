@@ -1,3 +1,5 @@
+**THIS FEATURES HAS BEEN REMOVED SINSE 1.50-RC30, PLEASE USE NORMAL CRAWL METHOD**
+
 # diskover + Qumulo
 
 Install Python qumulo-api module to allow diskover to use the Qumulo storage api
