@@ -21,3 +21,7 @@ Set tag to "delete" and custom tag to "autotag" for temporary/cache files and di
 Tag all files with mtime (modified time) and ctime (change time) > 180 days with the "archive" tag and "autotag" custom tag:
 
 `files = [{"name": [], "name_exclude": [], "ext": [], "path": [], "path_exclude": [], "mtime": 180, "atime": 0, "ctime": 180, "tag": "archive", "tag_custom": "autotag"}]`
+
+## Using json files
+
+You can also specify a file name with json, example paths = autotag.files.json in diskover.cfg.
