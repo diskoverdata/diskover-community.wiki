@@ -20,4 +20,4 @@ Set cost per gb to 0.02 cents for all files/dirs with mtime (modified time) and 
 
 ## Using json files
 
-You can also specify a file name with json, example paths = storagecost.paths.json in diskover.cfg.
+You can also specify a file name with json, example `paths = storagecost.paths.json` in diskover.cfg.
