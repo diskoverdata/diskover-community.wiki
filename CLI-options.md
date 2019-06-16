@@ -4,7 +4,7 @@ usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-a] [-T WALKTHREADS] [-A] [-G] [-S] [-B BLOCKSIZE] [-O]
                    [-r] [-R] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
                    [--twcport PORT] [--dirsonly] [--replacepath PATH PATH]
-                   [--crawlbot] [--qumulo] [--s3 FILE [FILE ...]]
+                   [--crawlbot] [--crawlapi] [--s3 FILE [FILE ...]]
                    [--dircalcsonly] [--gourcert] [--gourcemt] [-q] [-v]
                    [--debug] [--listplugins] [-V]
 
@@ -70,7 +70,7 @@ optional arguments:
                         Replace path, example: --replacepath Z:\ /mnt/share/
   --crawlbot            Starts up crawl bot continuous scanner to scan for dir
                         changes in index
-  --qumulo              Qumulo storage type, use Qumulo api instead of scandir
+  --crawlapi            Use storage Restful API instead of scandir
   --s3 FILE [FILE ...]  Import AWS S3 inventory csv file(s) (gzipped) to
                         diskover index
   --dircalcsonly        Calculate sizes and item counts for each directory doc
