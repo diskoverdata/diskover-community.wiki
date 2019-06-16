@@ -24,4 +24,4 @@ Tag all files with mtime (modified time) and ctime (change time) > 180 days with
 
 ## Using json files
 
-You can also specify a file name with json, example paths = autotag.files.json in diskover.cfg.
+You can also specify a file name with json, example `files = autotag.files.json` in diskover.cfg.
