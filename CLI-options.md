@@ -110,7 +110,7 @@ Options:
   -s            show all bots running
   -k            kill all bots
   -r            restart all running bots
-  -R            remove any stuck/idle worker bot connections in Redis
+  -R            remove any idle zombie worker bot connections in Redis
   -l n          logging level 0 = ERROR, 1 = WARNING, 2 = INFO, 3 = DEBUG
   -V            displays version and exits
   -h            displays this help message and exits
