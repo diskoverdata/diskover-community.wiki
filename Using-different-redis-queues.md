@@ -7,4 +7,4 @@ When bots start they also use those determining factors for diskover config (is 
 
 If you are only using the default redis queue names and only running 1 diskover.py treewalker, it’s okay to only use the default queue names. If a bot gets “stuck” it shouldn’t take out all the other bots.
 
-If a bot did get stuck though for some reason and was hanging and in redis rq had a job it was supposedly still working on, diskover.py would wait for it to be term’d (sent a SIGTERM) or timed out. There is a job timeout control in diskover.cfg (redis section).
+If a bot did get stuck though for some reason and was hanging and in redis rq had a job it was supposedly still working on, diskover.py would wait for it to be term’d (sent a SIGINT or SIGTERM) or timed out. There is a job timeout control in diskover.cfg (redis section).
