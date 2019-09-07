@@ -1,4 +1,4 @@
-To import an Amazon S3 inventory file with diskover run:
+To import an [Amazon S3 inventory](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-inventory.html) file with diskover run:
 
 `python diskover.py -i diskover_s3-indexname --s3 /path/to/inventoryfile1.csv.gz`
 
