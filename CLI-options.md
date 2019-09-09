@@ -90,11 +90,14 @@ optional arguments:
 ```
 
 ```
-usage: diskover_worker_bot.py [-h] [-b] [-n] [-l LOGLEVEL]
+usage: diskover_worker_bot.py [-h] [-b] [-L QUEUE [QUEUE ...]] [-l LOGLEVEL]
 
 optional arguments:
   -h, --help            show this help message and exit
   -b, --burst           Burst mode (worker will quit after all work is done)
+  -L QUEUE [QUEUE ...], --listen QUEUE [QUEUE ...]
+                        Override what redis rq queues to listen to (default is
+                        from diskover.cfg)
   -l LOGLEVEL, --loglevel LOGLEVEL
                         Set worker logging level to DEBUG, INFO, WARNING,
                         ERROR (default is INFO)
