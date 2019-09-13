@@ -10,7 +10,7 @@ To list all plugins, run `diskover.py --listplugins`.
 
 Example plugins for file doc type using subprocess:
 
-Video meta data file plugin:
+Video meta data file plugin using ffprobe:
 
 ```
 #!/usr/bin/env python
@@ -59,6 +59,53 @@ def add_meta(file_path):
     video_json = get_video_meta(file_path)
     meta = {"video_meta_format": video_json['format'],
             "video_meta_streams": video_json['streams']}
+    return meta
+```
+
+Video meta data file plugin using pymediainfo/MediaInfo:
+
+```
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""diskover pymediainfo plugin - This is an example plugin
+for diskover file system crawler. It adds extra
+video meta data using pymediainfo (a wrapper around the 
+MediaInfo library) to diskover index.
+https://github.com/sbraz/pymediainfo
+https://mediaarea.net/en/MediaInfo
+See README.md or https://github.com/shirosaidev/diskover
+for more information.
+"""
+
+from pymediainfo import MediaInfo
+
+
+def get_video_meta(file_path):
+    """Returns video meta for file using pymediainfo"""
+    media_info = MediaInfo.parse(file_path)
+    for track in media_info.tracks:
+        if track.track_type == 'Video':
+            video_meta = track.to_data()
+    return video_meta
+
+
+def add_mappings(mappings):
+    """Returns a dict with additional es mappings"""
+    mappings['mappings']['file']['properties'].update({
+        'video_media_info': {
+            'type': "object"
+        }
+    })
+    return mappings
+
+
+def add_meta(file_path):
+    """Returns a dict with additional file meta data"""
+    extension = os.path.splitext(os.path.basename(file_path))[1][1:].lower()
+    if extension not in ('avi','mov','qt','mp4','flv'):
+        return {}
+    video_meta = get_video_meta(file_path)
+    meta = {"video_media_info": video_meta}
     return meta
 ```
 
