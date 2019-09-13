@@ -40,8 +40,11 @@ def get_video_meta(file_path):
 def add_mappings(mappings):
     """Returns a dict with additional es mappings"""
     mappings['mappings']['file']['properties'].update({
-        'video_meta': {
-            'type': "text"
+        'video_meta_format': {
+            'type': "object"
+        },
+        'video_meta_streams': {
+            'type': "nested"
         }
     })
     return mappings
@@ -50,7 +53,8 @@ def add_mappings(mappings):
 def add_meta(file_path):
     """Returns a dict with additional file meta data"""
     video_json = get_video_meta(file_path)
-    meta = {"video_meta": video_json}
+    meta = {"video_meta_format": video_json['format'],
+            "video_meta_streams": video_json['streams']}
     return meta
 ```
 
