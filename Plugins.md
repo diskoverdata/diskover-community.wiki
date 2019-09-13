@@ -8,7 +8,53 @@ To list all plugins, run `diskover.py --listplugins`.
 
 **When adding new plugins or changing plugin code, you need to restart the bot workers to load in the new plugins.**
 
-Example plugin for file doc type using subprocess:
+Example plugins for file doc type using subprocess:
+
+Video meta data file plugin:
+
+```
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""diskover ffprobe to json plugin - This is an example plugin
+for diskover file system crawler. It adds extra
+meta data (video format, stream info) to diskover index.
+Example meta data added https://gist.github.com/nrk/2286511
+See README.md or https://github.com/shirosaidev/diskover
+for more information.
+"""
+
+import subprocess
+import json
+
+
+def get_video_meta(file_path):
+    """Returns json with stream and video format info for file
+    using subprocess and ffprobe command
+    """
+    ffprobe = "/usr/local/bin/ffprobe"
+    cmd = [ffprobe, '-v', 'quiet', '-print_format', 'json', '-show_format', '-show_streams', file_path]
+    output_json = json.loads(subprocess.check_output(cmd))
+    return output_json
+
+
+def add_mappings(mappings):
+    """Returns a dict with additional es mappings"""
+    mappings['mappings']['file']['properties'].update({
+        'video_meta': {
+            'type': "text"
+        }
+    })
+    return mappings
+
+
+def add_meta(file_path):
+    """Returns a dict with additional file meta data"""
+    video_json = get_video_meta(file_path)
+    meta = {"video_meta": video_json}
+    return meta
+```
+
+MD5 file plugin example:
 
 ```
 #!/usr/bin/env python
