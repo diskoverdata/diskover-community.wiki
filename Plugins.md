@@ -52,6 +52,8 @@ def add_mappings(mappings):
 
 def add_meta(file_path):
     """Returns a dict with additional file meta data"""
+    if extension not in ('avi','mov','wmv','mp4', 'flv'):
+        return {}
     video_json = get_video_meta(file_path)
     meta = {"video_meta_format": video_json['format'],
             "video_meta_streams": video_json['streams']}
