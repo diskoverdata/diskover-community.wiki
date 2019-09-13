@@ -25,6 +25,7 @@ for more information.
 
 import subprocess
 import json
+import os
 
 
 def get_video_meta(file_path):
@@ -52,6 +53,7 @@ def add_mappings(mappings):
 
 def add_meta(file_path):
     """Returns a dict with additional file meta data"""
+    extension = os.path.splitext(os.path.basename(file_path))[1][1:].lower()
     if extension not in ('avi','mov','wmv','mp4', 'flv'):
         return {}
     video_json = get_video_meta(file_path)
