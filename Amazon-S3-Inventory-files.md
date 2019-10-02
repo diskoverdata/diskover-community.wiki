@@ -1,4 +1,4 @@
-S3 Inventory importing is an advanced feature only found in diskover enterprise https://diskoverspace.com
+**S3 Inventory importing is an advanced feature only found in diskover enterprise https://diskoverspace.com**
 
 To import an [Amazon S3 inventory](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-inventory.html) file with diskover run:
 
