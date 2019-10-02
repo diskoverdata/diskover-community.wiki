@@ -1,3 +1,5 @@
+**Cost per GB is an advanced feature only found in diskover enterprise https://diskoverspace.com**
+
 To get worker bots to store cost per GB in file and directory docs, run diskover using the -G or --costpergb cli arg.
 
 * Pattern dictionaries are stored in two lists (one for paths, one for times) in diskover.cfg "storagecost" section (see diskover.cfg.sample) for diskover bots to use when setting costs, values are case-sensitive.
