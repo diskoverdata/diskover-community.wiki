@@ -4,7 +4,7 @@ diskover plugins are located in the `plugins/` directory. To create a new plugin
 
 Two functions named `add_mappings` and `add_meta` are required in the plugin. See below for example. `add_meta` **can only contain file or directory mapping** so you will need to write a **separate plugin for `file` and `directory` doctype**.
 
-diskover Enterprise handles plugins slightly differently. Read more to find out what's changed.
+**diskover Enterprise handles plugins slightly differently. [Read more](abc) to find out what's changed.**
 
 To list all plugins, run `diskover.py --listplugins`.
 
@@ -239,7 +239,6 @@ Separate plugins for directory and file doc types are no longer required, a sing
 
 1) An additional function "for_type" is required in each plugin py module
 
-Example
 ```
 def for_type(doc_type):
     if doc_type in ('file'):
