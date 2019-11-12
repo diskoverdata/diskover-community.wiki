@@ -237,7 +237,7 @@ def add_meta(file_path):
 
 Separate plugins for directory and file doc types are no longer required, a single plugin can handle both.
 
-1) An additional function "for_type" is required in each plugin py module. If the plugin is only for "file" type, use ('file'), if it's for directory use ('directory'), if for both use ('file', 'directory')
+1) An additional function "for_type" is required in each plugin py module. If the plugin is only for files, use ('file'), if it's for directories use ('directory'), if for both use ('file', 'directory')
 
 ```
 def for_type(doc_type):
