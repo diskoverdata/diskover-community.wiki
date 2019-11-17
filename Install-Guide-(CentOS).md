@@ -1,3 +1,11 @@
+This is install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide of how to install on Ubuntu or other Linux distros. The main requirements are
+* Python 3
+* Elasticsearch 5
+* Redis 4
+* PHP 7 + PHP-FPM (fastcgi)
+* Nginx or Apache
+
+
 1. Install CentOS 7.6
 2. Disable SELINUX
 ```
