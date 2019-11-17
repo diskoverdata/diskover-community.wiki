@@ -135,4 +135,6 @@ python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
 ```
 
 17. View index in diskover-web after crawl finishes
+```
 http://<host_ip>:8000/
+```
