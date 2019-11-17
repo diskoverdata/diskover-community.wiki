@@ -6,6 +6,8 @@ This is install guide for diskover and diskover-web. It is written for CentOS bu
 * Nginx or Apache
 
 
+## Installation How-to
+
 1. Install CentOS 7.6
 2. Disable SELINUX
 ```
