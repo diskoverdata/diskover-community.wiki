@@ -1,14 +1,14 @@
 1. Install CentOS 7.6
 2. Disable SELINUX
-<code>
+`
 vi /etc/sysconfig/selinux
 change SELINUX to disabled
 reboot now
-</code>
+`
 3. Install wget & git
-<code>
+`
 yum -y install wget git
-</code>
+`
 4. Update Server
 <code>
 yum -y update
