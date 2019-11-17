@@ -118,6 +118,7 @@ net.core.somaxconn=1024
 
 15. Install RQ info and RQ dashboard (for monitoring crawl task queues)
 * https://python-rq.org/docs/monitoring/
+
 ***open firewall ports for rq-dashboard
 ```
 firewall-cmd --add-port=9181/tcp
@@ -125,8 +126,10 @@ firewall-cmd --add-port=9181/tcp --permanent
 ```
 
 16. Run your first crawl
+```
 cd /opt/diskover
 **start up 8 worker crawl bots
 sh diskover-bot-launcher.sh -w 8
 **start crawling
-python3 diskover.py -i diskover-index1 -d /mnt/nfsserver -a -O
+python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
+```
