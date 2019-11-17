@@ -1,4 +1,4 @@
-This is install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide of how to install on Ubuntu or other Linux distros. The main requirements are
+This is an install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. The main requirements are:
 * Python 3
 * Elasticsearch 5
 * Redis 4
