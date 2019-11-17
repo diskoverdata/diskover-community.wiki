@@ -88,6 +88,8 @@ cd /opt (or /usr/local)
 git clone https://github.com/shirosaidev/diskover.git
 cd diskover
 pip3 install -r requirements.txt
+cp diskover.cfg.sample diskover.cfg
+vi diskover.cfg (edit for your env)
 vi diskover-bot-launcher.sh (change settings at top for your env)
 ```
 
@@ -99,7 +101,10 @@ cd diskover-web
 curl -s http://getcomposer.org/installer | php
 php composer.phar install --no-dev
 composer install
-cd public
+cd /var/www/diskover-web/src/diskover
+cp Constants.php.sample Constants.php
+vi Constants.php (edit for your env)
+cd /var/www/diskover-web/public
 ln -s dashboard.php index.php
 cp extrafields.txt.sample extrafields.txt
 cp smartsearches.txt.sample smartsearches.txt
