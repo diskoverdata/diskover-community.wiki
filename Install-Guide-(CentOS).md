@@ -13,31 +13,34 @@ yum -y install wget git
 ```
 yum -y update
 ```
-5. Install Java
+5. Install Java 8 JDK (Oracle or OpenJDK)
+https://tecadmin.net/install-java-8-on-centos-rhel-and-fedora/
+https://www.liquidweb.com/kb/install-java-8-on-centos-7/
+https://www.digitalocean.com/community/tutorials/how-to-install-java-on-centos-and-fedora
+
+6. Install PHP 7, Nginx (or Apache) and PHP-FPM (fastcgi)
+https://www.tecmint.com/install-php-7-in-centos-7/
+https://linuxize.com/post/install-php-7-on-centos-7/
+https://www.cyberciti.biz/faq/how-to-install-php-7-2-on-centos-7-rhel-7/
+https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7
+https://www.cyberciti.biz/faq/how-to-install-and-use-nginx-on-centos-7-rhel-7/
+https://linuxize.com/post/how-to-install-nginx-on-centos-7/
+https://linuxize.com/post/how-to-install-apache-on-centos-7/
+
+7. Install ElasticSearch 5
 ```
-**upload lastest version to home directory
-yum localinstall -y jdk-8u141-linux-x64.rpm
-```
-6. Install PHP
-```
-rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-rpm -Uvh https://mirror.webtatic.com/yum/el7/webtatic-release.rpm
-yum install php70w php70w-opcache composer
-```
-7. Install Elastic Search
-```
-** Only currently support version 5.x
-wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.12.rpm
-yum localinstall -y elasticsearch-5.3.0.rpm
+** Only currently support version 5.6.x
+wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
+yum localinstall -y elasticsearch-5.6.16.rpm
 **Set JVM Configuration
 vi /etc/elasticsearch/jvm.options
--Xms8g <-should be no more than 50% of Memory
--Xmx8g <-should be no more than 50% of Memory
+-Xms8g <-should be no more than 50% of Memory, up to 31g max
+-Xmx8g <-should be no more than 50% of Memory, up to 31g max
 **Set Firewall rules
 firewall-cmd --add-port=9200/tcp --permanent
 **Update /etc/elasticsearch/elasticsearch.yml
-path.data: *SSD path* /cache/elasticsearch/data
-path.logs: *SSD path* /cache/elasticsearch/logs
+path.data: *SSD path or other fast disk* /cache/elasticsearch/data
+path.logs: *SSD path or other fast disk* /cache/elasticsearch/logs
 bootstrap.memory_lock: true  *** uncomment
 # The indexing buffer is used to store newly indexed documents. When it fills up, the documents in the buffer
 # are written to a segment on disk. It is divided between all shards on the node.
@@ -46,10 +49,11 @@ systemctl daemon-reload
 systemctl enable elasticsearch.service
 systemctl start elasticsearch.service
 ```
-8. Install Kibana
+
+8. Install Kibana 5
 ```
-wget https://artifacts.elastic.co/downloads/kibana/kibana-5.6.12-x86_64.rpm
-sudo rpm --install kibana-5.3.0-x86_64.rpm
+wget https://artifacts.elastic.co/downloads/kibana/kibana-5.6.16.rpm
+yum localinstall -y kibana-5.6.16.rpm
 vi /etc/kibana/kibana.yml
 **Uncomment and set the following lines:
 server.port: 5601
@@ -62,104 +66,67 @@ sudo /bin/systemctl daemon-reload
 sudo /bin/systemctl enable kibana.service
 sudo systemctl start kibana.service
 ```
-9, Install Python Tools
+
+9. Install Python 3 (3.6.x or 3.7.x) and Pip
+https://linuxize.com/post/how-to-install-python-3-on-centos-7/
+https://www.digitalocean.com/community/tutorials/how-to-install-python-3-and-set-up-a-local-programming-environment-on-centos-7
+https://www.rosehosting.com/blog/how-to-install-python-3-6-4-on-centos-7/
+
+10. Install diskover
 ```
-###yum groupinstall -y "development tools"
-###yum install -y zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel expat-devel
-yum install python36 python36-devel
-curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
-python36 get-pip.py
-```
-10. Install Diskover
-```
-cd /opt
+cd /opt (or /usr/local)
 git clone https://github.com/shirosaidev/diskover.git
 cd diskover
 pip3 install -r requirements.txt
+vi diskover-bot-launcher.sh (change settings at top for your env)
 ```
-11. Install Diskover-Web
+
+11. Install diskover-web
 ```
-cd /opt
+cd /var/www (or wherever your nginx/apache rootdir is)
 git clone https://github.com/shirosaidev/diskover-web.git
-cd diskover-web/
+cd diskover-web
 curl -s http://getcomposer.org/installer | php
 php composer.phar install --no-dev
 composer install
+cd public
+ln -s dashboard.php index.php
+cp extrafields.txt.sample extrafields.txt
+cp smartsearches.txt.sample smartsearches.txt
+cp customtags.txt.sample customtags.txt
+chmod 660 *.txt
+chown www-data:www-data *.txt (or whatever user:group nginx/apache is running as)
+```
+**set up diskover-web in nginx/apache
+see setting up nginx/apache above in step 6
+
+**open firewall ports for diskover-web
+```
 firewall-cmd --add-port=8000/tcp
 firewall-cmd --add-port=8000/tcp --permanent
-ln -s dashboard.php index.php
-cd /etc/systemd/system
-vi diskoverweb.service
-[Unit]
-After=network.service
-[Service]
-ExecStart=/usr/local/bin/diskoverweb.sh &>> /var/log/diskoverweb.log
-[Install]
-WantedBy=default.target
-vi /usr/local/bin/diskoverweb.sh
-#!/bin/bash
-cd /opt/diskover-web/public
-/usr/bin/php -S <host ip>:8000 &>> /var/log/diskover.log
-chmod +x /usr/local/bin/diskoverweb.sh
-systemctl daemon-reload
-systemctl enable diskoverweb.service
 ```
 12. Update sysctl.conf
-<code>
+```
 vm.overcommit_memory = 1
 net.core.somaxconn=1024
 ```
-13. Add service to disable Transparent Huge Files (slows down redis)
-```
-vi /etc/systemd/system/disable-transparent-huge-pages.service
-[Unit]
-Description=Disable Transparent Huge Pages
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/sh -c "/usr/bin/echo 'never' | tee /sys/kernel/mm/transparent_hugepage/enabled"
-ExecStart=/usr/bin/sh -c "/usr/bin/echo 'never' | tee /sys/kernel/mm/transparent_hugepage/defrag"
-[Install]
-WantedBy=multi-user.target
-systemctl enable disable-transparent-huge-pages
-systemctl start disable-transparent-huge-pages
-systemctl status disable-transparent-huge-pages
-```
-14. update redis cache
-```
-yum install -y redis
-vi /etc/redis.conf
-# dir /var/lib/redis
-dir /cache/redis
-chown redis:redis /cache/redis
-systemctl enable redis
-systemctl start redis
-```
-15. Run an Index Scan
-```
-cd to path you wish to scan
-python /root/diskover/diskover.py
-```
-16. Navigate to Kibana Dashboard
-```
-http://<host ip>:5601
-```
-17. Navigate to Discover-Web
-```
-http://<host ip>:8000
-```
-18. Delete all old indexes
-```
-curl -XDELETE http://localhost:9200/diskover-*?pretty
-```
-19. Other tools
-```
-https://github.com/alseambusher/crontab-ui
-curl -sL https://rpm.nodesource.com/setup_11.x | bash -
-npm install -g crontab-ui
-crontab-ui
-HOST=0.0.0.0 PORT=9000 crontab-ui
+13. Disable Transparent Huge Files (slows down redis)
+https://www.thegeekdiary.com/centos-rhel-7-how-to-disable-transparent-huge-pages-thp/
+
+14. Install Redis 4
+https://www.tecmint.com/install-redis-on-centos-7/
+
+15. Install RQ info and RQ dashboard (for monitoring crawl task queues)
 https://python-rq.org/docs/monitoring/
-rq-dashboard
+open firewall ports for rq-dashboard
+```
 firewall-cmd --add-port=9181/tcp
 firewall-cmd --add-port=9181/tcp --permanent
 ```
+
+16. Run your first crawl
+cd /opt/diskover
+**start up 8 worker crawl bots
+sh diskover-bot-launcher.sh -w 8
+**start crawling
+python3 diskover.py -i diskover-index1 -d /mnt/nfsserver -a -O
