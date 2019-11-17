@@ -14,18 +14,18 @@ yum -y install wget git
 yum -y update
 ```
 5. Install Java 8 JDK (Oracle or OpenJDK)
-https://tecadmin.net/install-java-8-on-centos-rhel-and-fedora/
-https://www.liquidweb.com/kb/install-java-8-on-centos-7/
-https://www.digitalocean.com/community/tutorials/how-to-install-java-on-centos-and-fedora
+* https://tecadmin.net/install-java-8-on-centos-rhel-and-fedora/
+* https://www.liquidweb.com/kb/install-java-8-on-centos-7/
+* https://www.digitalocean.com/community/tutorials/how-to-install-java-on-centos-and-fedora
 
 6. Install PHP 7, Nginx (or Apache) and PHP-FPM (fastcgi)
-https://www.tecmint.com/install-php-7-in-centos-7/
-https://linuxize.com/post/install-php-7-on-centos-7/
-https://www.cyberciti.biz/faq/how-to-install-php-7-2-on-centos-7-rhel-7/
-https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7
-https://www.cyberciti.biz/faq/how-to-install-and-use-nginx-on-centos-7-rhel-7/
-https://linuxize.com/post/how-to-install-nginx-on-centos-7/
-https://linuxize.com/post/how-to-install-apache-on-centos-7/
+* https://www.tecmint.com/install-php-7-in-centos-7/
+* https://linuxize.com/post/install-php-7-on-centos-7/
+* https://www.cyberciti.biz/faq/how-to-install-php-7-2-on-centos-7-rhel-7/
+* https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7
+* https://www.cyberciti.biz/faq/how-to-install-and-use-nginx-on-centos-7-rhel-7/
+* https://linuxize.com/post/how-to-install-nginx-on-centos-7/
+* https://linuxize.com/post/how-to-install-apache-on-centos-7/
 
 7. Install ElasticSearch 5
 ```
@@ -68,9 +68,9 @@ sudo systemctl start kibana.service
 ```
 
 9. Install Python 3 (3.6.x or 3.7.x) and Pip
-https://linuxize.com/post/how-to-install-python-3-on-centos-7/
-https://www.digitalocean.com/community/tutorials/how-to-install-python-3-and-set-up-a-local-programming-environment-on-centos-7
-https://www.rosehosting.com/blog/how-to-install-python-3-6-4-on-centos-7/
+* https://linuxize.com/post/how-to-install-python-3-on-centos-7/
+* https://www.digitalocean.com/community/tutorials/how-to-install-python-3-and-set-up-a-local-programming-environment-on-centos-7
+* https://www.rosehosting.com/blog/how-to-install-python-3-6-4-on-centos-7/
 
 10. Install diskover
 ```
@@ -111,14 +111,14 @@ vm.overcommit_memory = 1
 net.core.somaxconn=1024
 ```
 13. Disable Transparent Huge Files (slows down redis)
-https://www.thegeekdiary.com/centos-rhel-7-how-to-disable-transparent-huge-pages-thp/
+* https://www.thegeekdiary.com/centos-rhel-7-how-to-disable-transparent-huge-pages-thp/
 
 14. Install Redis 4
-https://www.tecmint.com/install-redis-on-centos-7/
+* https://www.tecmint.com/install-redis-on-centos-7/
 
 15. Install RQ info and RQ dashboard (for monitoring crawl task queues)
-https://python-rq.org/docs/monitoring/
-open firewall ports for rq-dashboard
+* https://python-rq.org/docs/monitoring/
+***open firewall ports for rq-dashboard
 ```
 firewall-cmd --add-port=9181/tcp
 firewall-cmd --add-port=9181/tcp --permanent
