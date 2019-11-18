@@ -6,5 +6,5 @@ If you only have 1 ES node, setting shards to 1 and replicas to 0 in diskover.cf
 
 Below are some useful Elasticsearch gudies for further reducing index size when ageing your indices
 
-https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-shrink-index.html
-https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-forcemerge.html
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-shrink-index.html
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-forcemerge.html
