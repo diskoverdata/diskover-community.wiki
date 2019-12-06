@@ -55,3 +55,5 @@ https://qbox.io/blog/maximize-guide-elasticsearch-indexing-performance-part-2
 * Redis optimizing for best performance from worker bot queues:
 
 https://github.com/shirosaidev/diskover/wiki/Redis
+
+* Tuning adaptive batch sizes and setting a larger chunk and scroll sizes in diskover.cfg can greatly increase crawl and dir calc performance on very large indices.
