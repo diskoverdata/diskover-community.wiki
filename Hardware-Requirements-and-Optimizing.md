@@ -10,6 +10,8 @@ There are several things you can do to make sure diskover and diskover-web are r
 
 * You can optimize your index size using the diskover.cfg and adjusting the shards and replicas options. Default is 5 shards and 1 replica, but you could adjust based on number of nodes and your index size to get faster performance and smaller indices. You might want to lower the number of replicas and shards since there is no upside of having them on a 1 node setup. This way you save on memory and cpu by not doing unnecessary work.
 
+* ES recommends 20-40GB per shard per index, so if you have 50GB indices split them into at least 2 shards on 2 es hosts.
+
 https://www.elastic.co/guide/en/elasticsearch/guide/current/overallocation.html
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/replica-shards.html
