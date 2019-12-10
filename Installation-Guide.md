@@ -38,7 +38,7 @@ yum -y update
 * https://linuxize.com/post/how-to-install-nginx-on-centos-7/
 * https://linuxize.com/post/how-to-install-apache-on-centos-7/
 
-7. Install ElasticSearch 5 (for Enterprise, install ES 7.3.x)
+7. Install ElasticSearch 5.6.x (for Enterprise, install ES 7.3.x)
 ```
 ** Only currently support version 5.6.x
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
@@ -61,7 +61,7 @@ systemctl enable elasticsearch.service
 systemctl start elasticsearch.service
 ```
 
-8. Install Kibana 5
+8. Install Kibana 5.6.x (for Enterprise, install Kibana 7.3.x)
 ```
 wget https://artifacts.elastic.co/downloads/kibana/kibana-5.6.16.rpm
 yum localinstall -y kibana-5.6.16.rpm
