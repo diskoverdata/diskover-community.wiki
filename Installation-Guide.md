@@ -5,7 +5,7 @@ This is an install guide for diskover and diskover-web. It is written for CentOS
 * PHP 7 + PHP-FPM (fastcgi)
 * Nginx or Apache
 
-*** disabling SELinux and using software firewall are optional and not required to run diskover) ***
+**disabling SELinux and using software firewall are optional and not required to run diskover**
 
 ## Installation How-to
 
