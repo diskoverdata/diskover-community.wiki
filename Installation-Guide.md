@@ -1,10 +1,11 @@
 This is an install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. The main requirements are:
 * Python 3
-* Elasticsearch 5
+* Elasticsearch 5 (diskover Enterprise requires ES 7.3.x)
 * Redis 4
 * PHP 7 + PHP-FPM (fastcgi)
 * Nginx or Apache
 
+*** disabling SELinux and using software firewall are optional and not required to run diskover) ***
 
 ## Installation How-to
 
@@ -37,7 +38,7 @@ yum -y update
 * https://linuxize.com/post/how-to-install-nginx-on-centos-7/
 * https://linuxize.com/post/how-to-install-apache-on-centos-7/
 
-7. Install ElasticSearch 5
+7. Install ElasticSearch 5 (for Enterprise, install ES 7.3.x)
 ```
 ** Only currently support version 5.6.x
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
