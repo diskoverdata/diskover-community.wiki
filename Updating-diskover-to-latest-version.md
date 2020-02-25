@@ -1,4 +1,4 @@
-**Community Edition**
+## Community Edition
 
 To update to the latest release of diskover/diskover-web
 
@@ -20,6 +20,6 @@ Check if you have the latest recommended versions of Python modules using pip or
 $ cd <diskover_dir> && pip3 install -r requirements.txt
 ```
 
-**Enterprise Edition**
+## Enterprise Edition
 
 To update diskover Enterprise, download the `diskover-update.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it.
