@@ -22,4 +22,4 @@ $ cd <diskover_dir> && pip3 install -r requirements.txt
 
 ## Enterprise Edition
 
-To update diskover Enterprise, download the `diskover-update.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it.
+To update diskover Enterprise, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it.
