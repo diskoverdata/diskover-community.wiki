@@ -1,6 +1,6 @@
-For a detailed install guide for docker, please see https://engineerworkshop.com/2020/02/04/how-to-monitor-disk-usage-and-growth-with-diskover/
+For a detailed install guide for docker, please see https://engineerworkshop.com/2020/02/04/how-to-monitor-disk-usage-and-growth-with-diskover/ .
 
-This is an install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. The main requirements are:
+The below is an install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. The main requirements are:
 * Python 3
 * Elasticsearch 5 (diskover Enterprise requires ES 7.3.x)
 * Redis 4
