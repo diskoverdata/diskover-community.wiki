@@ -15,7 +15,9 @@ $ sudo python /path/to/diskover.py -m 180 -s 1024
 
 Running multiple worker bots (a good start is around cpu cores x 2) will help speed up crawls and consume the queue faster.
 
-Using the -I (--index2) flag and providing a previous index will use metadata from the previous index in ES rather than stat calls to the disk when the directory modified times (last_modified) times are the same. The directory and all it's files metadata will be pulled from ES rather than off disk. **Requires enabling directory times to be cached in Redis (setting in diskover.cfg).**
+If you are indexing directories with many files in them, you may want to use the --splitfiles and --splitfilesnum cli options to share the file meta collecting amongst the bots.
+
+Using the -I (--index2) flag and providing a previous index will use metadata from the previous index in ES rather than stat calls to the disk when the directory modified times (last_modified) times are the same. The directory and all it's files metadata will be pulled from ES rather than off disk. **Requires enabling directory times to be cached in Redis (setting in diskover.cfg). This is an advanced feature found in diskover Enterprise.**
 
 ## Optimizing
 
