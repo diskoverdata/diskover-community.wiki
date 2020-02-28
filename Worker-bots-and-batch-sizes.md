@@ -18,6 +18,10 @@ In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, 
 
 Batch size -b flag is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. If you find that workers are idle, try to reduce the batch size, if the queue size is very large you could increase or add more workers. There is also adaptive batch using -a which auto adjusts the batch size during crawl (recommended). If most of your directories have tons of files in them, setting batch size to lower could help to keep bots busier and the queue more full. Adaptive batch settings can be found in diskover.cfg.
 
+# Worker bot file meta collecting distribution
+
+If you are crawling and worker bots appear to be idle or a single worker bot is busy working away collecting meta data for tons of files in a single directory, you may want to enable worker bot file meta distribution, which will break up the large file lists for an individual directory and share the tasks for collecting the file meta amongst the bots. To do this, run diskover using --splitfiles and --splitfilesnum. Setting the the min. number of files too low required for file split could cause a decrease in crawl time performance.
+
 # Setting up redis for best performance
 https://github.com/shirosaidev/diskover/wiki/Redis
 
