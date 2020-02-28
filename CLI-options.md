@@ -4,6 +4,7 @@ usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-a] [-T WALKTHREADS] [-A] [-G] [-S] [-B BLOCKSIZE] [-O]
                    [-r] [-R] [-F] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
                    [--twcport PORT] [--dirsonly] [--replacepath PATH PATH]
+                   [--splitfiles] [--splitfilesnum NUMFILES] [--noworkerdocs]
                    [--crawlbot] [--crawlapi] [--storagent HOST [HOST ...]]
                    [--s3 FILE [FILE ...]] [--dircalcsonly] [--gourcert]
                    [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
@@ -70,6 +71,14 @@ optional arguments:
                         dirs, bots scan for files
   --replacepath PATH PATH
                         Replace path, example: --replacepath Z:\ /mnt/share/
+  --splitfiles          For directories with lots of files, split meta
+                        collecting of files amongst bots
+  --splitfilesnum NUMFILES
+                        Minimum number of files required in directory to cause
+                        file split for --splitfiles (default: 10000)
+  --noworkerdocs        Don't add worker docs (worker crawl stats) into
+                        Elasticsearch, could help to reduce index size for
+                        very large indexes
   --crawlbot            Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --crawlapi            Use storage Restful API instead of scandir
