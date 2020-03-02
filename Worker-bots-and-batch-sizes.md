@@ -12,7 +12,7 @@ At the end of crawling worker bots also help with calculating directory sizes an
 
 Worker bots can be added during crawl to help with the queue. They will remain running after crawl finishes unless you use the -b (burst mode) flag.
 
-In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, list, and kill workers. Settings are at the top of the file and see cli options with -h. **Edit this file and check the paths are set correct at the top of the file to your correct version of Python that you will be running diskover.py with, they need to be the same or you could run into issues.**
+In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, list, and kill workers. Settings are at the top of the file and see cli options with -h. **Edit this file and check the paths are set correct at the top of the file to the same version of Python that you will be running diskover.py with, they need to be the same or you could run into issues.**
 
 # Batch sizes
 
