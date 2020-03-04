@@ -86,6 +86,9 @@ optional arguments:
                         Use diskover Storage Agent instead of scandir
   --s3 FILE [FILE ...]  Import AWS S3 inventory csv file(s) (gzipped) to
                         diskover index
+  --s3threads NUMTHREADS
+                        Number of worker threads for AWS S3 inventory file
+                        importing (default: 8)
   --dircalcsonly        Calculate sizes and item counts for each directory doc
                         in existing index (done automatically after each
                         crawl)
