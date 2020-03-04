@@ -8,6 +8,8 @@ Multiple inventory files can be imported at same time by separating with space. 
 
 Index names are required to be `diskover_s3-<indexname>`
 
+You can set the number of worker threads for inventory file importing with `--s3threads`, default is 8.
+
 Additional Elasticsearch fields are added to index mapping for S3 indices:
 
 * s3_bucket
