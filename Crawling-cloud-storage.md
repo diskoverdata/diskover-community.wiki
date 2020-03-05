@@ -5,6 +5,8 @@ If you want to crawl S3 or Azure storage you will need to crawl using a storage 
 
 https://github.com/s3fs-fuse/s3fs-fuse
 
+https://github.com/kahing/goofys
+
 https://aws.amazon.com/storagegateway/
 
 https://www.interserver.net/tips/kb/mount-s3-bucket-centos-ubuntu-using-s3fs/
