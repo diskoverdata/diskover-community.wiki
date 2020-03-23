@@ -6,4 +6,4 @@ Another option is to compare (diff) two indexes for different files and create a
 
 This could be useful to see what was deleted since last index or what new files were added. It prints out the diffs and creates a csv.
 
-`diskover_filediffs.py -i diskover-index1 -I diskover-index2 -d /path`
+`diskover_filediffs.py -i diskover-index1 -I diskover-index2 -d /path --eshost1 localhost`
