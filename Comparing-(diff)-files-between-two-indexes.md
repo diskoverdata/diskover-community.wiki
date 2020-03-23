@@ -2,8 +2,8 @@ To use the "heatmap", "hotdirs" and change % feature of diskover-web for showing
 
 `diskover.py -i diskover-index1 -H diskover-index2`
 
-Another option is to compare (diff) two indexes for different files and create a csv with the different files and their mtime, ctime and atime.
+Another option is to compare (diff) two indexes for different files and create a csv with the different files and their filesize, mtime, ctime and atime.
 
-This could be useful to see what was deleted since last index or what new files were added. It prints out the diffs and creates a csv.
+This could be useful to see what was deleted since last index or what new files were added. It could also be used to compare different directory tree scan indices in different sites running different ES hosts. It prints out the diffs and creates a csv.
 
 `diskover_filediffs.py -i diskover-index1 -I diskover-index2 -d /path --eshost1 localhost`
