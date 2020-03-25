@@ -14,6 +14,8 @@ Worker bots can be added during crawl to help with the queue. They will remain r
 
 In the diskover directory is a bash script `diskover-bot-launcher.sh` to start, list, and kill workers. Settings are at the top of the file and see cli options with -h. **Edit this file and check the paths are set correct at the top of the file to the same version of Python that you will be running diskover.py with, they need to be the same or you could run into issues.**
 
+Running multiple worker bots (a good start is around cpu cores x 2) will help speed up crawls and consume the queue faster.
+
 # Batch sizes
 
 Batch size -b flag is the number of directories that are sent to each worker while diskover is crawling. Increasing or decreasing batch size depending on your file tree can help you get faster crawl times. If you find that workers are idle, try to reduce the batch size, if the queue size is very large you could increase or add more workers. There is also adaptive batch using -a which auto adjusts the batch size during crawl (recommended). If most of your directories have tons of files in them, setting batch size to lower could help to keep bots busier and the queue more full. Adaptive batch settings can be found in diskover.cfg.
