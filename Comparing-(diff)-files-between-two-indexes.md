@@ -1,10 +1,10 @@
-## Heatmap and Hotdirs
+## Heatmap, Hotdirs and Change % (diskover-web)
 
 To use the "heatmap", "hotdirs" and change % feature of diskover-web for showing directories and files which have changed between indices, you need to run `diskover.py` using `-H` or `--hotdirs` cli option on two completed indices (crawl finished). This will find hot dirs by calculating change percents from index2 (prev index) and update change_percent fields in index (newest/latest index).
 
 `diskover.py -i diskover-index1 -H diskover-index2`
 
-## diskover_filediffs.py
+## diskover_filediffs.py CSV file
 
 Another option is to compare (diff) two indexes for different files and create a csv with the different files and their filesize, mtime, ctime and atime.
 
