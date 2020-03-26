@@ -4,7 +4,7 @@ To use the "heatmap", "hotdirs" and change % feature of diskover-web for showing
 
 `diskover.py -i diskover-index1 -H diskover-index2`
 
-## diskover_filediffs.py CSV file
+## diskover_filediffs.py (CSV file)
 
 Another option is to compare (diff) two indexes for different files and create a csv with the different files and their filesize, mtime, ctime and atime.
 
