@@ -1,3 +1,4 @@
 It is recommended to install Redis RQ Dashboard (rq-dashboard) web ui and rq for monitoring diskover Redis queues (RQ) to keep an eye on bot utilization and running/failed tasks. See the below url to learn more and for install instructions.
 
 https://python-rq.org/docs/monitoring/
+https://github.com/nvie/rq-dashboard
