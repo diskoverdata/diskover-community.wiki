@@ -6,7 +6,24 @@ Another option is to compare (diff) two indexes for different files and create a
 
 This could be useful to see what was deleted since last index or what new files were added. It could also be used to compare different directory tree scan indices in different sites running different Elasticsearch (ES) hosts. It prints out the diffs and creates a csv.
 
-`diskover_filediffs.py -i diskover-index1 -I diskover-index2 -d /path --eshost1 localhost`
+**Examples**
+
+Compare files in diskover-index1 with diskover-index2 and search starting at the directory name /mnt/somedir using localhost ES host
+
+`diskover_filediffs.py -i diskover-index1 -I diskover-index2 -d /mnt/somedir --eshost1 localhost`
+
+Compare files in diskover-index1 on es1 server with diskover-index2 on es2 server and search starting at the directory name /mnt/somedir1 in diskover-index1 and search starting at the directory name /mnt/somedir2 in diskover-index2
+
+`diskover_filediffs.py -i diskover-index1 -I diskover-index2 -d /mnt/somedir1 -D /mnt/somedir2 --eshost1 es1 --eshost2 es2`
+
+Output file list only (to csv file) for diskover-index1 on localhost
+
+`diskover_filediffs.py -i diskover-index1 -d /mnt/somedir --filelistonly`
+
+Compare exported csv files created by diskover_filediffs.py and generate new csv file with the diffs (could be used if no network connection to 2nd es host)
+
+`diskover_filediffs.py --comparecsvs diskover_csv1.csv diskover_csv2.csv`
+
 
 ```
 usage: diskover_filediffs.py [-h] [-d ROOTDIR] [-D ROOTDIR2] [-i INDEX]
