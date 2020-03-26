@@ -22,7 +22,7 @@ Compare files in diskover-index1 on es1 server with diskover-index2 on es2 serve
 
 Output file list only (to csv file) for diskover-index1 on localhost
 
-`diskover_filediffs.py -i diskover-index1 -d /mnt/somedir --filelistonly`
+`diskover_filediffs.py -i diskover-index1 -d /mnt/somedir --eshost1 localhost --filelistonly`
 
 Compare exported csv files created by diskover_filediffs.py and generate new csv file with the diffs (could be used if no network connection to 2nd es host)
 
