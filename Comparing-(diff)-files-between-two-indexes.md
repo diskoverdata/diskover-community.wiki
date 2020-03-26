@@ -28,7 +28,7 @@ optional arguments:
                         --rootdir2 path with --rootdir path
   -i INDEX, --index INDEX
                         1st diskover ES index name, don't set when using
-                        --filelistonly or --comparecsvs
+                        --comparecsvs
   -I INDEX2, --index2 INDEX2
                         2nd diskover ES index name (for comparison with
                         --index), don't set when using --filelistonly or
@@ -37,16 +37,16 @@ optional arguments:
                         comparison (no --index2 required)
   --comparecsvs FILE FILE
                         compare two csv files exported from this script
-  --eshost1 HOST        Elasticsearch host 1 (required if comparing ES
-                        indexes)
+  --eshost1 HOST        Elasticsearch host 1 (required if comparing ES indexes
+                        or using --filelistonly)
   --esport1 PORTNUM     Elasticsearch host 1 port (default: 9200)
-  --esuser1 USERNAME    Elasticsearch host 1 username
-  --espass1 PASSWORD    Elasticsearch host 1 password
-  --es1ver7             Elasticsearch host 1 is ES 7+
+  --esuser1 USERNAME    Elasticsearch host 1 username, default: ""
+  --espass1 PASSWORD    Elasticsearch host 1 password, default: ""
+  --es1ver7             Elasticsearch host 1 is ver 7.x
   --eshost2 HOST        Elasticsearch host 2 (set if index2 is on diff host
                         than eshost1)
   --esport2 PORTNUM     Elasticsearch host 2 port (default: 9200)
-  --esuser2 USERNAME    Elasticsearch host 2 username
-  --espass2 PASSWORD    Elasticsearch host 2 password
-  --es2ver7             Elasticsearch host 2 is ES 7+
+  --esuser2 USERNAME    Elasticsearch host 2 username, default: ""
+  --espass2 PASSWORD    Elasticsearch host 2 password, default: ""
+  --es2ver7             Elasticsearch host 2 is ver 7.x
 ```
