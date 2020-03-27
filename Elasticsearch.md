@@ -119,7 +119,14 @@ In order to speed up crawl times, a MD5 hash for each file is made from combinin
 ## Get total number of file docs in ES index
 
 `curl 'http://localhost:9200/diskover-indexname/_count?q=type:file'` (for ES7 diskover Enterprise)
+
 `curl 'http://localhost:9200/diskover-indexname/_count?q=_type:file'` (for ES5 diskover community)
+
+## Get total number of directory docs in ES index
+
+`curl 'http://localhost:9200/diskover-indexname/_count?q=type:directory'` (for ES7 diskover Enterprise)
+
+`curl 'http://localhost:9200/diskover-indexname/_count?q=_type:directory'` (for ES5 diskover community)
 
 ## Delete all diskover indices (CAREFUL!)
 
