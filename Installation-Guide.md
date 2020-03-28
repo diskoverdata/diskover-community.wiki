@@ -147,8 +147,20 @@ net.core.somaxconn=1024
 firewall-cmd --add-port=9181/tcp
 firewall-cmd --add-port=9181/tcp --permanent
 ```
+16. Mount your network storage (set up client connection to storage)
 
-16. Run your first crawl
+NFS
+https://codingbee.net/rhcsa/nfs-how-to-set-up-an-nfs-client-on-centos-7
+https://linuxize.com/post/how-to-mount-an-nfs-share-in-linux/
+https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/nfs-clientconfig
+*recommend using nfs mount options ro,noatime,nodiratime
+
+SMB/CIFS
+https://www.serverlab.ca/tutorials/linux/storage-file-systems-linux/mounting-smbcifs-shares-onto-centos/
+https://wiki.centos.org/TipsAndTricks/WindowsShares
+https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/mounting_an_smb_share
+
+17. Run your first crawl
 ```
 cd /opt/diskover
 **start up 8 worker crawl bots
@@ -157,7 +169,7 @@ sh diskover-bot-launcher.sh -w 8
 python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
 ```
 
-17. View index in diskover-web after crawl finishes
+18. View index in diskover-web after crawl finishes
 ```
 http://<host_ip>:8000/
 ```
