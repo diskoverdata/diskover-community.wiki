@@ -29,8 +29,8 @@ There are several optimizations you can make for faster crawl times See [optimiz
 
 Mar 28, 2020, diskover v1.5.0.10
 ```
-250,944 files / 13,018 directories 165.2 used (465.7 GB total)
-22s elapsed crawl time
+250,944 files / 13,018 directories 165.2 GB used (465.7 GB total)
+23s elapsed crawl time, 8s dir calc time
 
 MacBook Pro (mid 2015) Intel core i7 cpu, 16 gb ram, ssd es data/logs
 1g java heap size
