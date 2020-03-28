@@ -33,7 +33,7 @@ Mar 28, 2020, diskover v1.5.0.10
 23s elapsed crawl time, 8s dir calc time
 
 MacBook Pro (mid 2015) Intel core i7 cpu, 16 gb ram, ssd es data/logs
-1g java heap size
+1 gb mem ES java heap size
 crawling local ssd
 16 worker bots running on same host
 ```
@@ -53,7 +53,7 @@ Oct 4, 2018, diskover v1.5.0-rc17
 16s elapsed crawl time
 
 MacBook Pro (late 2013) Intel core i5 cpu, 4 gb ram, ssd es data/logs
-512 mb java heap size
+512 mb mem ES java heap size
 crawling local ssd
 8 worker bots running on same host
 ```
@@ -73,7 +73,7 @@ June 15, 2018, diskover v1.5.0-rc10
 37s elapsed crawl time
 
 MacBook Pro (late 2013) Intel core i5 cpu, 4 gb ram, ssd es data/logs
-512 mb java heap size
+512 mb mem ES java heap size
 crawling local ssd
 8 worker bots running on same host
 ```
@@ -84,7 +84,7 @@ June 5, 2018, diskover v1.5.0-rc9
 5h 23m elapsed crawl time
 
 Intel core i7 cpu, 16 gb ram, nvme for es data/logs (bare metal)
-8 gb java heap size
+8 gb mem ES java heap size
 crawling Quantum StorNext storage
 32 worker bots running on same host
 ```
