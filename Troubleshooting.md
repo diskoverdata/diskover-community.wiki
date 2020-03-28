@@ -1,5 +1,12 @@
 Before troubleshooting, it's important to understand how diskover sends jobs to worker bots. diskover.py does the tree walking using multiple threads to go down the directory tree, as it reaches the set batch size (number of directory items), it enqueues those directories and their file lists to redis rq as new tasks. The worker bots take those directory batch jobs and start collecting all the meta data for those directories and their files. The worker bots also upload this meta data into Elasticsearch. After they process all the directories in the batch, they mark the rq task as complete and wait for the next available task in the queue.
 
+First, verify your diskover and ES host have been tuned based on recommendations in these wiki pages:
+
+https://github.com/shirosaidev/diskover/wiki/Installation-Guide
+https://github.com/shirosaidev/diskover/wiki/Hardware-Requirements-and-Optimizing
+https://github.com/shirosaidev/diskover/wiki/Redis
+https://github.com/shirosaidev/diskover/wiki/Worker-bots-and-batch-sizes
+
 If you are having issues with crawling please follow these below steps to help troubleshoot.
 
 1) Use rq info and rq-dashboard to monitor queues
@@ -13,4 +20,6 @@ If you see failed tasks, use rq-dashboard to see the python task errors
 
 4) If your rq crawl queue is at 0 and bots are idle, this is usually an issue with diskover.py not being able to get directory info fast enough over your network mount. You can try to adjust the -T cli arg which changes the tree walk threads, default is cpu cores x 2. Occasionally if diskover hits directories with many files in them when tree walking, the queue can get empty like this and make it appear as if the crawl has froze. Check that bots are busy with jobs with rq info or rq-dashboard. Using adaptive batch -a cli arg is recommended to help auto adjust batch sizes. You may need to adjust in diskover config the range of the adaptive batch size for your env if you have directories with many files in them. You could also try using cli arg --splitfiles which will split meta collecting of file amongst bots for directories with many files.
 
-5) If your crawl is freezing/hung for some reason, stop the crawl with ctrl+c or kill command. After stopping the diskover.py process, stop all worker bots using diskover-bot-launcher.sh -k. You may need to run that a couple times to fully kill the bots. Check there is no bots in rq info or rq-dashboard. If there are still running bots, kill them using `kill` and verify they are all killed with `ps`. If they are persistently showing in redis rq, try to force them out using `diskover-bot-launcher.sh -R`. Once you have all the bots not showing in rq, you can clear the rq tasks using `rq empty <queue name>` command. 
+5) If your crawl is freezing/hung for some reason after an extended period of time and all bots seem idle, stop the crawl with ctrl+c or kill command. After stopping the diskover.py process, stop all worker bots using diskover-bot-launcher.sh -k. You may need to run that a couple times to fully kill the bots. Check there is no bots in rq info or rq-dashboard. If there are still running bots, kill them using `kill` and verify they are all killed with `ps`. If they are persistently showing in redis rq, try to force them out using `diskover-bot-launcher.sh -R`. Once you have all the bots not showing in rq, you can clear the rq tasks using `rq empty <queue name>` command. 
+
+6) Using `top` or `htop` is a good way to verify how well the crawl is performing. diskover.py and worker bot processes should be using a fair amount of cpu, if Elasticsearch is also on the same host, you will see high cpu usage for it as well. If cpu usage seems very low during a crawl, verify you have done all the optimizations/tuning (see wiki links above).
