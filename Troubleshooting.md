@@ -6,6 +6,7 @@ https://github.com/shirosaidev/diskover/wiki/Installation-Guide
 https://github.com/shirosaidev/diskover/wiki/Hardware-Requirements-and-Optimizing
 https://github.com/shirosaidev/diskover/wiki/Redis
 https://github.com/shirosaidev/diskover/wiki/Worker-bots-and-batch-sizes
+https://github.com/shirosaidev/diskover/wiki/Crawl-speed-and-benchmarks
 
 If you are having issues with crawling please follow these below steps to help troubleshoot.
 
