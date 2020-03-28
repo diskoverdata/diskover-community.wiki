@@ -27,32 +27,21 @@ There are several optimizations you can make for faster crawl times See [optimiz
 
 ## Benchmarks
 
-June 5, 2018, diskover v1.5.0-rc9
+Mar 28, 2020, diskover v1.5.0.10
 ```
-158,620,810 files / 2,117,367 directories 788.69 TB used (1.36 PB total)
-5h 23m elapsed crawl time
+250,944 files / 13,018 directories 165.2 used (465.7 GB total)
+22s elapsed crawl time
 
-Intel core i7 cpu, 16 gb ram, nvme for es data/logs (bare metal)
-8 gb java heap size
-crawling Quantum StorNext storage
-32 worker bots running on same host
-```
-
-June 15, 2018, diskover v1.5.0-rc10
-```
-73,939 files / 8,271 directories 107.13 GB used (111.89 GB total)
-37s elapsed crawl time
-
-MacBook Pro (late 2013) Intel core i5 cpu, 4 gb ram, ssd es data/logs
-512 mb java heap size
+MacBook Pro (mid 2015) Intel core i7 cpu, 16 gb ram, ssd es data/logs
+1g java heap size
 crawling local ssd
-8 worker bots running on same host
+16 worker bots running on same host
 ```
 
-Aug 15, 2018, diskover v1.5.0-rc14
+Dec 27, 2018, diskover v1.5.0-rc26
 ```
-141,083 files / 58,857 directories 16.9 TB used (26.62 TB total)
-58s elapsed crawl time
+1,392,049 files / 348,606 directories 20.3 TB used (24 TB total)
+3m 51s elapsed crawl time
 
 docker in unraid storage
 8 worker bots running in single diskover docker container
@@ -69,11 +58,33 @@ crawling local ssd
 8 worker bots running on same host
 ```
 
-Dec 27, 2018, diskover v1.5.0-rc26
+Aug 15, 2018, diskover v1.5.0-rc14
 ```
-1,392,049 files / 348,606 directories 20.3 TB used (24 TB total)
-3m 51s elapsed crawl time
+141,083 files / 58,857 directories 16.9 TB used (26.62 TB total)
+58s elapsed crawl time
 
 docker in unraid storage
 8 worker bots running in single diskover docker container
+```
+
+June 15, 2018, diskover v1.5.0-rc10
+```
+73,939 files / 8,271 directories 107.13 GB used (111.89 GB total)
+37s elapsed crawl time
+
+MacBook Pro (late 2013) Intel core i5 cpu, 4 gb ram, ssd es data/logs
+512 mb java heap size
+crawling local ssd
+8 worker bots running on same host
+```
+
+June 5, 2018, diskover v1.5.0-rc9
+```
+158,620,810 files / 2,117,367 directories 788.69 TB used (1.36 PB total)
+5h 23m elapsed crawl time
+
+Intel core i7 cpu, 16 gb ram, nvme for es data/logs (bare metal)
+8 gb java heap size
+crawling Quantum StorNext storage
+32 worker bots running on same host
 ```
