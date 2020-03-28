@@ -9,8 +9,8 @@ https://github.com/shirosaidev/diskover/wiki/Worker-bots-and-batch-sizes
 
 If you are having issues with crawling please follow these below steps to help troubleshoot.
 
-### Monitoring
-Use rq info and rq-dashboard to monitor queues
+### Monitoring rq queues and worker bots
+Use rq info and rq-dashboard to monitor diskover crawl queues and worker bots
 https://github.com/shirosaidev/diskover/wiki/Monitoring-diskover-queues
 
 If you see failed tasks, use rq-dashboard to see the python task errors
