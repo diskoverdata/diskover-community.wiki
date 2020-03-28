@@ -9,7 +9,7 @@ Below is an install guide for diskover and diskover-web. It is written for CentO
 
 **disabling SELinux and using software firewall are optional and not required to run diskover**
 
-For further information on hardware requirements and optimzing, see 
+For further information on hardware requirements and optimzing, see https://github.com/shirosaidev/diskover/wiki/Hardware-Requirements-and-Optimizing
 
 For troubleshooting crawls after install, see https://github.com/shirosaidev/diskover/wiki/Troubleshooting
 
