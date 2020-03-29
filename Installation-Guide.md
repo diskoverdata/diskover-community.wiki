@@ -150,15 +150,23 @@ firewall-cmd --add-port=9181/tcp --permanent
 16. Mount your network storage (set up client connection to storage)
 
 NFS
+
 https://codingbee.net/rhcsa/nfs-how-to-set-up-an-nfs-client-on-centos-7
+
 https://linuxize.com/post/how-to-mount-an-nfs-share-in-linux/
+
 https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/nfs-clientconfig
-*recommend using nfs mount options ro,noatime,nodiratime
+
+***recommend using nfs mount options ro,noatime,nodiratime
 
 SMB/CIFS
+
 https://www.serverlab.ca/tutorials/linux/storage-file-systems-linux/mounting-smbcifs-shares-onto-centos/
+
 https://wiki.centos.org/TipsAndTricks/WindowsShares
+
 https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/mounting_an_smb_share
+
 
 17. Run your first crawl
 ```
