@@ -98,7 +98,7 @@ cd diskover
 pip3 install -r requirements.txt
 cp diskover.cfg.sample diskover.cfg
 vi diskover.cfg (edit for your env)
-vi diskover-bot-launcher.sh (change settings at top for your env)
+vi diskover-bot-launcher.sh (change settings at top for your env including setting python3 path)
 ```
 
 11. Install diskover-web
@@ -172,10 +172,11 @@ SMB/CIFS
 ```
 cd /opt/diskover
 **start up 8 worker crawl bots
-sh diskover-bot-launcher.sh -w 8
+./diskover-bot-launcher.sh -w 8
 **start crawling
 python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
 ```
+See more usage examples https://github.com/shirosaidev/diskover#usage-examples
 
 18. View index in diskover-web after crawl finishes
 ```
