@@ -157,7 +157,7 @@ NFS
 
 * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/nfs-clientconfig
 
-***recommend using nfs mount options ro,noatime,nodiratime
+***recommend using nfs mount options ro,noatime,nodiratime. Experiment with rdirplus and nordirplus mount options to see which performs better in your env.
 
 SMB/CIFS
 
