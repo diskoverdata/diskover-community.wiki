@@ -27,6 +27,8 @@ There are several optimizations you can make for faster crawl times See [optimiz
 
 ## Benchmarks
 
+On average, diskover crawls each file at about 0.00014311171 seconds per file. Example to crawl 1,000,000 files could take 1000000 x 0.00014311171 = 143.11171 seconds (~ 2 minutes and 30 seconds)
+
 Mar 28, 2020, diskover v1.5.0.10
 ```
 250,987 files / 13,018 directories 165.2 GB used (465.7 GB total)
