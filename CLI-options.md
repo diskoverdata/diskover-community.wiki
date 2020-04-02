@@ -5,8 +5,9 @@ usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-r] [-R] [-F] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
                    [--twcport PORT] [--dirsonly] [--replacepath PATH PATH]
                    [--splitfiles] [--splitfilesnum NUMFILES] [--noworkerdocs]
-                   [--crawlbot] [--crawlapi] [--storagent HOST [HOST ...]]
-                   [--s3 FILE [FILE ...]] [--dircalcsonly] [--gourcert]
+                   [--nowait] [--crawlbot] [--crawlapi]
+                   [--storagent HOST [HOST ...]] [--s3 FILE [FILE ...]]
+                   [--s3threads NUMTHREADS] [--dircalcsonly] [--gourcert]
                    [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
 
 optional arguments:
@@ -79,6 +80,8 @@ optional arguments:
   --noworkerdocs        Don't add worker docs (worker crawl stats) into
                         Elasticsearch, could help to reduce index size for
                         very large indexes
+  --nowait              Don't wait for worker bots to be running before
+                        enqueuing crawl jobs in RQ.
   --crawlbot            Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --crawlapi            Use storage Restful API instead of scandir
@@ -88,7 +91,7 @@ optional arguments:
                         diskover index
   --s3threads NUMTHREADS
                         Number of worker threads for AWS S3 inventory file
-                        importing (default: 8)
+                        importing and ES bulk uploading (default: 8)
   --dircalcsonly        Calculate sizes and item counts for each directory doc
                         in existing index (done automatically after each
                         crawl)
