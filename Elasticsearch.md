@@ -30,7 +30,7 @@ You could set up a cron job to run curator and delete old indices say older than
 https://github.com/elastic/curator
 https://www.elastic.co/guide/en/elasticsearch/client/curator/5.8/index.html
 
-`curator_cli --host <es ip> delete indices --older-than 30 --prefix "diskover-" --time-unit days --timestring '%Y-%m-%d'`
+`curator_cli --host <es ip> delete_indices --older-than 30 --prefix "diskover-" --time-unit days --timestring '%Y-%m-%d'`
 
 ## Generated fields
 
