@@ -31,7 +31,7 @@ https://github.com/elastic/curator
 https://www.elastic.co/guide/en/elasticsearch/client/curator/5.6/index.html
 https://www.elastic.co/guide/en/elasticsearch/client/curator/5.6/singleton-cli.html
 
-`curator_cli --host <es ip> delete_indices --ignore_empty_list --filter_list '[{"filtertype": "pattern", "kind": "prefix", "value": "diskover-"}, {"filtertype": "age", "source": "name", "direction": "older", "timestring": "%Y-%m-%d", "unit": "days", "unit_count": "30"}]'`
+`curator_cli --host <es ip> delete_indices --ignore_empty_list --filter_list '[{"filtertype": "pattern", "kind": "prefix", "value": "diskover"}, {"filtertype": "age", "source": "name", "direction": "older", "timestring": "%Y-%m-%d", "unit": "days", "unit_count": 30}]'`
 
 ## Generated fields
 
