@@ -141,4 +141,4 @@ In order to speed up crawl times, a MD5 hash for each file is made from combinin
 
 To delete a single index using user auth
 
-`curl -XDELETE 'http://elastic:changeme@localhost:9200/diskover-2020-04-02'`
+`curl -XDELETE 'http://elastic:changeme@localhost:9200/diskover-2020-04-02?pretty'`
