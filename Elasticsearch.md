@@ -25,6 +25,12 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/retiring-data.html
 https://www.elastic.co/guide/en/elasticsearch/client/curator/current/index.html
 https://www.elastic.co/blog/managing-time-based-indices-efficiently
 
+You could set up a cron job to delete old indices say older than 30 days if for example you were indexing every day using curator
+
+https://github.com/elastic/curator
+
+`curator --host <es ip> delete indices --older-than 30 --prefix "diskover-" --time-unit days --timestring '%Y-%m-%d'`
+
 ## Generated fields
 
 diskover creates the following fields for 'file' doc type:
