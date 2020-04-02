@@ -138,3 +138,7 @@ In order to speed up crawl times, a MD5 hash for each file is made from combinin
 ## Delete all diskover indices (CAREFUL!)
 
 `curl -XDELETE 'http://localhost:9200/diskover-*?pretty'`
+
+To delete a single index using user auth
+
+`curl -XDELETE 'http://elastic:changeme@localhost:9200/diskover-2020-04-02'`
