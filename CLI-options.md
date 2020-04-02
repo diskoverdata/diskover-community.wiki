@@ -81,7 +81,7 @@ optional arguments:
                         Elasticsearch, could help to reduce index size for
                         very large indexes
   --nowait              Don't wait for worker bots to be running before
-                        enqueuing crawl jobs in RQ.
+                        enqueuing crawl jobs in RQ
   --crawlbot            Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --crawlapi            Use storage Restful API instead of scandir
