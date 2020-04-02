@@ -25,7 +25,7 @@ https://www.elastic.co/guide/en/elasticsearch/guide/current/retiring-data.html
 https://www.elastic.co/guide/en/elasticsearch/client/curator/current/index.html
 https://www.elastic.co/blog/managing-time-based-indices-efficiently
 
-You could set up a cron job to delete old indices say older than 30 days if for example you were indexing every day using curator
+You could set up a cron job to run curator and delete old indices say older than 30 days if for example you were indexing every day
 
 https://github.com/elastic/curator
 https://www.elastic.co/guide/en/elasticsearch/client/curator/current/examples.html
