@@ -29,6 +29,8 @@ If you can, crawl direct or over nfs using options ro,noatime,nodiratime (read-o
 
 Occasionally if diskover hits directories with many files in them when tree walking, the queue can get empty like this and make it appear as if the crawl has froze. Check that bots are busy running with rq info or rq-dashboard. Using adaptive batch -a cli arg is recommended to help auto adjust batch sizes. You may need to adjust in diskover config the range of the adaptive batch sizes and max files for your env if you have directories with many files in them or use a set batch size with -b n. You could also try using cli args --dirsonly which only enqueues directory paths in batch (no file lists) and gets the bots to scan for files, and/or --splitfiles and --splitfilesnum which will split meta collecting of files amongst bots for directories with many files.
 
+For really large directory trees which contain directories with tons of files, You could also run a parallel crawl, see the [example script](https://github.com/shirosaidev/diskover/blob/master/scripts/parallel_crawl.sh) for running multiple diskover.py processes.
+
 ### Debug mode
 Running diskover in verbose -v or debug --debug could also help to identify what is causing any type of freeze/hang during a crawl. It is not recommended to run always in verbose or debug mode as it can slow down the crawl, use only for troubleshooting. You could also run bots manually in debug logging using `python diskover_worker_bot.py -l DEBUG` to see their output to help troubleshoot issues.
 
