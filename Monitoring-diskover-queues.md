@@ -9,3 +9,7 @@ https://github.com/nvie/rq-dashboard
 If you get an address not available error message, try specifying -u:
 
 `rq info -u redis://<redis ip>:6379`
+
+To auto refresh rq info:
+
+`rq info -i 2`
