@@ -1,11 +1,12 @@
 ```
 usage: diskover.py [-h] [-d ROOTDIR] [-m DAYS] [-s BYTES] [-e] [-i INDEX]
                    [-I INDEX2] [-M MAXDEPTH] [-c MAXDCDEPTH] [-b BATCHSIZE]
-                   [-a] [-T WALKTHREADS] [-A] [-G] [-S] [-B BLOCKSIZE] [-O]
-                   [-r] [-R] [-F] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
-                   [--twcport PORT] [--dirsonly] [--replacepath PATH PATH]
-                   [--splitfiles] [--splitfilesnum NUMFILES] [--noworkerdocs]
-                   [--nowait] [--crawlbot] [--crawlapi]
+                   [-a] [-f] [-T WALKTHREADS] [-A] [-G] [-S] [-B BLOCKSIZE]
+                   [-O] [-r] [-R] [-F] [-D] [-C INDEX2] [-H INDEX2] [-l] [-L]
+                   [--twcport PORT] [--replacepath PATH PATH] [--splitfiles]
+                   [--splitfilesnum NUMFILES] [--chunkfiles]
+                   [--chunkfilesnum NUMFILES] [--noworkerdocs] [--nowait]
+                   [--inchardlinks] [--crawlbot] [--crawlapi]
                    [--storagent HOST [HOST ...]] [--s3 FILE [FILE ...]]
                    [--s3threads NUMTHREADS] [--dircalcsonly] [--gourcert]
                    [--gourcemt] [-q] [-v] [--debug] [--listplugins] [-V]
@@ -32,10 +33,13 @@ optional arguments:
                         Maximum directory depth to calculate directory
                         sizes/items (default: None)
   -b BATCHSIZE, --batchsize BATCHSIZE
-                        Batch size (dir count) for sending to worker bots
-                        (default: 50)
+                        Batch size (dir count) for sending to worker bots,
+                        setting too low could impact performance (default: 50)
   -a, --adaptivebatch   Adaptive batch size for sending to worker bots
                         (intelligent crawl)
+  -f, --filehashsizeonly
+                        Use filesize only for generating filehash field
+                        (default: use filesize + last_modified)
   -T WALKTHREADS, --walkthreads WALKTHREADS
                         Number of threads for treewalk (default: cpu core
                         count x 2)
@@ -68,20 +72,28 @@ optional arguments:
                         diskover treewalk client
   --twcport PORT        Port number for tree walk client socket server
                         (default: from config)
-  --dirsonly            Don't include files in batch sent to bots, only send
-                        dirs, bots scan for files
   --replacepath PATH PATH
                         Replace path, example: --replacepath Z:\ /mnt/share/
   --splitfiles          For directories with lots of files, split meta
                         collecting of files amongst bots
   --splitfilesnum NUMFILES
                         Minimum number of files required in directory to cause
-                        file split for --splitfiles (default: 10000)
+                        file split for --splitfiles, setting too low could
+                        impact performance (default: 10000)
+  --chunkfiles          Chunk file lists and send to worker bots when scanning
+                        large directories
+  --chunkfilesnum NUMFILES
+                        Minimum number of files required in directory to cause
+                        file chunking, setting too low could impact
+                        performance (default: 1000)
   --noworkerdocs        Don't add worker docs (worker crawl stats) into
                         Elasticsearch, could help to reduce index size for
                         very large indexes
   --nowait              Don't wait for worker bots to be running before
                         enqueuing crawl jobs in RQ
+  --inchardlinks        Include any number of hardlinked files when finding
+                        dupes with --finddupes (default: no files with
+                        hardlink count > 1)
   --crawlbot            Starts up crawl bot continuous scanner to scan for dir
                         changes in index
   --crawlapi            Use storage Restful API instead of scandir
