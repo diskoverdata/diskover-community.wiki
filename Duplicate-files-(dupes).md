@@ -8,6 +8,10 @@ To find dupes including any hardlinked files, run:
 
 *By default finddupes only searches for files with hardlinks count == 1
 
+To find dupes with a min size of 64 KB, run:
+
+`python diskover.py -i <INDEX> -a --finddupes -s 64000`
+
 See more output including filehashes and num of files in each:
 
 `python diskover.py -i <INDEX> -a --finddupes --debug`
