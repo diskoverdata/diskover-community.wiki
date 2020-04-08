@@ -136,16 +136,17 @@ Usage: diskover-bot-launcher.sh [OPTION]
 Options:
 
   -w n          number of worker bots to start (default 8)
-  -b            burst mode (bots quit when no more jobs)
+  -b            burst mode (bots quit when no more jobs) (default FALSE)
+  -n            run bots nicely (using nice) (default FALSE)
   -s            show all bots running
   -k            kill all bots
   -r            restart all running bots
   -R            remove any idle zombie worker bot connections in Redis
-  -l n          logging level 0 = ERROR, 1 = WARNING, 2 = INFO, 3 = DEBUG
+  -l n          logging level 0 = ERROR, 1 = WARNING, 2 = INFO, 3 = DEBUG (default 2)
   -V            displays version and exits
   -h            displays this help message and exits
 
-diskover worker bot process launcher v1.6.3
+diskover worker bot process launcher v1.6.4
 
 Adjust default paths and settings at top of script
 ```
