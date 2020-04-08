@@ -12,6 +12,8 @@ To find dupes with a min size of 64 KB, run:
 
 `python diskover.py -i <INDEX> -a --finddupes -s 64000`
 
+*By default finddupes min size is 1 byte
+
 See more output including filehashes and num of files in each:
 
 `python diskover.py -i <INDEX> -a --finddupes --debug`
