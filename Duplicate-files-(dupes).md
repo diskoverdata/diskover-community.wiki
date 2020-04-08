@@ -12,7 +12,7 @@ To find dupes with a min size of 1 MB (default is 1 byte), run:
 
 See more output including filehashes and num of files in each:
 
-`python diskover.py -i <INDEX> -a --finddupes --verbose`
+`python diskover.py -i <INDEX> -a --finddupes -v`
 
 
 ## How does diskover find dupes?
