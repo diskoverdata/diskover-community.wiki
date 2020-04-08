@@ -2,7 +2,7 @@
 
 Worker bots are started by running `python diskover_worker_bot.py`. Worker bots can be run from any host on the network to create your own "bot net" as long as it can connect to Redis and ES (settings in diskover.cfg) and have the same nfs/cifs mountpoint as rootdir (-d path) used by diskover.py crawler/job dispatcher.
 
-To see cli options for worker bots use -h.
+To see cli options for worker bots use -h, or see the [cli options](https://github.com/shirosaidev/diskover/wiki/CLI-options)
 
 **If you are going to run worker bots on hosts other than localhost (ES/Redis host), you will need to edit redis config file (usually located in /etc/redis/redis.conf) and set protected-mode to no (default is yes).**
 
