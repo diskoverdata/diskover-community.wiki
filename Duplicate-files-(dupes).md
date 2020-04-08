@@ -6,7 +6,7 @@ To find dupes including any hardlinked files, run:
 
 `python diskover.py -i <INDEX> -a --finddupes --inchardlinks`
 
-*By default finddupes only searches for files with 1 hardlinks count*
+*By default finddupes only searches for files with 1 hardlinks count
 
 See more output including filehashes and num of files in each:
 
