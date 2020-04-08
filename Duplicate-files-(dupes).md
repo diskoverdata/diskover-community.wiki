@@ -6,9 +6,9 @@ To find dupes including any hardlinked files (default searches for files with ha
 
 `python diskover.py -i <INDEX> -a --finddupes --inchardlinks`
 
-To find dupes with a min size of 64 KB (default is 1 byte), run:
+To find dupes with a min size of 1 MB (default is 1 byte), run:
 
-`python diskover.py -i <INDEX> -a --finddupes -s 64000`
+`python diskover.py -i <INDEX> -a --finddupes -s 1048576`
 
 See more output including filehashes and num of files in each:
 
@@ -25,7 +25,7 @@ diskover uses an algorithm using 3 passes for finding duplicate files.
 
 3. If there are files with matching byte hashes, an MD5 checksum is performed on each file to verify if actual duplicate file. If they are duplicates, the files will have their `dupe_md5` field set to their md5 sum.
 
-Default for new crawls sets `dupe_md5` to "" (empty). You can also set minimum file size (MB) using `-s` or `--minsize`. Run more diskover_worker_bots.py to help with the dupe checking redis queue.
+Default for new crawls sets `dupe_md5` to "" (empty). You can also set minimum file size (in bytes) using `-s` or `--minsize`. Run more diskover_worker_bots.py to help with the dupe checking redis queue.
 
 ## Dupes check settings
 
