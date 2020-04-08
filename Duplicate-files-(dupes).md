@@ -2,9 +2,11 @@ To find duplicate files in an existing index (after crawl finishes), run:
 
 `python diskover.py -i <INDEX> -a --finddupes`
 
-To find dupes and include any hardlinked files, run:
+To find dupes including any hardlinked files, run:
 
 `python diskover.py -i <INDEX> -a --finddupes --inchardlinks`
+
+*by default finddupes only searches for files with hardlinks count == 1
 
 See more output including filehashes and num of files in each:
 
