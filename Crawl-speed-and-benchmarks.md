@@ -17,7 +17,7 @@ Running multiple worker bots (a good start is around cpu cores x 2) will help sp
 
 You can adjust the number of tree walk threads used by diskover with the -T or --walkthreads cli arg. By default it uses cpu cores x2 for the number of threads. Experimenting with this can help to scan the directory tree faster and increase queue fill rate. Usually the default is fine.
 
-If you are indexing directories with many files in them, you may want to use the --splitfiles and --splitfilesnum cli options to share the file meta collecting amongst the bots.
+**If you are indexing directories with many files in them, you may want to look at using --splitfiles and --splitfilesnum cli options to share the file meta collecting amongst the bots. Also if you experience slow downs in crawls when the tree walk threads are hitting large directories with many files, try using --chunkfiles and --chunkfilesnum cli options.**
 
 Using the -I (--index2) flag and providing a previous index will use metadata from the previous index in ES rather than stat calls to the disk when the directory modified times (last_modified) times are the same. The directory and all it's files metadata will be pulled from ES rather than off disk. **Requires enabling directory times to be cached in Redis (setting in diskover.cfg). This is an advanced feature found in diskover Enterprise.**
 
