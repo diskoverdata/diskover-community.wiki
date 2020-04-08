@@ -118,7 +118,7 @@ diskover creates the following fields for 'worker' doc type:
 
 ## Filehash
 
-In order to speed up crawl times, a MD5 hash for each file is made from combining the strings `filesize+last_modified` and hashing that string, rather than the contents of the file. This is the first pass of three pass detection that diskover uses for finding [duplicate files](https://github.com/shirosaidev/diskover/wiki/Duplicate-files-\(dupes\)). If the index was built using -f, --filehashsizeonly, then just the filesize field is used for the filehash.
+In order to speed up crawl times, a MD5 hash for each file is made from combining the strings `filesize+last_modified` and hashing that string, rather than the contents of the file. If the index was built using -f, --filehashsizeonly, then just the filesize field is used for the filehash. This is the first pass of three pass detection that diskover uses for finding [duplicate files](https://github.com/shirosaidev/diskover/wiki/Duplicate-files-\(dupes\)).
 
 ## View all ES indices and their info
 
