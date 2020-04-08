@@ -1,1 +1,1 @@
-<div align="center"><img src="https://github.com/shirosaidev/diskover/blob/master/docs/diskover_arch_over1.png?raw=true" alt="diskover architecture" width="1420" height="972"/></div>
+![diskover architecture](https://github.com/shirosaidev/diskover/blob/master/docs/diskover_arch_over1.png)
