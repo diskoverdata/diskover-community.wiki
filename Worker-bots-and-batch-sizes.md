@@ -28,6 +28,25 @@ Also to help keep bots busy you could use the cli options --chunkfiles and --chu
 
 Adjusting adaptive batch sizes to have a lower start batch size in diskover config can also help to keep bots more busy or forcing a lower number of directories per batch using -b and not using -a (adaptive batch).
 
+Try these diskover.py cli options if your bots are idle and you are crawling a huge dir tree:
+
+`-a --splitfiles --splitfilesnum 1000 --chunkfiles --chunkfilesnum 100`
+
+and set in your diskover.cfg "adaptivebatch" section (restart bots after to re-read config)
+
+```
+[adaptivebatch]
+; adaptive batch settings when using -a (intelligent crawling)
+; batchsize (numbers of dirs) to start at
+startsize = 1 
+; maximum size of batch
+maxsize = 50
+; when adjusting batch size use this for +/- (increases when queue is 0, decreases when > 0)
+stepsize = 1
+; max number of files in batch, above is ignored if file limit reached (default 50000)
+maxfiles = 10000
+```
+
 # Setting up redis for best performance
 https://github.com/shirosaidev/diskover/wiki/Redis
 
