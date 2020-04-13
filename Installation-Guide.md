@@ -4,7 +4,7 @@ Below is an install guide for diskover and diskover-web. It is written for CentO
 * Python 3.6 or 3.7
 * Elasticsearch 5.6.x (diskover Enterprise requires ES 7.3.x)
 * Redis 4
-* PHP 7.x + PHP-FPM (fastcgi)
+* PHP 7 + PHP-FPM (fastcgi)
 * Nginx or Apache
 
 **disabling SELinux and using software firewall are optional and not required to run diskover**
