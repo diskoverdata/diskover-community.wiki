@@ -90,7 +90,7 @@ sudo systemctl start kibana.service
 * https://www.digitalocean.com/community/tutorials/how-to-install-python-3-and-set-up-a-local-programming-environment-on-centos-7
 * https://www.rosehosting.com/blog/how-to-install-python-3-6-4-on-centos-7/
 
-10. Install diskover
+10. Install diskover (for Enterprise, download from ftp server instead of git clone)
 ```
 cd /opt (or /usr/local)
 git clone https://github.com/shirosaidev/diskover.git
