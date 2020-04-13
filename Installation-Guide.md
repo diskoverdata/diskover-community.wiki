@@ -17,7 +17,7 @@ For troubleshooting crawls after install, see https://github.com/shirosaidev/dis
 ## Installation How-to
 
 1. Install CentOS 7.6
-2. Disable SELINUX (optional, not required to run diskover)
+2. Disable SELINUX (optional, not required to run diskover, if you use sexlinux, you will need to adjust the policies to allow diskover to run)
 ```
 vi /etc/sysconfig/selinux
 change SELINUX to disabled
