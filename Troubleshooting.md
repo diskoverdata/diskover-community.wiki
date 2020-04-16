@@ -31,6 +31,9 @@ Occasionally if diskover hits directories with many files in them when tree walk
 
 For really large directory trees which contain directories with tons of files, You could also run a parallel crawl, see the [example script](https://github.com/shirosaidev/diskover/blob/master/scripts/parallel_crawl.sh) for running multiple diskover.py processes.
 
+### Crawl freezes/hangs
+If your crawl is freezing/hung for some reason after an extended period of time and all bots seem idle, stop the crawl with ctrl+c or kill command. After stopping the diskover.py process, stop all worker bots using `diskover-bot-launcher.sh -k`. You may need to run that a couple times to fully kill the bots. Check there is no bots listed in rq info or rq-dashboard. If there are still running bots, kill them using `kill` and verify they are all killed with `ps`. If they are persistently showing in redis rq, try to force them out using `diskover-bot-launcher.sh -R`. Once you have all the bots not showing in rq, you can clear the rq tasks using `rq empty <queue name>` command. After, try to start the crawl again in verbose or debug mode.
+
 ### Debug mode
 Running diskover in verbose -v or debug --debug and capturing output to a log file could also help to identify what is causing any type of freeze/hang during a crawl. **It is not recommended to run always in verbose or debug mode as it can slow down the crawl, use only for troubleshooting**. 
 
@@ -45,9 +48,6 @@ Example:
 `python diskover_worker_bot.py -l DEBUG > /logdir/bot1output.log 2>&1` 
 
 If you want to turn on bot logging using the diskover-bot-launcher.sh script, edit at the top of diskover-bot-launcher.sh script `BOTLOG=` line to enable logging and redirect bot output to log files. Running both diskover.py and the bots in debug logging mode and capturing the logs, should help to identify where diskover could be getting stuck indexing.
-
-### Crawl freezes/hangs
-If your crawl is freezing/hung for some reason after an extended period of time and all bots seem idle, stop the crawl with ctrl+c or kill command. After stopping the diskover.py process, stop all worker bots using `diskover-bot-launcher.sh -k`. You may need to run that a couple times to fully kill the bots. Check there is no bots listed in rq info or rq-dashboard. If there are still running bots, kill them using `kill` and verify they are all killed with `ps`. If they are persistently showing in redis rq, try to force them out using `diskover-bot-launcher.sh -R`. Once you have all the bots not showing in rq, you can clear the rq tasks using `rq empty <queue name>` command. After, try to start the crawl again in verbose or debug mode.
 
 ### Performance
 Using `top` or `htop` is a good way to verify how well the crawl is performing. diskover.py and worker bot processes should be using a fair amount of cpu, if Elasticsearch is also on the same host, you will see high cpu usage for it as well. If cpu usage seems very low during a crawl, verify you have done all the optimizations/tuning (see wiki links above).
