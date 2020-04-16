@@ -36,9 +36,15 @@ Running diskover in verbose -v or debug --debug and capturing output to a log fi
 
 Example:
 
-`python diskover.py -i diskover-index1 -d /crawldir -a --debug > /logdir/diskover1output.log 2>&1`
+`python diskover.py -i diskover-index1 -d /crawldir -a --debug > /logdir/diskoveroutput1.log 2>&1`
 
-To help further identify what might be causing issues, run bots manually in foreground in debug logging mode using `python diskover_worker_bot.py -l DEBUG > /logdir/bot1output.log 2>&1` to log and see their output to help troubleshoot issues. If you want to turn on bot logging using the diskover-bot-launcher.sh script, edit at the top of diskover-bot-launcher.sh script `BOTLOG=` line to enable logging and redirect bot output to log files. Running both diskover.py and the bots in debug logging mode and capturing the logs, should help to identify where diskover could be getting stuck indexing.
+To help further identify what might be causing issues, run bots manually in foreground in debug logging mode and send their output to a log file.
+
+Example:
+
+`python diskover_worker_bot.py -l DEBUG > /logdir/bot1output.log 2>&1` 
+
+If you want to turn on bot logging using the diskover-bot-launcher.sh script, edit at the top of diskover-bot-launcher.sh script `BOTLOG=` line to enable logging and redirect bot output to log files. Running both diskover.py and the bots in debug logging mode and capturing the logs, should help to identify where diskover could be getting stuck indexing.
 
 ### Crawl freezes/hangs
 If your crawl is freezing/hung for some reason after an extended period of time and all bots seem idle, stop the crawl with ctrl+c or kill command. After stopping the diskover.py process, stop all worker bots using `diskover-bot-launcher.sh -k`. You may need to run that a couple times to fully kill the bots. Check there is no bots listed in rq info or rq-dashboard. If there are still running bots, kill them using `kill` and verify they are all killed with `ps`. If they are persistently showing in redis rq, try to force them out using `diskover-bot-launcher.sh -R`. Once you have all the bots not showing in rq, you can clear the rq tasks using `rq empty <queue name>` command. After, try to start the crawl again in verbose or debug mode.
