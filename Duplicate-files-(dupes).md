@@ -31,7 +31,7 @@ Default for new crawls sets `dupe_md5` to "" (empty). You can also set minimum f
 
 In the diskover config file in the `dupescheck` section you will find a few settings for dupe checking:
 
-`readsize` - used for adjusting the amount of bytes to read in at a time (to avoid loading whole file into memory). Adjust this depending on the size of the files being md5 sum checked. 65536 bytes (64KB) is the default.
+`readsize` - used for adjusting the amount of bytes to read in at a time (to avoid loading whole file into memory). Adjust this depending on the size of the files being md5 sum checked. 65536 bytes (64KB) is the default. You may want to increase this to 1 MB (1048576 bytes) for example if you are reading in large files.
 
 `checkbytes` - used for adjusting bytes (default 64 bytes) to check at start and end of file before doing md5 sum check, and a setting for `maxsize` (in bytes, default 1GB) for setting the maximum file size to check. 
 
