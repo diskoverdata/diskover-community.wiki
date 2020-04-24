@@ -22,7 +22,7 @@ The ova's were created using VMware ovftool 4.2.0, sha1 algorithm and level 9 co
 
 After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
 
-1. Adjust cpu/memory for your environment. I built it using 2 processor cores and 1gb memory but it would be ideal this is at least 4 processor cores and 8-64gb memory ( depending on how many bots/parallel crawls you want to run in this single vm, Elasticsearch/Redis like memory :) ). You may need to upgrade the ova's hardware version number to increase cpu/ram, it was built with version 7 for compatibility.
+1. Adjust cpu/memory for your environment. I built it using 2 processor cores and 1gb memory but it would be ideal this is 8+ processor cores and 16+ gb memory ( depending on how many bots/parallel crawls you want to run in this single vm, Elasticsearch/Redis like memory :) ). You may need to upgrade the ova's hardware version number to increase cpu/ram, it was built with version 7 for compatibility.
 
 2. Adjust network adapter(s), was built using share/nat mode and dhcp.
 
