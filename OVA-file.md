@@ -10,7 +10,7 @@ If you don't want to set up everything yourself, I have OVA files for running th
 
 There are two ova image files, **diskover_ver.ova** is for the main crawl job dispatcher, queue and web software for diskover and diskover-web (Python2/3, Elasticsearch, Oracle Java, Redis, RQ, Nginx, PHP, Kibana, etc). Bots can also be run in this vm.
 
-**diskover_workerbot_ver.ova** contains just Python and the files necessary to run the worker bots (it's a lean minimal install designed to run many bots on multiple vm hosts to help with crawl).
+**diskover_workerbot_ver.ova** contains just Python and the files necessary to run the worker bots (it's a lean minimal install designed to run many bots on multiple vm hosts to help with crawl). (optional)
 
 ## Importing to VMware esxi
 
