@@ -93,7 +93,7 @@ $ sudo systemctl status diskover-bot-launcher.service
 
 ***
 
-## Configure diskover_workerbot_ver.ova for your environment
+## Configure diskover_workerbot_ver.ova for your environment (optional)
 
 After you have imported the ova into vmware, etc, you will have to make a few changes to the virtual machine.
 
