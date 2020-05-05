@@ -167,6 +167,8 @@ SMB/CIFS
 
 * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/mounting_an_smb_share
 
+See here for indexing owner/group name info:
+https://github.com/shirosaidev/diskover/wiki/Indexing-owner-and-group-names
 
 17. Run your first crawl
 ```
