@@ -26,5 +26,5 @@ To update diskover Enterprise, download the `update-diskover.sh` file from the d
 
 ```sh
 $ chmod +x update-diskover.sh
-$ ./update-diskver.sh
+$ ./update-diskover.sh
 ```
