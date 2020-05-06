@@ -28,7 +28,7 @@ $ cd <diskover-web_dir> && composer update
 
 ## Enterprise Edition
 
-To update diskover Enterprise, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it.
+To update diskover Enterprise, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it. This will update diskover and diskover-web to latest version on ftp server.
 
 ```sh
 $ chmod +x update-diskover.sh
