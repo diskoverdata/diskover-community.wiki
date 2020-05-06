@@ -20,6 +20,12 @@ Check if you have the latest recommended versions of Python modules using pip or
 $ cd <diskover_dir> && pip3 install -r requirements.txt
 ```
 
+Check if you have the latest recommended versions of php modules using composer
+
+```sh
+$ cd <diskover-web_dir> && composer update
+```
+
 ## Enterprise Edition
 
 To update diskover Enterprise, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it.
@@ -27,4 +33,16 @@ To update diskover Enterprise, download the `update-diskover.sh` file from the d
 ```sh
 $ chmod +x update-diskover.sh
 $ ./update-diskover.sh
+```
+
+Check if you have the latest recommended versions of Python modules using pip or pip3
+
+```sh
+$ cd <diskover_dir> && pip3 install -r requirements.txt
+```
+
+Check if you have the latest recommended versions of php modules using composer
+
+```sh
+$ cd <diskover-web_dir> && composer update
 ```
