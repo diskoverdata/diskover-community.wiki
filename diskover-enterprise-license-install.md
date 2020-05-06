@@ -3,4 +3,4 @@ diskover enterprise customers will receive a few license files you need to copy 
 * `diskover_ent_publickey.pem` - rsa public key cert
 * `diskover_ent.lic` - user license file which contains your email address, expiry date, lic key
 
-copy these two files to your <diskover dir> and <diskover-web rootdir>/src/diskover/ directories.
+copy these two files to your `<diskover dir>` and `<diskover-web rootdir>/src/diskover/` directories.
