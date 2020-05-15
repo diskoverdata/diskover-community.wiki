@@ -22,6 +22,10 @@ Tag all files with mtime (modified time) and ctime (change time) > 180 days with
 
 `files = [{"name": [], "name_exclude": [], "ext": [], "path": [], "path_exclude": [], "mtime": 180, "atime": 0, "ctime": 180, "tag": "archive", "tag_custom": "autotag"}]`
 
+## diskover enterprise
+
+diskover enterprise allows up to 3 custom tags, replace "tag_custom" with "tag_custom1", "tag_custom2", or "tag_custom3".
+
 ## Using json files
 
 You can also specify a file name with json, example `files = autotag.files.json` in diskover.cfg.
