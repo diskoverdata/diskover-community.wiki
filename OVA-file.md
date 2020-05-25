@@ -4,6 +4,8 @@ If you don't want to set up everything yourself, I have OVA files for running th
 
 **The image files are running Ubuntu Server 18.04 LTS 64-bit. Default user login is diskover/diskover. If you want to run bots or crawler as root, use sudo command.**
 
+**You will need an app auth token to run diskover, create an account at https://diskoverspace.com/diskover/ to get your auth token. You can learn more about the auth token on the [wiki](https://github.com/shirosaidev/diskover/wiki/Auth-token).**
+
 **See [updating section](#updating-to-the-latest-version-of-diskoverdiskover-web) to get the latest version of diskover once the vm is up and running.**
 
 ## Difference between the OVA files
