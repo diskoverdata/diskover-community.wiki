@@ -11,4 +11,4 @@ You also might need to **open up your firewall rules to allow http access to dis
 
 ### What personal info is uploaded to diskoverspace.com?
 
-We do not collect any personal information like file names or directory path names. We do collect number of files and files/directories indexed, number of crawls ran.
+We do not collect any personal information like file names or directory path names. We do collect number of files/directories indexed, number of crawls ran and total file sizes.
