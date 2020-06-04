@@ -1,3 +1,5 @@
+## How to use auth token to run diskover community edition
+
 diskover community requires an auth token to run. To receive your auth token, go to https://diskoverspace.com/diskover/ and create a new account.
 
 There are two options for using your auth token:
