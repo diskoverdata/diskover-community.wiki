@@ -6,3 +6,7 @@ There are two options for using your auth token:
 * set environment variable DISKOVER_AUTH_TOKEN="your auth token"
 
 You also might need to **open up your firewall rules to allow http access to diskoverspace.com** if your are running diskover in a business with a company firewall blocking outside access.
+
+### What confidential info is uploaded to diskoverspace.com?
+
+We do not collect any personal information like file names or directory path names.
