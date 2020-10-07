@@ -129,6 +129,18 @@ chown -R www-data:www-data /var/www/diskover-web (or whatever user:group nginx/a
 
 *see setting up nginx/apache above in step 6
 
+* check nginx/apache and php is set up and using php-fpm (fastcgi)
+
+```
+vi /var/www/diskover-web/public/test.php
+
+<?php echo phpinfo(); ?>
+
+```
+
+http://<host_ip>:8000/test.php
+
+
 Example nginx server block (virtual host) config (edit for your env):
 
 *see setting up nginx server blocks above in step 6
