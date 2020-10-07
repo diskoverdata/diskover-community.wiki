@@ -154,7 +154,7 @@ server {
         location = /50x.html {
             root /var/www/diskover-web/public;
             }
-        }
+
         location ~ \.php$ {
                 try_files $uri =404;
                 fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
