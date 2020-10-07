@@ -103,13 +103,13 @@ vi diskover.cfg (edit for your env)
 vi diskover-bot-launcher.sh (change settings at top for your env including setting python3 path)
 ```
 
-11. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web)
+11. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web). Composer install instructions:
+* https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos
 ```
 cd /var/www (or wherever your nginx/apache rootdir is)
 git clone https://github.com/shirosaidev/diskover-web.git
 cd diskover-web
 **Install composer for php
-* https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos
 curl -s http://getcomposer.org/installer | php
 php composer.phar install --no-dev
 composer install
