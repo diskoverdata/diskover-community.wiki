@@ -137,7 +137,7 @@ vi /etc/nginx/sites-available/diskover-web.conf
 
 ```
 server {
-        listen   80;
+        listen   8000;
         server_name  diskover-web;
 
         root   /var/www/diskover-web/public;
