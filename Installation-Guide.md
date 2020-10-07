@@ -115,8 +115,8 @@ php composer.phar install --no-dev
 composer install
 cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
-vi Constants.php (edit for your env)
-cd /var/www/diskover-web/public
+vi Constants.php (diskover-web config file, edit for your env)
+cd /var/www/diskover-web/public (diskover-web public root folder, set apache/nginx to use this folder as public root)
 ln -s dashboard.php index.php
 cp extrafields.txt.sample extrafields.txt
 cp smartsearches.txt.sample smartsearches.txt
