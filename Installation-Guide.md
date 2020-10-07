@@ -122,6 +122,7 @@ ln -s dashboard.php index.php
 cp extrafields.txt.sample extrafields.txt
 cp smartsearches.txt.sample smartsearches.txt
 cp customtags.txt.sample customtags.txt
+cp costanalysis.txt.sample costanalysis.txt (Enterprise only)
 chmod 660 *.txt
 chown -R www-data:www-data /var/www/diskover-web (or whatever user:group nginx/apache is running as)
 ```
