@@ -169,13 +169,17 @@ server {
             root /var/www/diskover-web/public;
             }
 
-        location ~ \.php$ {
-                try_files $uri =404;
-                fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
-                #fastcgi_pass 127.0.0.1:9000;
-                fastcgi_index index.php;
-                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-                include fastcgi_params;
+        location ~ \.php(/|$) {
+            fastcgi_split_path_info ^(.+\.php)(/.+)$;
+            set $path_info $fastcgi_path_info;
+            fastcgi_param PATH_INFO $path_info;
+            try_files $fastcgi_script_name =404;
+            #fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+            fastcgi_pass 127.0.0.1:9000;
+            fastcgi_index index.php;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            include fastcgi_params;
+            fastcgi_read_timeout 900;
         }
 }
 ```
