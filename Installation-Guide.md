@@ -127,6 +127,41 @@ chown www-data:www-data *.txt (or whatever user:group nginx/apache is running as
 **set up diskover-web in nginx/apache
 see setting up nginx/apache above in step 6
 
+Example nginx server block (virtual host) config (edit for your env):
+
+
+vi /etc/nginx/sites-available/diskover-web.conf
+
+```
+server {
+        listen   80;
+        server_name  diskover-web;
+
+        root   /var/www/diskover-web/public;
+        index  index.php;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+        error_page 404 /404.html;
+        error_page 500 502 503 504 /50x.html;
+
+        location = /50x.html {
+            root /var/www/diskover-web/public;
+            }
+        }
+        location ~ \.php$ {
+                try_files $uri =404;
+                fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+                fastcgi_index index.php;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+                include fastcgi_params;
+        }
+```
+
+ln -s /etc/nginx/sites-available/diskover-web.conf /etc/nginx/sites-enabled/diskover-web.conf
+
+
 **open firewall ports for diskover-web
 ```
 firewall-cmd --add-port=8000/tcp
