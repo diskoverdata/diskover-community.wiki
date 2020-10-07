@@ -46,6 +46,7 @@ yum -y update
 * https://www.cyberciti.biz/faq/how-to-install-and-use-nginx-on-centos-7-rhel-7/
 * https://linuxize.com/post/how-to-install-nginx-on-centos-7/
 * https://linuxize.com/post/how-to-install-apache-on-centos-7/
+* https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-on-centos-7
 
 7. Install ElasticSearch 5.6.x (for Enterprise, install ES 7.3.x)
 ```
@@ -125,12 +126,14 @@ chmod 660 *.txt
 chown www-data:www-data *.txt (or whatever user:group nginx/apache is running as)
 ```
 **set up diskover-web in nginx/apache
-see setting up nginx/apache above in step 6
+*see setting up nginx/apache above in step 6
 
 Example nginx server block (virtual host) config (edit for your env):
+*see setting up nginx server blocks above in step 6
 
-
+```
 vi /etc/nginx/sites-available/diskover-web.conf
+```
 
 ```
 server {
@@ -159,8 +162,9 @@ server {
         }
 ```
 
+```
 ln -s /etc/nginx/sites-available/diskover-web.conf /etc/nginx/sites-enabled/diskover-web.conf
-
+```
 
 **open firewall ports for diskover-web
 ```
