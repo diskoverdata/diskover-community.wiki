@@ -108,6 +108,8 @@ vi diskover-bot-launcher.sh (change settings at top for your env including setti
 cd /var/www (or wherever your nginx/apache rootdir is)
 git clone https://github.com/shirosaidev/diskover-web.git
 cd diskover-web
+**Install composer for php
+* https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos
 curl -s http://getcomposer.org/installer | php
 php composer.phar install --no-dev
 composer install
