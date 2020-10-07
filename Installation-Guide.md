@@ -141,7 +141,7 @@ server {
         server_name  diskover-web;
 
         root   /var/www/diskover-web/public;
-        index  index.php;
+        index  index.php index.html index.htm;
 
         location / {
             try_files $uri $uri/ =404;
