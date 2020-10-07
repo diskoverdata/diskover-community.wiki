@@ -123,12 +123,14 @@ cp extrafields.txt.sample extrafields.txt
 cp smartsearches.txt.sample smartsearches.txt
 cp customtags.txt.sample customtags.txt
 chmod 660 *.txt
-chown www-data:www-data *.txt (or whatever user:group nginx/apache is running as)
+chown -R www-data:www-data /var/www/diskover-web (or whatever user:group nginx/apache is running as)
 ```
 **set up diskover-web in nginx/apache
+
 *see setting up nginx/apache above in step 6
 
 Example nginx server block (virtual host) config (edit for your env):
+
 *see setting up nginx server blocks above in step 6
 
 ```
