@@ -4,8 +4,8 @@ For a detailed install guide for docker, please see https://engineerworkshop.com
 
 Below is an install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. The main requirements are:
 * Python 3.5+
-* Elasticsearch 5 (diskover Enterprise requires ES 7)
-* Redis 4
+* Elasticsearch 5.x (diskover Enterprise requires ES 7.x)
+* Redis 4.x
 * PHP 7 + PHP-FPM (fastcgi) (for diskover-web)
 * Nginx or Apache (for diskover-web)
 
@@ -33,7 +33,7 @@ yum -y install wget git
 ```
 yum -y update
 ```
-5. Install Java 8 JDK (Oracle or OpenJDK)
+5. Install Java 8 JDK (Oracle or OpenJDK) (req. for ES)
 * https://tecadmin.net/install-java-8-on-centos-rhel-and-fedora/
 * https://www.liquidweb.com/kb/install-java-8-on-centos-7/
 * https://www.digitalocean.com/community/tutorials/how-to-install-java-on-centos-and-fedora
@@ -48,7 +48,7 @@ yum -y update
 * https://linuxize.com/post/how-to-install-apache-on-centos-7/
 * https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-on-centos-7
 
-7. Install ElasticSearch 5.6.x (for Enterprise, install ES 7.3.x)
+7. Install ElasticSearch 5.x (for Enterprise, install ES 7.x)
 ```
 ** Only currently support version 5.6.x
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
@@ -71,7 +71,7 @@ systemctl enable elasticsearch.service
 systemctl start elasticsearch.service
 ```
 
-8. Install Kibana 5.6.x (for Enterprise, install Kibana 7.3.x)
+8. Install Kibana 5.x (for Enterprise, install Kibana 7.x)
 ```
 wget https://artifacts.elastic.co/downloads/kibana/kibana-5.6.16.rpm
 yum localinstall -y kibana-5.6.16.rpm
@@ -88,7 +88,7 @@ sudo /bin/systemctl enable kibana.service
 sudo systemctl start kibana.service
 ```
 
-9. Install Python 3 (3.6.x or 3.7.x) and Pip
+9. Install Python 3 (Python 3.5+) and Pip
 * https://linuxize.com/post/how-to-install-python-3-on-centos-7/
 * https://www.digitalocean.com/community/tutorials/how-to-install-python-3-and-set-up-a-local-programming-environment-on-centos-7
 * https://www.rosehosting.com/blog/how-to-install-python-3-6-4-on-centos-7/
