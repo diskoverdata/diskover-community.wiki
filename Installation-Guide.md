@@ -18,7 +18,7 @@ For troubleshooting crawls after install, see https://github.com/shirosaidev/dis
 
 ## Installation How-to
 
-1. Install CentOS 7.6
+1. Install CentOS 7.x
 2. Disable SELINUX (optional, not required to run diskover, if you use selinux you will need to adjust the selinux policies to allow diskover to run)
 ```
 vi /etc/sysconfig/selinux
@@ -50,7 +50,7 @@ yum -y update
 
 7. Install ElasticSearch 5.x (for Enterprise, install ES 7.x)
 ```
-** Only currently support version 5.6.x
+** diskover community edition only currently supports version 5.x
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
 yum localinstall -y elasticsearch-5.6.16.rpm
 **Set JVM Configuration
