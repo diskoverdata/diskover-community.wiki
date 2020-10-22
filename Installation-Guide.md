@@ -16,7 +16,7 @@ For further information on hardware requirements and optimzing, see https://gith
 For troubleshooting crawls after install, see https://github.com/shirosaidev/diskover/wiki/Troubleshooting
 
 
-## Installation How-to
+## Installation How-to - diskover
 
 1. Install CentOS 7.x
 2. Disable SELINUX (optional, not required to run diskover, if you use selinux you will need to adjust the selinux policies to allow diskover to run)
@@ -146,7 +146,9 @@ python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
 ```
 See more usage examples https://github.com/shirosaidev/diskover#usage-examples
 
-16. Install PHP 7, Nginx (or Apache) and PHP-FPM (fastcgi)
+## Installation How-to - diskover-web
+
+1. Install PHP 7, Nginx (or Apache) and PHP-FPM (fastcgi)
 * https://www.tecmint.com/install-php-7-in-centos-7/
 * https://linuxize.com/post/install-php-7-on-centos-7/
 * https://www.cyberciti.biz/faq/how-to-install-php-7-2-on-centos-7-rhel-7/
@@ -156,7 +158,7 @@ See more usage examples https://github.com/shirosaidev/diskover#usage-examples
 * https://linuxize.com/post/how-to-install-apache-on-centos-7/
 * https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-on-centos-7
 
-17. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web). Composer install instructions:
+2. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web). Composer install instructions:
 * https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos
 ```
 cd /var/www (or wherever your nginx/apache rootdir is)
@@ -240,7 +242,7 @@ firewall-cmd --add-port=8000/tcp
 firewall-cmd --add-port=8000/tcp --permanent
 ```
 
-18. View index in diskover-web after crawl finishes
+3. View index in diskover-web after crawl finishes
 ```
 http://<host_ip>:8000/
 ```
