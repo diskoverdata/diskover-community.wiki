@@ -158,16 +158,16 @@ See more usage examples https://github.com/shirosaidev/diskover#usage-examples
 * https://linuxize.com/post/how-to-install-apache-on-centos-7/
 * https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-on-centos-7
 
-2. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web). Composer install instructions:
-* https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos
+2. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web).
 ```
 cd /var/www (or wherever your nginx/apache rootdir is)
 git clone https://github.com/shirosaidev/diskover-web.git
 cd diskover-web
 **Install composer for php
-curl -s http://getcomposer.org/installer | php
-php composer.phar install --no-dev
-composer install
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+php -r "if (hash_file('sha384', 'composer-setup.php') === 'c31c1e292ad7be5f49291169c0ac8f683499edddcfd4e42232982d0fd193004208a58ff6f353fde0012d35fdd72bc394') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+php -r "unlink('composer-setup.php');"
 cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
 vi Constants.php (diskover-web config file, edit for your env)
