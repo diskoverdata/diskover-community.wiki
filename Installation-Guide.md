@@ -38,17 +38,7 @@ yum -y update
 * https://www.liquidweb.com/kb/install-java-8-on-centos-7/
 * https://www.digitalocean.com/community/tutorials/how-to-install-java-on-centos-and-fedora
 
-6. Install PHP 7, Nginx (or Apache) and PHP-FPM (fastcgi)
-* https://www.tecmint.com/install-php-7-in-centos-7/
-* https://linuxize.com/post/install-php-7-on-centos-7/
-* https://www.cyberciti.biz/faq/how-to-install-php-7-2-on-centos-7-rhel-7/
-* https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7
-* https://www.cyberciti.biz/faq/how-to-install-and-use-nginx-on-centos-7-rhel-7/
-* https://linuxize.com/post/how-to-install-nginx-on-centos-7/
-* https://linuxize.com/post/how-to-install-apache-on-centos-7/
-* https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-on-centos-7
-
-7. Install ElasticSearch 5.x (for Enterprise, install ES 7.x)
+6. Install ElasticSearch 5.x (for Enterprise, install ES 7.x)
 ```
 ** diskover community edition only currently supports version 5.x
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
@@ -71,7 +61,7 @@ systemctl enable elasticsearch.service
 systemctl start elasticsearch.service
 ```
 
-8. Install Kibana 5.x (for Enterprise, install Kibana 7.x)
+7. Install Kibana 5.x (for Enterprise, install Kibana 7.x)
 ```
 wget https://artifacts.elastic.co/downloads/kibana/kibana-5.6.16.rpm
 yum localinstall -y kibana-5.6.16.rpm
@@ -88,12 +78,12 @@ sudo /bin/systemctl enable kibana.service
 sudo systemctl start kibana.service
 ```
 
-9. Install Python 3 (Python 3.5+) and Pip
+8. Install Python 3 (Python 3.5+) and Pip
 * https://linuxize.com/post/how-to-install-python-3-on-centos-7/
 * https://www.digitalocean.com/community/tutorials/how-to-install-python-3-and-set-up-a-local-programming-environment-on-centos-7
 * https://www.rosehosting.com/blog/how-to-install-python-3-6-4-on-centos-7/
 
-10. Install diskover (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web)
+9. Install diskover (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web)
 ```
 cd /opt (or /usr/local)
 git clone https://github.com/shirosaidev/diskover.git
@@ -104,7 +94,69 @@ vi diskover.cfg (edit for your env)
 vi diskover-bot-launcher.sh (change settings at top for your env including setting python3 path)
 ```
 
-11. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web). Composer install instructions:
+10. Update sysctl.conf
+```
+vm.overcommit_memory = 1
+net.core.somaxconn=1024
+```
+11. Disable Transparent Huge Files (slows down redis)
+* https://www.thegeekdiary.com/centos-rhel-7-how-to-disable-transparent-huge-pages-thp/
+
+12. Install Redis 4
+* https://www.tecmint.com/install-redis-on-centos-7/
+
+13. Install RQ info and RQ dashboard (for monitoring crawl task queues)
+* https://python-rq.org/docs/monitoring/
+
+***open firewall ports for rq-dashboard
+```
+firewall-cmd --add-port=9181/tcp
+firewall-cmd --add-port=9181/tcp --permanent
+```
+14. Mount your network storage (set up client connection to storage)
+
+NFS
+
+* https://codingbee.net/rhcsa/nfs-how-to-set-up-an-nfs-client-on-centos-7
+
+* https://linuxize.com/post/how-to-mount-an-nfs-share-in-linux/
+
+* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/nfs-clientconfig
+
+***recommend using nfs mount options ro,noatime,nodiratime. Experiment with rdirplus and nordirplus mount options to see which performs better in your env.
+
+SMB/CIFS
+
+* https://www.serverlab.ca/tutorials/linux/storage-file-systems-linux/mounting-smbcifs-shares-onto-centos/
+
+* https://wiki.centos.org/TipsAndTricks/WindowsShares
+
+* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/mounting_an_smb_share
+
+See here for indexing owner/group name info:
+https://github.com/shirosaidev/diskover/wiki/Indexing-owner-and-group-names
+
+15. Run your first crawl
+```
+cd /opt/diskover
+**start up 8 worker crawl bots
+./diskover-bot-launcher.sh -w 8
+**start crawling
+python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
+```
+See more usage examples https://github.com/shirosaidev/diskover#usage-examples
+
+16. Install PHP 7, Nginx (or Apache) and PHP-FPM (fastcgi)
+* https://www.tecmint.com/install-php-7-in-centos-7/
+* https://linuxize.com/post/install-php-7-on-centos-7/
+* https://www.cyberciti.biz/faq/how-to-install-php-7-2-on-centos-7-rhel-7/
+* https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7
+* https://www.cyberciti.biz/faq/how-to-install-and-use-nginx-on-centos-7-rhel-7/
+* https://linuxize.com/post/how-to-install-nginx-on-centos-7/
+* https://linuxize.com/post/how-to-install-apache-on-centos-7/
+* https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-on-centos-7
+
+17. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web). Composer install instructions:
 * https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos
 ```
 cd /var/www (or wherever your nginx/apache rootdir is)
@@ -187,57 +239,6 @@ ln -s /etc/nginx/sites-available/diskover-web.conf /etc/nginx/sites-enabled/disk
 firewall-cmd --add-port=8000/tcp
 firewall-cmd --add-port=8000/tcp --permanent
 ```
-12. Update sysctl.conf
-```
-vm.overcommit_memory = 1
-net.core.somaxconn=1024
-```
-13. Disable Transparent Huge Files (slows down redis)
-* https://www.thegeekdiary.com/centos-rhel-7-how-to-disable-transparent-huge-pages-thp/
-
-14. Install Redis 4
-* https://www.tecmint.com/install-redis-on-centos-7/
-
-15. Install RQ info and RQ dashboard (for monitoring crawl task queues)
-* https://python-rq.org/docs/monitoring/
-
-***open firewall ports for rq-dashboard
-```
-firewall-cmd --add-port=9181/tcp
-firewall-cmd --add-port=9181/tcp --permanent
-```
-16. Mount your network storage (set up client connection to storage)
-
-NFS
-
-* https://codingbee.net/rhcsa/nfs-how-to-set-up-an-nfs-client-on-centos-7
-
-* https://linuxize.com/post/how-to-mount-an-nfs-share-in-linux/
-
-* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/nfs-clientconfig
-
-***recommend using nfs mount options ro,noatime,nodiratime. Experiment with rdirplus and nordirplus mount options to see which performs better in your env.
-
-SMB/CIFS
-
-* https://www.serverlab.ca/tutorials/linux/storage-file-systems-linux/mounting-smbcifs-shares-onto-centos/
-
-* https://wiki.centos.org/TipsAndTricks/WindowsShares
-
-* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/mounting_an_smb_share
-
-See here for indexing owner/group name info:
-https://github.com/shirosaidev/diskover/wiki/Indexing-owner-and-group-names
-
-17. Run your first crawl
-```
-cd /opt/diskover
-**start up 8 worker crawl bots
-./diskover-bot-launcher.sh -w 8
-**start crawling
-python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
-```
-See more usage examples https://github.com/shirosaidev/diskover#usage-examples
 
 18. View index in diskover-web after crawl finishes
 ```
