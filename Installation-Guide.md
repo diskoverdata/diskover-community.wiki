@@ -182,7 +182,7 @@ chown -R www-data:www-data /var/www/diskover-web (or whatever user:group nginx/a
 ```
 **set up diskover-web in nginx/apache
 
-*see setting up nginx/apache above in step 6
+*see setting up nginx/apache above in step 1
 
 *check nginx/apache and php is set up and using php-fpm (fastcgi)
 
@@ -199,7 +199,7 @@ http://<host_ip>:8000/test.php
 
 Example nginx server block (virtual host) config (edit for your env):
 
-*see setting up nginx server blocks above in step 6
+*see setting up nginx server blocks above in step 1
 
 ```
 vi /etc/nginx/sites-available/diskover-web.conf
