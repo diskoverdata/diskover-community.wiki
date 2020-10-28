@@ -12,7 +12,7 @@ Copy these two files to your `<diskover-web rootdir>/src/diskover/` directory.
 
 Check that the files are readable by the user running diskover and user running your web server software (apache/nginx).
 
-## Web License Issues
+### Web License Issues
 
 When loading diskover-web in a browser, if you see a message about your license being invalid, please check OpenSSL php extension is working and enabled.
 
