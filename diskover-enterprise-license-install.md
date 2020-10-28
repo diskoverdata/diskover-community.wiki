@@ -11,3 +11,16 @@ Copy these two files to your `<diskover dir>` directory.
 Copy these two files to your `<diskover-web rootdir>/src/diskover/` directory.
 
 Check that the files are readable by the user running diskover and user running your web server software (apache/nginx).
+
+Web License issues
+
+If you have issues with your license, please check OpenSSL php extension is working and enabled.
+
+To check openssl is enabled and working with php create a test.php file in your diskover-web public rootdir and add
+
+```
+<?php phpinfo(); ?>
+```
+
+Scroll down to the openssl section to verify it is working.
+
