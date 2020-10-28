@@ -24,7 +24,7 @@ phpinfo();
 
 ```
 
-Load test.php in your web browser and scroll down to the openssl section to verify it is working.
+Load test.php in your web browser and scroll down to the openssl section to verify it is loaded.
 
 Note: OpenSSL >= 0.9.8 is the minimal version for PHP 7.0. PHP >= 7.1.0 require OpenSSL >= 1.0.1.
 
