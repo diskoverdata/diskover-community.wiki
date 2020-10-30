@@ -189,7 +189,9 @@ chown -R www-data:www-data /var/www/diskover-web (or whatever user:group nginx/a
 ```
 vi /var/www/diskover-web/public/test.php
 
-<?php echo phpinfo(); ?>
+<?php
+phpinfo();
+?>
 
 ```
 
