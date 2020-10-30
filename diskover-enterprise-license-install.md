@@ -19,8 +19,7 @@ diskover-web licensing requires OpenSSL installed and extension loaded in php. W
 To check openssl is enabled and working with php create a test.php file in your diskover-web public rootdir and add
 
 ```
-<?php
-phpinfo();
+<?php echo phpinfo(); ?>
 
 ```
 
