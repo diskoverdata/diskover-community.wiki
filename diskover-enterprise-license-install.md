@@ -27,5 +27,7 @@ phpinfo();
 
 Load test.php in your web browser and scroll down to the openssl section to verify it is loaded.
 
+You can also run `php -i | grep -i openssl` and verify openssl support is enabled in php and using OpenSSL library.
+
 Note: OpenSSL >= 0.9.8 is the minimal version for PHP 7.0. PHP >= 7.1.0 require OpenSSL >= 1.0.1. To check your installed openssl version, run `openssl version`.
 
