@@ -14,7 +14,7 @@ Check that the files are readable by the user running diskover and user running 
 
 ### Web License Issues
 
-diskover-web licensing requires OpenSSL installed and extension loaded in php. When loading diskover-web, if you see a message about your license being invalid, please check OpenSSL php extension is working and enabled.
+diskover-web licensing requires OpenSSL installed and extension loaded in php. When loading diskover-web, if you see a message about your license being invalid, please check OpenSSL php extension is enabled and the installed openssl version.
 
 To check openssl is enabled and working with php create a test.php file in your diskover-web public rootdir and add
 
