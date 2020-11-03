@@ -82,24 +82,34 @@ systemctl start kibana.service
 systemctl status kibana.service
 ```
 
-8. Install Python 3 (Python 3.6.8) and Pip and make default
+8. Install Python 3 (Python 3.6.8) and Pip
 ```
 yum -y install python3
-alternatives --install /usr/bin/python python /usr/bin/python2 50
-alternatives --install /usr/bin/python python /usr/bin/python3.6 60
-alternatives --config python
-python -V
+python3 -V
+pip3 -V
 ```
 
-9. Install diskover (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web)
+9. Install diskover
 ```
-cd /opt (or /usr/local)
+*** diskover community edition
+cd /opt
 git clone https://github.com/shirosaidev/diskover.git
 cd diskover
+***
+*** diskover Enterprise
+wget --user=NAME@diskoverspace.com --password='PASSWORD' ftp://ftp.diskoverspace.com/downloads/diskover_ent/latest/diskover-ent-latest.tar.gz
+mkdir /opt/diskover
+tar -zxvf diskover-ent-latest.tar.gz -C /opt/
+cd /opt
+mv diskover-ent-<version> diskover
+cd diskover
+***
 pip3 install -r requirements.txt
 cp diskover.cfg.sample diskover.cfg
 vi diskover.cfg (edit for your env)
-vi diskover-bot-launcher.sh (change settings at top for your env including setting python3 path)
+** set pythonpath = python3
+vi diskover-bot-launcher.sh (change settings at top for your env)
+** set PYTHON=python3
 ```
 
 10. Update sysctl.conf
