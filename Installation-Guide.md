@@ -25,7 +25,7 @@ vi /etc/sysconfig/selinux
 change SELINUX to disabled
 reboot now
 ```
-3. Install wget & git
+3. Install wget & git (community edition)
 ```
 yum -y install wget git
 ```
