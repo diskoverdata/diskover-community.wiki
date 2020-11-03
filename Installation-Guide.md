@@ -90,8 +90,43 @@ yum -y install python3
 python3 -V
 pip3 -V
 ```
-
-9. Install diskover
+9. Install Redis 4
+```
+*** increase the Linux kernel socket max connections
+vi /etc/sysctl.conf
+** add net.core.somaxconn=1024 to /etc/sysctl.conf
+sysctl -w net.core.somaxconn=1024
+*** set the Linux kernel overcommit memory setting to 1
+vi /etc/sysctl.conf
+** add vm.overcommit_memory=1 to /etc/sysctl.conf
+sysctl -w vm.overcommit_memory=1
+***
+*** set transparent huge pages kernel feature to disabled
+vi /etc/default/grub
+** add transparent_hugepage=never to GRUB_CMDLINE_LINUX"
+grub2-mkconfig -o /boot/grub2/grub.cfg
+echo never > /sys/kernel/mm/transparent_hugepage/enabled
+*** 
+yum -y install epel-release
+yum -y install jemalloc
+cd ~
+wget http://rpms.remirepo.net/store/redis/4.0.9/redis-4.0.9-1.el7.remi.x86_64.rpm
+yum -y localinstall redis-4.0.9-1.el7.remi.x86_64.rpm
+systemctl enable redis
+systemctl start redis
+systemctl status redis
+```
+10. Install RQ info and RQ dashboard (for monitoring crawl task queues)
+```
+pip3 install rq-dashboard
+rq-dashboard
+```
+***open firewall ports for rq-dashboard
+```
+firewall-cmd --add-port=9181/tcp --permanent
+firewall-cmd --reload
+```
+11. Install diskover
 ```
 *** diskover community edition
 cd /opt
@@ -112,37 +147,6 @@ vi diskover.cfg (edit for your env)
 ** set pythonpath = python3
 vi diskover-bot-launcher.sh (change settings at top for your env)
 ** set PYTHON=python3
-```
-12. Install Redis 4
-```
-*** set the Linux kernel overcommit memory setting to 1
-vi /etc/sysctl.conf
-** add vm.overcommit_memory=1 to /etc/sysctl.conf
-sysctl vm.overcommit_memory=1
-***
-*** set transparent huge pages kernel feature to disabled
-vi /etc/default/grub
-** add transparent_hugepage=never to GRUB_CMDLINE_LINUX"
-grub2-mkconfig -o /boot/grub2/grub.cfg
-echo never > /sys/kernel/mm/transparent_hugepage/enabled
-*** 
-yum -y install epel-release
-yum -y install jemalloc
-cd ~
-wget http://rpms.remirepo.net/store/redis/4.0.9/redis-4.0.9-1.el7.remi.x86_64.rpm
-yum -y localinstall redis-4.0.9-1.el7.remi.x86_64.rpm
-systemctl enable redis
-systemctl start redis
-systemctl status redis
-```
-
-13. Install RQ info and RQ dashboard (for monitoring crawl task queues)
-* https://python-rq.org/docs/monitoring/
-
-***open firewall ports for rq-dashboard
-```
-firewall-cmd --add-port=9181/tcp --permanent
-firewall-cmd --reload
 ```
 14. Mount your network storage (set up client connection to storage)
 
