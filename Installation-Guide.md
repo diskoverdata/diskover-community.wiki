@@ -53,6 +53,7 @@ vi /etc/elasticsearch/jvm.options
 -Xmx8g <-should be no more than 50% of Memory, up to 32g max
 **Set Firewall rules
 firewall-cmd --add-port=9200/tcp --permanent
+firewall-cmd --reload
 **Update /etc/elasticsearch/elasticsearch.yml
 path.data: *SSD path or other fast disk* /cache/elasticsearch/data
 path.logs: *SSD path or other fast disk* /cache/elasticsearch/logs
@@ -77,6 +78,7 @@ vi /etc/kibana/kibana.yml
 server.host: "<host ip>"
 **Set Firewall rules
 firewall-cmd --add-port=5601/tcp --permanent
+firewall-cmd --reload
 systemctl enable kibana.service
 systemctl start kibana.service
 systemctl status kibana.service
@@ -111,17 +113,28 @@ vi diskover.cfg (edit for your env)
 vi diskover-bot-launcher.sh (change settings at top for your env)
 ** set PYTHON=python3
 ```
-
-10. Update sysctl.conf
-```
-vm.overcommit_memory = 1
-net.core.somaxconn=1024
-```
-11. Disable Transparent Huge Files (slows down redis)
-* https://www.thegeekdiary.com/centos-rhel-7-how-to-disable-transparent-huge-pages-thp/
-
 12. Install Redis 4
-* https://www.tecmint.com/install-redis-on-centos-7/
+```
+*** set the Linux kernel overcommit memory setting to 1
+vi /etc/sysctl.conf
+** add vm.overcommit_memory=1 to /etc/sysctl.conf
+sysctl vm.overcommit_memory=1
+***
+*** set transparent huge pages kernel feature to disabled
+vi /etc/default/grub
+** add transparent_hugepage=never to GRUB_CMDLINE_LINUX"
+grub2-mkconfig -o /boot/grub2/grub.cfg
+echo never > /sys/kernel/mm/transparent_hugepage/enabled
+*** 
+yum -y install epel-release
+yum -y install jemalloc
+cd ~
+wget http://rpms.remirepo.net/store/redis/4.0.9/redis-4.0.9-1.el7.remi.x86_64.rpm
+yum -y localinstall redis-4.0.9-1.el7.remi.x86_64.rpm
+systemctl enable redis
+systemctl start redis
+systemctl status redis
+```
 
 13. Install RQ info and RQ dashboard (for monitoring crawl task queues)
 * https://python-rq.org/docs/monitoring/
@@ -129,6 +142,7 @@ net.core.somaxconn=1024
 ***open firewall ports for rq-dashboard
 ```
 firewall-cmd --add-port=9181/tcp --permanent
+firewall-cmd --reload
 ```
 14. Mount your network storage (set up client connection to storage)
 
