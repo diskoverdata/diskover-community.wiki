@@ -69,25 +69,27 @@ wget https://artifacts.elastic.co/downloads/kibana/kibana-5.6.16.rpm
 yum localinstall -y kibana-5.6.16.rpm
 ***
 *** diskover Enterprise
-wget https://artifacts.elastic.co/downloads/kibana/kibana-7.9.2.rpm
-yum localinstall -y kibana-7.9.2.rpm
+wget https://artifacts.elastic.co/downloads/kibana/kibana-7.9.2-x86_64.rpm
+yum localinstall -y kibana-7.9.2-x86_64.rpm
 ***
 vi /etc/kibana/kibana.yml
-**Uncomment and set the following lines:
-server.port: 5601
+**Uncomment and set the following line:
 server.host: "<host ip>"
-elasticsearch.url: "http://localhost:9200"
 **Set Firewall rules
 firewall-cmd --add-port=5601/tcp --permanent
-sudo /bin/systemctl daemon-reload
-sudo /bin/systemctl enable kibana.service
-sudo systemctl start kibana.service
+systemctl enable kibana.service
+systemctl start kibana.service
+systemctl status kibana.service
 ```
 
-8. Install Python 3 (Python 3.5+) and Pip
-* https://linuxize.com/post/how-to-install-python-3-on-centos-7/
-* https://www.digitalocean.com/community/tutorials/how-to-install-python-3-and-set-up-a-local-programming-environment-on-centos-7
-* https://www.rosehosting.com/blog/how-to-install-python-3-6-4-on-centos-7/
+8. Install Python 3 (Python 3.6.8) and Pip and make default
+```
+yum -y install python3
+alternatives --install /usr/bin/python python /usr/bin/python2 50
+alternatives --install /usr/bin/python python /usr/bin/python3.6 60
+alternatives --config python
+python -V
+```
 
 9. Install diskover (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web)
 ```
