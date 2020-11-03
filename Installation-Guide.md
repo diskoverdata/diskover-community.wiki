@@ -71,7 +71,6 @@ server.port: 5601
 server.host: "<host ip>"
 elasticsearch.url: "http://localhost:9200"
 **Set Firewall rules
-firewall-cmd --add-port=5601/tcp
 firewall-cmd --add-port=5601/tcp --permanent
 sudo /bin/systemctl daemon-reload
 sudo /bin/systemctl enable kibana.service
@@ -110,7 +109,6 @@ net.core.somaxconn=1024
 
 ***open firewall ports for rq-dashboard
 ```
-firewall-cmd --add-port=9181/tcp
 firewall-cmd --add-port=9181/tcp --permanent
 ```
 14. Mount your network storage (set up client connection to storage)
@@ -240,7 +238,6 @@ ln -s /etc/nginx/sites-available/diskover-web.conf /etc/nginx/sites-enabled/disk
 
 **open firewall ports for diskover-web
 ```
-firewall-cmd --add-port=8000/tcp
 firewall-cmd --add-port=8000/tcp --permanent
 ```
 
