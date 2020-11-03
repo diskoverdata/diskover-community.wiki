@@ -29,20 +29,22 @@ reboot now
 ```
 yum -y update
 ```
-4. Install wget & git (community edition)
+4. Install wget & git
 ```
 yum -y install wget git
 ```
-5. Install Java 8 JDK (Oracle or OpenJDK) (req. for ES)
-* https://tecadmin.net/install-java-8-on-centos-rhel-and-fedora/
-* https://www.liquidweb.com/kb/install-java-8-on-centos-7/
-* https://www.digitalocean.com/community/tutorials/how-to-install-java-on-centos-and-fedora
-
+5. Install Java 8 JDK (OpenJDK) (req. for ES)
+```
+yum -y install java-1.8.0-openjdk.x86_64
+```
 6. Install ElasticSearch 5.x (for Enterprise, install ES 7.x)
 ```
-** diskover community edition only currently supports version 5.x
+** diskover community edition supports version 5.x only
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
 yum localinstall -y elasticsearch-5.6.16.rpm
+** diskover Enterprise supports version 7.x only
+wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.9.2-x86_64.rpm
+yum localinstall -y elasticsearch-7.9.2-x86_64.rpm
 **Set JVM Configuration
 vi /etc/elasticsearch/jvm.options
 -Xms8g <-should be no more than 50% of Memory, up to 31g max
