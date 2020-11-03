@@ -25,13 +25,13 @@ vi /etc/sysconfig/selinux
 change SELINUX to disabled
 reboot now
 ```
-3. Install wget & git (community edition)
-```
-yum -y install wget git
-```
-4. Update Server
+3. Update Server
 ```
 yum -y update
+```
+4. Install wget & git (community edition)
+```
+yum -y install wget git
 ```
 5. Install Java 8 JDK (Oracle or OpenJDK) (req. for ES)
 * https://tecadmin.net/install-java-8-on-centos-rhel-and-fedora/
