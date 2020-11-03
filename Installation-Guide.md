@@ -39,34 +39,39 @@ yum -y install java-1.8.0-openjdk.x86_64
 ```
 6. Install ElasticSearch 5.x (for Enterprise, install ES 7.x)
 ```
-** diskover community edition supports version 5.x only
+*** diskover community edition
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
 yum localinstall -y elasticsearch-5.6.16.rpm
-** diskover Enterprise supports version 7.x only
+***
+*** diskover Enterprise
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.9.2-x86_64.rpm
 yum localinstall -y elasticsearch-7.9.2-x86_64.rpm
+***
 **Set JVM Configuration
 vi /etc/elasticsearch/jvm.options
--Xms8g <-should be no more than 50% of Memory, up to 31g max
--Xmx8g <-should be no more than 50% of Memory, up to 31g max
+-Xms8g <-should be no more than 50% of Memory, up to 32g max
+-Xmx8g <-should be no more than 50% of Memory, up to 32g max
 **Set Firewall rules
 firewall-cmd --add-port=9200/tcp --permanent
 **Update /etc/elasticsearch/elasticsearch.yml
 path.data: *SSD path or other fast disk* /cache/elasticsearch/data
 path.logs: *SSD path or other fast disk* /cache/elasticsearch/logs
 bootstrap.memory_lock: true  *** uncomment
-# The indexing buffer is used to store newly indexed documents. When it fills up, the documents in the buffer
-# are written to a segment on disk. It is divided between all shards on the node.
-indices.memory.index_buffer_size: 20%
-systemctl daemon-reload
 systemctl enable elasticsearch.service
 systemctl start elasticsearch.service
+systemctl status elasticsearch.service
 ```
 
 7. Install Kibana 5.x (for Enterprise, install Kibana 7.x)
 ```
+*** diskover community edition
 wget https://artifacts.elastic.co/downloads/kibana/kibana-5.6.16.rpm
 yum localinstall -y kibana-5.6.16.rpm
+***
+*** diskover Enterprise
+wget https://artifacts.elastic.co/downloads/kibana/kibana-7.9.2.rpm
+yum localinstall -y kibana-7.9.2.rpm
+***
 vi /etc/kibana/kibana.yml
 **Uncomment and set the following lines:
 server.port: 5601
