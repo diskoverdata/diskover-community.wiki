@@ -168,6 +168,7 @@ cd /opt/diskover
 ./diskover-bot-launcher.sh -w 8
 **check the status of the worker bots
 rq info
+**for Enterprise copy license files to /opt/diskover, see https://github.com/shirosaidev/diskover/wiki/diskover-enterprise-license-install
 **start crawling
 python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
 ```
