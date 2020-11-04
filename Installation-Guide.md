@@ -1,4 +1,4 @@
-For a detailed install guide for docker, please see https://engineerworkshop.com/2020/02/04/how-to-monitor-disk-usage-and-growth-with-diskover/ .
+For a detailed install guide for docker and diskover community edition, please see https://engineerworkshop.com/2020/02/04/how-to-monitor-disk-usage-and-growth-with-diskover/ .
 
 **You will need an app auth token to run diskover community edition, create an account at https://diskoverspace.com/diskover/ to get your auth token. You can learn more about the auth token on the [wiki](https://github.com/shirosaidev/diskover/wiki/Auth-token).**
 
