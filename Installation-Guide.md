@@ -158,11 +158,11 @@ mount -t nfs -o ro,noatime,nodiratime server_name:/export_name /mnt/nfsstor1
 yum -y install cifs-utils
 mkdir /mnt/smbstor1
 mount -t cifs -o username=user_name //server_name/share_name /mnt/smbstor1
-
 ** See here for indexing owner/group name info:
 https://github.com/shirosaidev/diskover/wiki/Indexing-owner-and-group-names
+```
 
-15. Run your first crawl
+13. Run your first crawl
 ```
 cd /opt/diskover
 **start up 8 worker crawl bots
@@ -173,8 +173,8 @@ rq info
 **for Enterprise copy license files to /opt/diskover, see https://github.com/shirosaidev/diskover/wiki/diskover-enterprise-license-install
 **start crawling
 python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
+** See more usage examples https://github.com/shirosaidev/diskover#usage-examples
 ```
-See more usage examples https://github.com/shirosaidev/diskover#usage-examples
 
 ## Installation How-to - diskover-web
 
