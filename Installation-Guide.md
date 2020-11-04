@@ -233,6 +233,7 @@ cp smartsearches.txt.sample smartsearches.txt
 cp customtags.txt.sample customtags.txt
 cp costanalysis.txt.sample costanalysis.txt (Enterprise only)
 chmod 660 *.txt
+**for Enterprise copy web license files to /var/www/diskover-web/src/diskover, see https://github.com/shirosaidev/diskover/wiki/diskover-enterprise-license-install
 chown -R nginx:nginx /var/www/diskover-web
 vi /etc/nginx/conf.d/diskover-web.conf
 *** add below text to diskover-web.conf
