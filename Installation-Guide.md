@@ -265,8 +265,7 @@ systemctl reload nginx
 **open firewall ports for diskover-web
 firewall-cmd --add-port=8000/tcp --permanent
 firewall-cmd --reload
-
-
+```
 4. View index in diskover-web after crawl finishes
 ```
 http://<host_ip>:8000/
