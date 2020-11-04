@@ -29,9 +29,9 @@ reboot now
 ```
 yum -y update
 ```
-4. Install wget & git
+4. Install wget
 ```
-yum -y install wget git
+yum -y install wget
 ```
 5. Install Java 8 JDK (OpenJDK) (req. for ES)
 ```
@@ -84,9 +84,9 @@ systemctl start kibana.service
 systemctl status kibana.service
 ```
 
-8. Install Python 3 (Python 3.6.8) and Pip
+8. Install Python 3 (Python 3.6.8), Pip and dev tools
 ```
-yum -y install python3
+yum -y install python3 python3-devel gcc
 python3 -V
 pip3 -V
 ```
@@ -119,10 +119,9 @@ systemctl status redis
 10. Install RQ info and RQ dashboard (for monitoring crawl task queues)
 ```
 pip3 install rq-dashboard
-rq-dashboard
-```
+** start and run rq-dashboard in background
+nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
 ***open firewall ports for rq-dashboard
-```
 firewall-cmd --add-port=9181/tcp --permanent
 firewall-cmd --reload
 ```
@@ -148,27 +147,18 @@ vi diskover.cfg (edit for your env)
 vi diskover-bot-launcher.sh (change settings at top for your env)
 ** set PYTHON=python3
 ```
-14. Mount your network storage (set up client connection to storage)
+12. Mount your network storage (set up client connection to storage)
+```
+*** for NFS
+yum -y install nfs-utils
+mkdir /mnt/nfsstor1
+mount -t nfs -o ro,noatime,nodiratime server_name:/export_name /mnt/nfsstor1
+*** for SMB/CIFS
+yum -y install cifs-utils
+mkdir /mnt/smbstor1
+mount -t cifs -o username=user_name //server_name/share_name /mnt/smbstor1
 
-NFS
-
-* https://codingbee.net/rhcsa/nfs-how-to-set-up-an-nfs-client-on-centos-7
-
-* https://linuxize.com/post/how-to-mount-an-nfs-share-in-linux/
-
-* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/nfs-clientconfig
-
-***recommend using nfs mount options ro,noatime,nodiratime. Experiment with rdirplus and nordirplus mount options to see which performs better in your env.
-
-SMB/CIFS
-
-* https://www.serverlab.ca/tutorials/linux/storage-file-systems-linux/mounting-smbcifs-shares-onto-centos/
-
-* https://wiki.centos.org/TipsAndTricks/WindowsShares
-
-* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/mounting_an_smb_share
-
-See here for indexing owner/group name info:
+** See here for indexing owner/group name info:
 https://github.com/shirosaidev/diskover/wiki/Indexing-owner-and-group-names
 
 15. Run your first crawl
@@ -176,6 +166,8 @@ https://github.com/shirosaidev/diskover/wiki/Indexing-owner-and-group-names
 cd /opt/diskover
 **start up 8 worker crawl bots
 ./diskover-bot-launcher.sh -w 8
+**check the status of the worker bots
+rq info
 **start crawling
 python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
 ```
