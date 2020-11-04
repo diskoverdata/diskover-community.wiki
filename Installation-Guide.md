@@ -7,7 +7,7 @@ Below is an install guide for diskover and diskover-web. It is written for CentO
 * Elasticsearch 5.x (diskover Enterprise requires ES 7.x)
 * Redis 4.x
 * PHP 7 + PHP-FPM (fastcgi) (for diskover-web)
-* Nginx or Apache (for diskover-web)
+* Nginx (for diskover-web)
 
 **disabling SELinux and using software firewall are optional and not required to run diskover**
 
@@ -128,6 +128,7 @@ firewall-cmd --reload
 11. Install diskover
 ```
 *** diskover community edition
+yum -y install git
 cd /opt
 git clone https://github.com/shirosaidev/diskover.git
 cd diskover
@@ -168,6 +169,7 @@ cd /opt/diskover
 ./diskover-bot-launcher.sh -w 8
 **check the status of the worker bots
 rq info
+**for community edition set up your auth token, see https://github.com/shirosaidev/diskover/wiki/Auth-token
 **for Enterprise copy license files to /opt/diskover, see https://github.com/shirosaidev/diskover/wiki/diskover-enterprise-license-install
 **start crawling
 python3 diskover.py -i diskover-<indexname> -d <storage_top_dir> -a -O
@@ -176,66 +178,64 @@ See more usage examples https://github.com/shirosaidev/diskover#usage-examples
 
 ## Installation How-to - diskover-web
 
-1. Install PHP 7, Nginx (or Apache) and PHP-FPM (fastcgi)
-* https://www.tecmint.com/install-php-7-in-centos-7/
-* https://linuxize.com/post/install-php-7-on-centos-7/
-* https://www.cyberciti.biz/faq/how-to-install-php-7-2-on-centos-7-rhel-7/
-* https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7
-* https://www.cyberciti.biz/faq/how-to-install-and-use-nginx-on-centos-7-rhel-7/
-* https://linuxize.com/post/how-to-install-nginx-on-centos-7/
-* https://linuxize.com/post/how-to-install-apache-on-centos-7/
-* https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-on-centos-7
-
-2. Install diskover-web (for Enterprise, download and extract tar.gz or zip file from ftp server instead of git clone, file contains both diskover and diskover-web).
+1. Install Nginx
 ```
-cd /var/www (or wherever your nginx/apache rootdir is)
+yum -y install epel-release yum-utils
+yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
+yum -y install nginx
+systemctl enable nginx
+systemctl start nginx
+systemctl status nginx
+firewall-cmd --add-port=8000/tcp --permanent
+firewall-cmd --reload
+```
+
+2. Install PHP 7 and PHP-FPM (fastcgi)
+```
+yum-config-manager --enable remi-php72
+yum -y install php php-common php-fpm php-opcache php-pecl-mcrypt php-cli php-gd php-mysqlnd php-ldap php-pecl-zip php-xml php-xmlrpc php-mbstring php-json
+vi /etc/php-fpm.d/www.conf
+** change user = nginx and group = nginx
+** uncomment and change listen.owner = nginx and listen.group = nginx
+** change listen to listen = /var/run/php-fpm/php-fpm.sock
+systemctl enable php-fpm
+systemctl start php-fpm
+systemctl status php-fpm
+```
+
+3. Install diskover-web
+```
+*** diskover community edition
+cd /var/www
 git clone https://github.com/shirosaidev/diskover-web.git
 cd diskover-web
+***
+*** diskover Enterprise
+mv /opt/diskover/diskover-web /var/www/
+cd /var/www/diskover-web
+***
 **Install composer for php
 php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php -r "if (hash_file('sha384', 'composer-setup.php') === 'c31c1e292ad7be5f49291169c0ac8f683499edddcfd4e42232982d0fd193004208a58ff6f353fde0012d35fdd72bc394') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
 php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 php -r "unlink('composer-setup.php');"
+**
+php -y install unzip
+composer install
 cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
 vi Constants.php (diskover-web config file, edit for your env)
-cd /var/www/diskover-web/public (diskover-web public root folder, set apache/nginx to use this folder as public root)
+cd /var/www/diskover-web/public
 ln -s dashboard.php index.php
 cp extrafields.txt.sample extrafields.txt
 cp smartsearches.txt.sample smartsearches.txt
 cp customtags.txt.sample customtags.txt
 cp costanalysis.txt.sample costanalysis.txt (Enterprise only)
 chmod 660 *.txt
-chown -R www-data:www-data /var/www/diskover-web (or whatever user:group nginx/apache is running as)
-```
-**set up diskover-web in nginx/apache
+chown -R nginx:nginx /var/www/diskover-web
+vi /etc/nginx/conf.d/diskover-web.conf
+*** add below text to diskover-web.conf
 
-*see setting up nginx/apache above in step 1
-
-*check nginx/apache and php is set up and using php-fpm (fastcgi)
-
-```
-vi /var/www/diskover-web/public/test.php
-
-<?php
-phpinfo();
-?>
-
-```
-
-```
-http://<host_ip>:8000/test.php
-```
-
-Example nginx server block (virtual host) config (edit for your env):
-
-*see setting up nginx server blocks above in step 1
-
-```
-vi /etc/nginx/sites-available/diskover-web.conf
-```
-
-```
 server {
         listen   8000;
         server_name  diskover-web;
@@ -249,8 +249,8 @@ server {
         location ~ \.php(/|$) {
             try_files $uri =404;
             fastcgi_split_path_info ^(.+\.php)(/.+)$;
-            #fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
-            fastcgi_pass 127.0.0.1:9000;
+            fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+            #fastcgi_pass 127.0.0.1:9000;
             fastcgi_index index.php;
             include fastcgi_params;
             fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
@@ -260,18 +260,14 @@ server {
             fastcgi_buffer_size 32k;
         }
 }
-```
 
-```
-ln -s /etc/nginx/sites-available/diskover-web.conf /etc/nginx/sites-enabled/diskover-web.conf
-```
-
+systemctl reload nginx
 **open firewall ports for diskover-web
-```
 firewall-cmd --add-port=8000/tcp --permanent
-```
+firewall-cmd --reload
 
-3. View index in diskover-web after crawl finishes
+
+4. View index in diskover-web after crawl finishes
 ```
 http://<host_ip>:8000/
 ```
