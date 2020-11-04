@@ -186,8 +186,6 @@ yum -y install nginx
 systemctl enable nginx
 systemctl start nginx
 systemctl status nginx
-firewall-cmd --add-port=8000/tcp --permanent
-firewall-cmd --reload
 ```
 
 2. Install PHP 7 and PHP-FPM (fastcgi)
