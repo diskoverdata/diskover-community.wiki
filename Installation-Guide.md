@@ -18,7 +18,7 @@ For troubleshooting crawls after install, see https://github.com/shirosaidev/dis
 
 ## Installation How-to - diskover
 
-1. Install CentOS 7.x
+1. Install CentOS 7.x (tested with CentOS 7.8 DVD iso using minimal install)
 2. Disable SELINUX (optional, not required to run diskover, if you use selinux you will need to adjust the selinux policies to allow diskover to run)
 ```
 vi /etc/sysconfig/selinux
