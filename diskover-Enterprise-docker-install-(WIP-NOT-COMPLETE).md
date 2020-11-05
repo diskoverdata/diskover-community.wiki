@@ -25,7 +25,7 @@ CMD [ "start.py" ]
 
 ```
 
-2. Create a file named docker-compose.yml in the diskover directory with the below text. Edit diskover volumes section /mnt/stor1:/data for the directories you want to crawl.
+2. Create a file named docker-compose.yml in the diskover directory with the below text. Edit diskover volumes section /mnt/stor1:/data for the directories you want to crawl. Edit ES_JAVA_OPTS memory settings -Xms1g -Xmx1g to the amount of memory you want to give ES, set both Xms and Xmx to same value, example 8g for 8 GB. ***If elasticsearch container doesn't start check this is not too hig
 ```
 version: '3'
 services:
