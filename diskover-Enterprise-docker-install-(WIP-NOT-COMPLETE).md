@@ -16,10 +16,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Install rq-dashboard
 RUN pip install rq-dashboard
 RUN nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
-
-# Start diskover worker bots
-RUN /bin/bash diskover-bot-launcher.sh
-
 ```
 
 2. Create a file named docker-compose.yml in the diskover directory with the below text
@@ -61,6 +57,8 @@ services:
   redis:
     container_name: redis
     image: redis:4.0.9-alpine
+    sysctls:
+      net.core.somaxconn: '65535'
     volumes:
       - redisdata:/data
     restart: unless-stopped
