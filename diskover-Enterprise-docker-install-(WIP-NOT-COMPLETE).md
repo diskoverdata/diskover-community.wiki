@@ -10,7 +10,7 @@ RUN apk update \
   && apk add --no-cache --virtual build-dependencies \
   build-base \
   gcc \
-  bash \
+  && apk add --no-cache bash \
   ncurses \
   python3-dev
 
