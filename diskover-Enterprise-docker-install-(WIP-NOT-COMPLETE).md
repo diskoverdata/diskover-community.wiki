@@ -34,24 +34,6 @@ Edit _ES_JAVA_OPTS_ memory settings _-Xms1g -Xmx1g_ to the amount of memory you 
 ```
 version: '3'
 services:
-  #diskover python app
-  diskover:
-    image: python:3.7-alpine
-    container_name: diskover
-    build:
-      context: .
-      dockerfile: Dockerfile
-    working_dir: /app/diskover
-    volumes:
-      - ./:/app/diskover
-      - /mnt/stor1:/data
-    ports:
-      - 9181:9181
-      - 9999:9999
-    depends_on:
-      - elasticsearch
-      - redis
-    restart: unless-stopped
   elasticsearch:
     container_name: elasticsearch
     image: docker.elastic.co/elasticsearch/elasticsearch:7.9.3
@@ -67,7 +49,13 @@ services:
     ports:
       - 9200:9200
       - 9300:9300
+    depends_on:
+      - elasticsearch-helper
     restart: unless-stopped
+  elasticsearch-helper:
+    image: alpine
+    command: sh -c "sysctl -w vm.max_map_count=262144"
+    privileged: true
   redis:
     container_name: redis
     image: redis:4.0-alpine
@@ -89,9 +77,29 @@ services:
     container_name: kibana
     ports:
       - 5601:5601
+    depends_on:
+      - elasticsearch
     environment:
       ELASTICSEARCH_URL: http://elasticsearch:9200
       ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+    restart: unless-stopped
+  #diskover python app
+  diskover:
+    image: python:3.7-alpine
+    container_name: diskover
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app/diskover
+    volumes:
+      - ./:/app/diskover
+      - /mnt/stor1:/data
+    ports:
+      - 9181:9181
+      - 9999:9999
+    depends_on:
+      - elasticsearch
+      - redis
     restart: unless-stopped
 ```
 
