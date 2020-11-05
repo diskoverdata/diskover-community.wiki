@@ -6,7 +6,13 @@ FROM python:3.7-slim
 LABEL maintainer "Chris Park (shirosai)<info@diskoverspace.com>"
 
 # Install additional packages
-RUN apk add --no-cache bash ncurses python3-dev gcc
+RUN apk update \
+  && apk add --no-cache --virtual build-dependencies \
+  build-base \
+  gcc \
+  bash \
+  ncurses \
+  python3-dev
 
 # Copy existing application directory contents
 COPY . /app/diskover
