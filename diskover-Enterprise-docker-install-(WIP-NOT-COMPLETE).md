@@ -2,6 +2,9 @@
 ```
 FROM python:3.7-alpine
 
+# Install bash and ncurses
+RUN apk add --no-cache bash ncurses
+
 # Copy existing application directory contents
 COPY . /app/diskover
 
@@ -15,7 +18,7 @@ RUN pip install rq-dashboard
 RUN nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
 
 # Start diskover worker bots
-RUN cd /app/diskover && /bin/bash diskover-bot-launcher.sh
+RUN /bin/bash diskover-bot-launcher.sh
 
 ```
 
