@@ -220,5 +220,9 @@ COPY . /var/www
 COPY --from=vendor /tmp/vendor/ /var/www/vendor/
 ```
 
-4. run `cd <diskover-web_dir> && docker-compose up`
+4. start diskover-web docker container
+```
+cd <diskover-web_dir>
+docker-compose up
+```
 
