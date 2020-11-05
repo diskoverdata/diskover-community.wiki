@@ -56,12 +56,20 @@ services:
     restart: unless-stopped
   redis:
     container_name: redis
-    image: redis:4.0.9-alpine
+    image: redis:4.0-alpine
+    ports:
+      - '6379:6379'
+    depends_on:
+      - redis-helper
     sysctls:
-      net.core.somaxconn: '65535'
+      - net.core.somaxconn=511
     volumes:
-      - redisdata:/data
+      - ./redisdata:/data
     restart: unless-stopped
+  redis-helper:
+    image: alpine
+    command: sh -c "echo never > /sys/kernel/mm/transparent_hugepage/enabled"
+    privileged: true
   kibana:
     image: docker.elastic.co/kibana/kibana:7.9.3
     container_name: kibana
