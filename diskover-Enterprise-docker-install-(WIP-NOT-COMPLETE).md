@@ -1,3 +1,5 @@
+## diskover container
+
 1. Create a file named Docker in the diskover directory with the below text
 ```
 FROM python:3.7-alpine
@@ -16,9 +18,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Install rq-dashboard
 RUN pip install rq-dashboard
 RUN nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
+
+# Keep container running
+ENTRYPOINT [ "python" ]
+CMD [ "start.py" ]
+
 ```
 
-2. Create a file named docker-compose.yml in the diskover directory with the below text
+2. Create a file named docker-compose.yml in the diskover directory with the below text. Edit diskover volumes section /mnt/stor1:/data for the directories you want to crawl.
 ```
 version: '3'
 services:
@@ -29,9 +36,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    working_dir: /opt/diskover
+    working_dir: /app/diskover
     volumes:
-      - ./:/opt/diskover
+      - ./:/app/diskover
+      - /mnt/stor1:/data
     ports:
       - 9181:9181
       - 9999:9999
@@ -44,7 +52,7 @@ services:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.9.3
     environment:
       - bootstrap.memory_lock=true
-      - "ES_JAVA_OPTS=-Xms2g -Xmx2g"
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
     ulimits:
       memlock:
         soft: -1
@@ -53,6 +61,7 @@ services:
       - esdata:/usr/share/elasticsearch/data
     ports:
       - 9200:9200
+      - 9300:9300
     restart: unless-stopped
   redis:
     container_name: redis
@@ -81,9 +90,45 @@ services:
     restart: unless-stopped
 ```
 
-3. run `cd <diskover_dir> && docker-compose up`
+3. create a file in diskover directory named start.py and add the text
+```
+import time
+while True:
+  time.sleep(1000)
+```
 
-4. Create a file named docker-compose.yml in the diskover-web directory with the below text
+4. copy sample config and edit for docker
+```
+cp diskover.cfg.sample diskover.cfg
+vi diskover.cfg
+** change elasticsearch host to "elasticsearch"
+** change redis host to "redis"
+```
+
+5. start up diskover docker container
+```
+cd <diskover_dir>
+docker-compose up
+```
+
+6. shell into diskover container and start bots
+```
+docker exec -it diskover /bin/bash
+** start 8 worker bots
+./diskover-bot-launcher.sh -w 8
+** check bot status
+rq info -u redis://redis
+```
+
+7. shell into diskover container and run crawl
+```
+docker exec -it diskover /bin/bash
+python diskover.py -i diskover-<index_name> -d /data -a -O
+```
+
+## diskover-web docker container
+
+1. Create a file named docker-compose.yml in the diskover-web directory with the below text
 ```
 version: '3'
 services:
@@ -112,7 +157,7 @@ services:
     restart: unless-stopped
 ```
 
-5. Add nginx conf file for diskover-web
+2. Add nginx conf file for diskover-web
 ```
 cd <diskover-web_dir>
 mkdir -p nginx/conf.d
@@ -145,7 +190,7 @@ server {
 
 ```
 
-6. Create a file named Dockerfile in the diskover-web directory with the below text
+3. Create a file named Dockerfile in the diskover-web directory with the below text
 ```
 FROM composer:1.9.3 as vendor
 
@@ -175,4 +220,5 @@ COPY . /var/www
 COPY --from=vendor /tmp/vendor/ /var/www/vendor/
 ```
 
-7. run `cd <diskover-web_dir> && docker-compose up`
+4. run `cd <diskover-web_dir> && docker-compose up`
+
