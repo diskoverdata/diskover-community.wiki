@@ -2,7 +2,8 @@
 
 1. Create a file named **Docker** in the diskover directory with the below text
 ```
-FROM python:3.7-alpine
+FROM python:3.7-slim
+LABEL maintainer "Chris Park (shirosai)<info@diskoverspace.com>"
 
 # Install additional packages
 RUN apk add --no-cache bash ncurses python3-dev gcc
@@ -84,7 +85,7 @@ services:
     restart: unless-stopped
   #diskover python app
   diskover:
-    image: python:3.7-alpine
+    image: python:3.7-slim
     container_name: diskover
     build:
       context: .
@@ -207,6 +208,7 @@ server {
 3. Create a file named **Dockerfile** in the diskover-web directory with the below text
 ```
 FROM composer:1.9.3 as vendor
+LABEL maintainer "Chris Park (shirosai)<info@diskoverspace.com>"
 
 WORKDIR /tmp/
 
