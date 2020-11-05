@@ -22,7 +22,6 @@ RUN nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
 # Keep container running
 ENTRYPOINT [ "python" ]
 CMD [ "start.py" ]
-
 ```
 
 2. Create a file named **docker-compose.yml** in the diskover directory with the below text.
