@@ -90,6 +90,8 @@ services:
       context: .
       dockerfile: Dockerfile
     working_dir: /app/diskover
+    environment:
+      REDIS_HOST: redis
     volumes:
       - ./:/app/diskover
       - /mnt/stor1:/data
