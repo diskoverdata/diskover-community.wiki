@@ -1,6 +1,6 @@
 ## diskover container
 
-1. Create a file named Docker in the diskover directory with the below text
+1. Create a file named **Docker** in the diskover directory with the below text
 ```
 FROM python:3.7-alpine
 
@@ -25,11 +25,11 @@ CMD [ "start.py" ]
 
 ```
 
-2. Create a file named docker-compose.yml in the diskover directory with the below text.
+2. Create a file named **docker-compose.yml** in the diskover directory with the below text.
 
-Edit diskover volumes section /mnt/stor1:/data for the directories you want to crawl.
+Edit diskover volumes section _/mnt/stor1:/data_ for the directories you want to crawl.
 
-Edit ES_JAVA_OPTS memory settings -Xms1g -Xmx1g to the amount of memory you want to give ES, set both Xms and Xmx to same value, example 8g for 8 GB (don't set more than 32g). ***If elasticsearch container doesn't start check this is not set too high and you've give docker enough memory resources
+Edit _ES_JAVA_OPTS_ memory settings _-Xms1g -Xmx1g_ to the amount of memory you want to give ES, set both Xms and Xmx to same value, example 8g for 8 GB (don't set more than 32g). ***If elasticsearch container doesn't start check this is not set too high and you've give docker enough memory resources
 
 ```
 version: '3'
@@ -95,7 +95,7 @@ services:
     restart: unless-stopped
 ```
 
-3. create a file in diskover directory named start.py and add the text
+3. create a file in diskover directory named **start.py** and add the text
 ```
 import time
 while True:
@@ -133,7 +133,7 @@ python diskover.py -i diskover-<index_name> -d /data -a -O
 
 ## diskover-web docker container
 
-1. Create a file named docker-compose.yml in the diskover-web directory with the below text
+1. Create a file named **docker-compose.yml** in the diskover-web directory with the below text
 ```
 version: '3'
 services:
@@ -195,7 +195,7 @@ server {
 
 ```
 
-3. Create a file named Dockerfile in the diskover-web directory with the below text
+3. Create a file named **Dockerfile** in the diskover-web directory with the below text
 ```
 FROM composer:1.9.3 as vendor
 
