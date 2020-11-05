@@ -115,8 +115,8 @@ while True:
 ```
 cp diskover.cfg.sample diskover.cfg
 vi diskover.cfg
-** change elasticsearch host to "elasticsearch"
-** change redis host to "redis"
+** edit elasticsearch section and set host = elasticsearch
+** edit redis section and set host = redis
 ```
 
 5. start up diskover docker container
