@@ -4,8 +4,8 @@
 ```
 FROM python:3.7-alpine
 
-# Install bash and ncurses
-RUN apk add --no-cache bash ncurses
+# Install additional packages
+RUN apk add --no-cache bash ncurses python3-dev gcc
 
 # Copy existing application directory contents
 COPY . /app/diskover
