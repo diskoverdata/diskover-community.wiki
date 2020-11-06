@@ -27,7 +27,7 @@ RUN pip install rq-dashboard
 RUN nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
 
 # Keep container running
-ENTRYPOINT [ "entrypoint.sh" ]
+ENTRYPOINT [ "./entrypoint.sh" ]
 ```
 
 2. Create a file named **docker-compose.yml** in the diskover directory with the below text.
@@ -116,6 +116,10 @@ services:
 ```
 #!/bin/sh
 while true; do sleep 1000; done
+```
+Make it executable
+```
+chmod +x entrypoint.sh
 ```
 
 4. copy sample config and edit for docker
