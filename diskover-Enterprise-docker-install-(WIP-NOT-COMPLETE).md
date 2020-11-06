@@ -27,8 +27,7 @@ RUN pip install rq-dashboard
 RUN nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
 
 # Keep container running
-ENTRYPOINT [ "python" ]
-CMD [ "start.py" ]
+ENTRYPOINT [ "entrypoint.sh" ]
 ```
 
 2. Create a file named **docker-compose.yml** in the diskover directory with the below text.
@@ -36,6 +35,8 @@ CMD [ "start.py" ]
 Edit diskover volumes section _/mnt/stor1:/data_ for the directories you want to crawl.
 
 Edit _ES_JAVA_OPTS_ memory settings _-Xms1g -Xmx1g_ to the amount of memory you want to give ES, set both Xms and Xmx to same value, example 8g for 8 GB (don't set more than 32g). ***If elasticsearch container doesn't start check this is not set too high and you've give docker enough memory resources
+
+Set ES data volume mount to fast storage (ideally ssd) on the host _./esdata:/usr/share/elasticsearch/data_
 
 ```
 version: '3'
@@ -51,7 +52,7 @@ services:
         soft: -1
         hard: -1
     volumes:
-      - esdata:/usr/share/elasticsearch/data
+      - ./esdata:/usr/share/elasticsearch/data
     ports:
       - 9200:9200
       - 9300:9300
