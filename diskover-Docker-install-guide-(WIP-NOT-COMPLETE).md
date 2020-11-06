@@ -31,10 +31,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Install rq-dashboard
 RUN pip install rq-dashboard
-RUN nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
 
 # Run entrypoint script
-ENTRYPOINT [ "./entrypoint.sh" ]
+ENTRYPOINT [ "./docker-entrypoint.sh" ]
 ```
 
 2. Create a file named **docker-compose.yml** in the diskover directory with the below text.
@@ -117,7 +116,7 @@ Edit _ES_JAVA_OPTS_ memory settings _-Xms1g -Xmx1g_ to the amount of memory you 
 
 Set ES data volume mount to fast storage (ideally ssd) on the host _./esdata:/usr/share/elasticsearch/data_
 
-3. create a file in diskover directory named **entrypoint.sh** and add the text
+3. create a file in diskover directory named **docker-entrypoint.sh** and add the text
 ```
 #!/bin/sh
 export TERM=xterm-256color
@@ -149,12 +148,15 @@ sleep 3
 echo "rq info"
 rq info -u redis://redis
 
+# Start rq-dashboard
+nohup rq-dashboard -u redis://redis > /var/log/rq-dashboard.log 2>&1 &
+
 # sleep forever to keep container running
 while true; do sleep 1000; done
 ```
 Make it executable
 ```
-chmod +x entrypoint.sh
+chmod +x docker-entrypoint.sh
 ```
 
 4. copy sample config and edit for docker
