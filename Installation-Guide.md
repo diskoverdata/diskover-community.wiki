@@ -18,7 +18,7 @@ If you are looking for a guide for setting up the linuxserver.io Docker Hub disk
 
 ### Other notes
 
-**disabling SELinux and using software firewall are optional and not required to run diskover**
+Disabling SELinux and using software firewall are optional and not required to run diskover.
 
 For further information on hardware requirements and optimzing, see https://github.com/shirosaidev/diskover/wiki/Hardware-Requirements-and-Optimizing
 
