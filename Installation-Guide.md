@@ -1,5 +1,3 @@
-For a detailed docker install guide for diskover community edition, please see https://engineerworkshop.com/2020/02/04/how-to-monitor-disk-usage-and-growth-with-diskover/ .
-
 **You will need an app auth token to run diskover community edition, create an account at https://diskoverspace.com/diskover/ to get your auth token. You can learn more about the auth token on the [wiki](https://github.com/shirosaidev/diskover/wiki/Auth-token).**
 
 Below is an install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. The main requirements are:
@@ -8,6 +6,10 @@ Below is an install guide for diskover and diskover-web. It is written for CentO
 * Redis 4.x
 * PHP 7 + PHP-FPM (fastcgi) (for diskover-web)
 * Nginx (for diskover-web)
+
+If you are looking to install diskover and diskover-web in Docker, see https://github.com/shirosaidev/diskover/wiki/Docker-Installation-Guide
+
+If you are looking for a guide for setting up the linuxserver.io Docker Hub diskover community edition, see https://engineerworkshop.com/2020/02/04/how-to-monitor-disk-usage-and-growth-with-diskover/ .
 
 **disabling SELinux and using software firewall are optional and not required to run diskover**
 
