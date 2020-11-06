@@ -149,7 +149,7 @@ echo "rq info"
 rq info -u redis://redis
 
 # Start rq-dashboard
-nohup rq-dashboard -u redis://redis > /var/log/rq-dashboard.log 2>&1 &
+nohup rq-dashboard -H redis > /var/log/rq-dashboard.log 2>&1 &
 
 # sleep forever to keep container running
 while true; do sleep 1000; done
