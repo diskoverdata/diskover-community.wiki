@@ -112,11 +112,10 @@ services:
     restart: unless-stopped
 ```
 
-3. create a file in diskover directory named **start.py** and add the text
+3. create a file in diskover directory named **entrypoint.sh** and add the text
 ```
-import time
-while True:
-  time.sleep(1000)
+#!/bin/sh
+while true; do sleep 1000; done
 ```
 
 4. copy sample config and edit for docker
