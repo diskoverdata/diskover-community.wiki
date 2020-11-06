@@ -1,4 +1,4 @@
-**You will need an app auth token to run diskover community edition, create an account at https://diskoverspace.com/diskover/ to get your auth token. You can learn more about the auth token on the [wiki](https://github.com/shirosaidev/diskover/wiki/Auth-token).**
+**You will need an app auth token to run diskover community edition, create an account at https://diskoverspace.com/diskover/ to get your auth token. You can learn more about the auth token [here](https://github.com/shirosaidev/diskover/wiki/Auth-token).**
 
 Below is an install guide for diskover and diskover-web. It is written for CentOS but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. The main requirements are:
 * Python 3.x
