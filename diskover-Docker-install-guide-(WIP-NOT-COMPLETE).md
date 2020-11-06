@@ -188,7 +188,7 @@ services:
     image: php:7.4-fpm
     container_name: diskover-web-app
     build:
-      context: ./diskover-web
+      context: .
       dockerfile: Dockerfile
     working_dir: /var/www
     volumes:
