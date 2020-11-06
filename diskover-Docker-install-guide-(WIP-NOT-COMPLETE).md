@@ -131,7 +131,7 @@ fi
 
 # empty existing redis queue
 echo "emptying current redis queues..."
-rq empty qiskover_crawl diskover diskover_calcdir failed -u redis://redis
+rq empty -u redis://redis diskover_crawl diskover diskover_calcdir failed
 sleep 3
 
 echo "killing dangling workers..."
