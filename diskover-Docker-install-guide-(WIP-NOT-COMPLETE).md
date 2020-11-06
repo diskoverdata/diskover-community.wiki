@@ -1,5 +1,12 @@
 ## diskover container
 
+** for diskover community edition, git clone diskover
+```
+git clone https://github.com/shirosaidev/diskover.git
+cd diskover
+```
+** for diskover Enterprise, download and extract the latest compressed file from diskoverspace.com ftp server
+
 1. Create a file named **Docker** in the diskover directory with the below text
 ```
 FROM python:3.7-slim
@@ -26,7 +33,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install rq-dashboard
 RUN nohup rq-dashboard > /var/log/rq-dashboard.log 2>&1 &
 
-# Keep container running
+# Run entrypoint script
 ENTRYPOINT [ "./entrypoint.sh" ]
 ```
 
@@ -113,6 +120,36 @@ Set ES data volume mount to fast storage (ideally ssd) on the host _./esdata:/us
 3. create a file in diskover directory named **entrypoint.sh** and add the text
 ```
 #!/bin/sh
+export TERM=xterm-256color
+cd /app/diskover || exit
+
+# killing existing workers before starting new ones
+echo "killing existing workers..."
+if [ -f "/tmp/diskover_bot_pids" ]; then
+    ./diskover-bot-launcher.sh -k > /dev/null 2>&1
+    sleep 3
+fi
+
+# empty existing redis queue
+echo "emptying current redis queues..."
+rq empty qiskover_crawl diskover diskover_calcdir failed -u redis://redis
+sleep 3
+
+echo "killing dangling workers..."
+./diskover-bot-launcher.sh -k > /dev/null 2>&1
+sleep 3
+
+# start worker bots
+echo "starting workers..."
+./diskover-bot-launcher.sh
+
+sleep 3
+
+# show rq info bot status
+echo "rq info"
+rq info -u redis://redis
+
+# sleep forever to keep container running
 while true; do sleep 1000; done
 ```
 Make it executable
@@ -134,16 +171,7 @@ cd <diskover_dir>
 docker-compose up
 ```
 
-6. shell into diskover container and start bots
-```
-docker exec -it diskover /bin/bash
-** start 8 worker bots
-./diskover-bot-launcher.sh -w 8
-** check bot status
-rq info -u redis://redis
-```
-
-7. shell into diskover container and run crawl
+6. shell into diskover container and run crawl
 ```
 docker exec -it diskover /bin/bash
 python diskover.py -i diskover-<index_name> -d /data -a -O
