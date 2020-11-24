@@ -135,14 +135,14 @@ firewall-cmd --reload
 11. Install diskover
 ```
 *** diskover community edition
-yum -y install git
+** Download diskover community edition tar.gz file from the Downloads page on https://diskoverspace.com/diskover/
+tar -zxvf diskover-<version>.tar.gz -C /opt/
 cd /opt
-git clone https://github.com/shirosaidev/diskover.git
+mv diskover-<version> diskover
 cd diskover
 ***
 *** diskover Enterprise
 wget --user=NAME@diskoverspace.com --password='PASSWORD' ftp://ftp.diskoverspace.com/downloads/diskover_ent/latest/diskover-ent-latest.tar.gz
-mkdir /opt/diskover
 tar -zxvf diskover-ent-latest.tar.gz -C /opt/
 cd /opt
 mv diskover-ent-<version> diskover
@@ -212,9 +212,10 @@ systemctl status php-fpm
 3. Install diskover-web
 ```
 *** diskover community edition
-cd /var/www
-git clone https://github.com/shirosaidev/diskover-web.git
-cd diskover-web
+** Download diskover-web community edition tar.gz file from the Downloads page on https://diskoverspace.com/diskover/
+tar -zxvf diskover-web-<version>.tar.gz -C /var/www/
+mv /var/www/diskover-web-<version> /var/www/diskover-web
+cd /var/www/diskover-web
 ***
 *** diskover Enterprise
 mv /opt/diskover/diskover-web /var/www/
