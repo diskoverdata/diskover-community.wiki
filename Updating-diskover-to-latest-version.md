@@ -1,17 +1,10 @@
 ## Community Edition
 
-To update to the latest release of diskover/diskover-web
+To update to the latest version of diskover/diskover-web community, first check the directory you are running update-diskover.sh does not contain any existing downloads for diskover, remove those first. Then download the latest tar.gz versions from the https://diskoverspace.com/diskover "Downloads" page and the `update-diskover.sh` file. After downloading, edit the top of the update-diskover.sh file to include your paths to diskover/diskover-web community, and then save it and run it.
 
 ```sh
-$ cd <diskover_dir> && git fetch && git pull
-$ cd <diskover-web_dir> && git fetch && git pull
-```
-
-If you get an error about local changes being overwritten by merge, run first
-
-```sh
-$ cd <diskover_dir> && git fetch --all && git reset --hard origin/master
-$ cd <diskover-web_dir> && git fetch --all && git reset --hard origin/master
+$ chmod +x update-diskover.sh
+$ ./update-diskover.sh
 ```
 
 Check if you have the latest recommended versions of Python modules using pip or pip3
