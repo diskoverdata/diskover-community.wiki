@@ -57,3 +57,9 @@ Check if you have the latest recommended versions of php modules using composer
 ```sh
 $ cd <diskover-web_dir> && composer update
 ```
+
+Check your config files are not missing any new settings:
+```sh
+$ cd <diskover_dir> && diff diskover.cfg.sample diskover.cfg
+$ cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php 
+```
