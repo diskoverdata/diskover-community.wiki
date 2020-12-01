@@ -124,16 +124,4 @@ After you have imported the ova into vmware, etc, you will have to make a few ch
 
 ## Updating to the latest version of diskover/diskover-web
 
-To update to the latest release of diskover/diskover-web, run `update-diskover.sh` as diskover user (all diskover directories are owned by this user). If you get an error about local changes being overwritten by merge, run
-
-```sh
-$ cd /usr/local/diskover && git fetch --all && git reset --hard origin/master
-$ cd /var/www/diskover-web && git fetch --all && git reset --hard origin/master
-$ update-diskover.sh
-```
-
-Check if you have the latest recommended versions of Python modules using pip3
-
-```sh
-$ cd /usr/local/diskover && pip3 install -r requirements.txt
-```
+See [update page](https://github.com/shirosaidev/diskover/wiki/Updating-diskover-to-latest-version).
