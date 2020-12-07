@@ -25,22 +25,17 @@ reboot now
 ```
 yum -y update
 ```
-4. Install wget
-```
-yum -y install wget
-```
-5. Install Java 8 JDK (OpenJDK) (req. for ES)
+4. Install Java 8 JDK (OpenJDK) (req. for ES)
 ```
 yum -y install java-1.8.0-openjdk.x86_64
 ```
-6. Install ElasticSearch 7.x
+5. Install ElasticSearch 7.x
 ```
-wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.9.2-x86_64.rpm
-yum localinstall -y elasticsearch-7.9.2-x86_64.rpm
-**Set JVM Configuration
+yum install -y https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.9.2-x86_64.rpm
+**Set JVM configuration (mem heap size)
 vi /etc/elasticsearch/jvm.options
--Xms8g <-should be no more than 50% of Memory, up to 32g max
--Xmx8g <-should be no more than 50% of Memory, up to 32g max
+-Xms8g <-set to 50% of Memory, up to 32g max
+-Xmx8g <-set to 50% of Memory, up to 32g max
 **Set Firewall rules
 firewall-cmd --add-port=9200/tcp --permanent
 firewall-cmd --reload
@@ -53,10 +48,9 @@ systemctl start elasticsearch.service
 systemctl status elasticsearch.service
 ```
 
-7. Install Kibana 7.x (optional)
+6. Install Kibana 7.x (optional)
 ```
-wget https://artifacts.elastic.co/downloads/kibana/kibana-7.9.2-x86_64.rpm
-yum localinstall -y kibana-7.9.2-x86_64.rpm
+yum install -y https://artifacts.elastic.co/downloads/kibana/kibana-7.9.2-x86_64.rpm
 vi /etc/kibana/kibana.yml
 **Uncomment and set the following line:
 server.host: "<host ip>"
@@ -68,13 +62,13 @@ systemctl start kibana.service
 systemctl status kibana.service
 ```
 
-8. Install Python 3 (Python 3.6.8), Pip and dev tools
+7. Install Python 3 (Python 3.6.8), Pip and dev tools
 ```
 yum -y install python3 python3-devel gcc
 python3 -V
 pip3 -V
 ```
-9. Install diskover
+8. Install diskover
 ```
 ** Extract diskover compressed file
 tar -zxvf diskover-<version>.tar.gz -C /opt/
@@ -86,7 +80,7 @@ mkdir ~/.config/diskover
 cp config.yaml ~/.diskover/config.yaml
 vi ~/.diskover/config.yaml (edit for your env, set Elasticsearch hostname/ip)
 ```
-10. Mount your network storage (set up client connection to storage)
+9. Mount your network storage (set up client connection to storage)
 ```
 *** for NFS
 yum -y install nfs-utils
@@ -98,7 +92,7 @@ mkdir /mnt/smbstor1
 mount -t cifs -o username=user_name //server_name/share_name /mnt/smbstor1
 ```
 
-11. Run your first crawl
+10. Run your first crawl
 ```
 cd /opt/diskover
 **start crawling
