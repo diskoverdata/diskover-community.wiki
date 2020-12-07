@@ -1,5 +1,3 @@
-# Diskover v2 Install Guide
-
 Below is an install guide for diskover v2 and diskover-web v2. It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros.
 
 ### Main requirements
