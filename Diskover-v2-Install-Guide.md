@@ -4,8 +4,8 @@ Below is an install guide for diskover v2 and diskover-web v2. It is written for
 
 * Python 3.5+
 * Elasticsearch 7.x
-* PHP 7 + PHP-FPM (fastcgi) (for diskover-web)
-* Nginx (for diskover-web)
+* PHP 7 + PHP-FPM (fastcgi)
+* Nginx
 
 ### Other notes
 
