@@ -10,7 +10,6 @@ Below is an install guide for diskover v2 and diskover-web v2. It is written for
 ### Other notes
 
 * Disabling SELinux and using software firewall are optional and not required to run diskover.
-* An internet connection is required from the install host during install.
 
 
 ## Installation How-to - diskover
