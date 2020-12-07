@@ -53,7 +53,7 @@ systemctl start elasticsearch.service
 systemctl status elasticsearch.service
 ```
 
-7. Install Kibana 7.x
+7. Install Kibana 7.x (optional)
 ```
 wget https://artifacts.elastic.co/downloads/kibana/kibana-7.9.2-x86_64.rpm
 yum localinstall -y kibana-7.9.2-x86_64.rpm
