@@ -77,8 +77,8 @@ mv diskover-<version> diskover
 cd diskover
 pip3 install -r requirements.txt
 mkdir ~/.config/diskover
-cp config.yaml ~/.diskover/config.yaml
-vi ~/.diskover/config.yaml (edit for your env, set Elasticsearch hostname/ip)
+cp config.yaml ~/.config/diskover/
+vi ~/.config/diskover/config.yaml (edit for your env, set Elasticsearch hostname/ip)
 ```
 9. Mount your network storage (set up client connection to storage)
 ```
