@@ -80,7 +80,8 @@ cd diskover
 pip3 install -r requirements.txt
 mkdir ~/.config/diskover
 cp config.yaml ~/.config/diskover/
-vi ~/.config/diskover/config.yaml (edit for your env, set Elasticsearch hostname/ip)
+vi ~/.config/diskover/config.yaml
+** set databases > elasticsearch > host to your elasticsearch hostname/ip
 ```
 9. Mount your network storage (set up client connection to storage)
 ```
@@ -134,7 +135,8 @@ tar -zxvf diskover-web-<version>.tar.gz -C /var/www/
 mv /var/www/diskover-web-<version> /var/www/diskover-web
 cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
-vi Constants.php (diskover-web config file, edit for your env, set Elasticsearch hostname/ip)
+vi Constants.php (diskover-web config file)
+** set ES_HOST to your elasticsearch hostname/ip
 cd /var/www/diskover-web/public
 cp extrafields.txt.sample extrafields.txt
 cp smartsearches.txt.sample smartsearches.txt
