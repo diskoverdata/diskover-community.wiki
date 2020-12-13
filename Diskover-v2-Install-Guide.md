@@ -45,6 +45,15 @@ discovery.seed_hosts: ** uncomment and set list to ip of network.host
 path.data: ** set to fast SSD path or other fast disk
 path.logs: ** set to fast SSD path or other fast disk
 bootstrap.memory_lock: true  *** uncomment
+**Update elasticsearch systemd service settings
+mkdir /etc/systemd/system/elasticsearch.service.d
+vi /etc/systemd/system/elasticsearch.service.d/elasticsearch.conf
+**Add the text
+[Service]
+LimitMEMLOCK=infinity
+LimitNPROC=4096
+LimitNOFILE=65536
+**
 systemctl enable elasticsearch.service
 systemctl start elasticsearch.service
 systemctl status elasticsearch.service
