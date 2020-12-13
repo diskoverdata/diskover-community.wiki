@@ -77,9 +77,21 @@ tar -zxvf diskover-<version>.tar.gz -C /opt/
 cd /opt
 mv diskover-<version> diskover
 cd diskover
+** Install required python dependencies
 pip3 install -r requirements.txt
+** Copy config and edit
+** <= v2.0-a1-build25
 mkdir ~/.config/diskover
 cp config.yaml ~/.config/diskover/
+**
+** >= v2.0-a1-build26
+mkdir ~/.config/diskover
+mkdir ~/.config/diskover-autotag
+mkdir ~/.config/diskover-dupes-finder
+cp config/diskover/config.yaml ~/.config/diskover/
+cp config/diskover-autotag/config.yaml ~/.config/diskover-autotag/
+cp config/diskover-dupes-finder/config.yaml ~/.config/diskover-dupes-finder/
+**
 vi ~/.config/diskover/config.yaml
 ** set databases > elasticsearch > host to your elasticsearch hostname/ip
 ```
