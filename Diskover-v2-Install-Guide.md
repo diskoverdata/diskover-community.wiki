@@ -41,7 +41,7 @@ firewall-cmd --add-port=9200/tcp --permanent
 firewall-cmd --reload
 **Update /etc/elasticsearch/elasticsearch.yml
 network.host: ** uncomment and set to the ip you want to bind to
-discovery.seed_hosts: ** uncomment and set list to ip in network.host
+discovery.seed_hosts: ** uncomment and set list to ip of network.host
 path.data: ** set to fast SSD path or other fast disk
 path.logs: ** set to fast SSD path or other fast disk
 bootstrap.memory_lock: true  *** uncomment
