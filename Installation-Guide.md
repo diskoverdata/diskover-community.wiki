@@ -1,6 +1,6 @@
 **You will need an app auth token to download and run diskover community edition, create an account at https://diskoverspace.com/diskover/ to get your auth token. You can learn more about the auth token [here](https://github.com/shirosaidev/diskover/wiki/Auth-token).**
 
-Below is an install guide for diskover and diskover-web. It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros.
+Below is an install guide for diskover and diskover-web. It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. If you are using v2, please visit the [v2 install guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Install-Guide).
 
 ### Main requirements
 
