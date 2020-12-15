@@ -213,3 +213,24 @@ http://<host_ip>:8000/
 * default admin login is username: admin and password: darkdata (>= v2.0-a1-build12)
 * usernames/passwords can be set in web config file Constants.php
 ```
+
+## Updating v2 to latest version
+
+To update diskover v2, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it. This will update diskover and diskover-web to latest version on ftp server.
+
+First make a backup of your existing config files since they may get overwritten
+```sh
+$ cd ~/.config/diskover && cp config.yaml config.bak
+$ cd <diskover-web_dir>/src/diskover && cp Constants.php Constants.php.bak
+```
+
+```sh
+$ chmod +x update-diskover.sh
+$ ./update-diskover.sh
+```
+
+Check your config files are not missing any new settings:
+```sh
+$ diff <diskover_dir>/configs/config.yaml ~/.config/diskover/config.yaml
+$ cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php 
+```
