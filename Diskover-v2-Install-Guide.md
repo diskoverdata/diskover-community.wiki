@@ -216,7 +216,7 @@ http://<host_ip>:8000/
 
 ## Updating Diskover v2 to latest version
 
-To update diskover v2, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it. This will update diskover and diskover-web to latest version on ftp server.
+To update diskover v2, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover v2, and then save it and run it. This will update diskover v2 and diskover-web v2 to latest version on ftp server.
 
 First make a backup of your existing config files since they may get overwritten
 ```sh
