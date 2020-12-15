@@ -208,4 +208,8 @@ firewall-cmd --reload
 4. View index in diskover-web after crawl finishes
 ```
 http://<host_ip>:8000/
+
+* default login is username: diskover and password: darkdata
+* default admin login is username: admin and password: darkdata (>= v2.0-a1-build12)
+* usernames/passwords can be set in web config file Constants.php
 ```
