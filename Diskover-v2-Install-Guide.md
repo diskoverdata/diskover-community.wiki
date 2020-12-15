@@ -220,7 +220,7 @@ To update diskover v2, download the `update-diskover.sh` file from the diskovers
 
 First make a backup of your existing config files since they may get overwritten
 ```sh
-$ cd ~/.config/diskover && cp config.yaml config.bak
+$ cd ~/.config/diskover && cp config.yaml config.yaml.bak
 $ cd <diskover-web_dir>/src/diskover && cp Constants.php Constants.php.bak
 ```
 
