@@ -97,9 +97,9 @@ cp config.yaml ~/.config/diskover/
 mkdir ~/.config/diskover
 mkdir ~/.config/diskover-autotag
 mkdir ~/.config/diskover-dupes-finder
-cp config/diskover/config.yaml ~/.config/diskover/
-cp config/diskover-autotag/config.yaml ~/.config/diskover-autotag/
-cp config/diskover-dupes-finder/config.yaml ~/.config/diskover-dupes-finder/
+cp configs/diskover/config.yaml ~/.config/diskover/
+cp configs/diskover-autotag/config.yaml ~/.config/diskover-autotag/
+cp configs/diskover-dupes-finder/config.yaml ~/.config/diskover-dupes-finder/
 **
 vi ~/.config/diskover/config.yaml
 ** set databases > elasticsearch > host to your elasticsearch hostname/ip
