@@ -85,6 +85,7 @@ pip3 -V
 mkdir /tmp/diskover
 tar -zxvf diskover-<version>.tar.gz -C /tmp/diskover
 cd /tmp/diskover/diskover-<version>
+** Copy diskover files to opt
 cp -R diskover /opt/
 cd /opt/diskover
 ** Install required python dependencies
@@ -146,10 +147,11 @@ systemctl status php-fpm
 
 3. Install diskover-web
 ```
-** Extract diskover compressed file (from ftp server)
+** Extract diskover compressed file (from ftp server) ** can skip this step if you did this already when installing diskover
 mkdir /tmp/diskover
 tar -zxvf diskover-<version>.tar.gz -C /tmp/diskover
 cd /tmp/diskover/diskover-<version>
+** Copy web files to www
 cp -R diskover-web /var/www/
 ** Edit diskover-web config
 cd /var/www/diskover-web/src/diskover
