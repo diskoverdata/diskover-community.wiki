@@ -82,25 +82,20 @@ pip3 -V
 8. Install diskover
 ```
 ** Extract diskover compressed file (from ftp server)
-tar -zxvf diskover-<version>.tar.gz -C /opt/
-cd /opt
-mv diskover-<version> diskover
-cd diskover
+mkdir /tmp/diskover
+tar -zxvf diskover-<version>.tar.gz -C /tmp/diskover
+cd /tmp/diskover/diskover-<version>
+cp -R diskover /opt/
+cd /opt/diskover
 ** Install required python dependencies
 pip3 install -r requirements.txt
 ** Copy config and edit
-** <= v2.0-a1-build25
-mkdir ~/.config/diskover
-cp config.yaml ~/.config/diskover/
-**
-** >= v2.0-a1-build26
 mkdir ~/.config/diskover
 mkdir ~/.config/diskover-autotag
 mkdir ~/.config/diskover-dupes-finder
 cp configs/diskover/config.yaml ~/.config/diskover/
 cp configs/diskover-autotag/config.yaml ~/.config/diskover-autotag/
 cp configs/diskover-dupes-finder/config.yaml ~/.config/diskover-dupes-finder/
-**
 vi ~/.config/diskover/config.yaml
 ** set databases > elasticsearch > host to your elasticsearch hostname/ip
 ```
@@ -151,16 +146,12 @@ systemctl status php-fpm
 
 3. Install diskover-web
 ```
-** <= v2.0-a1-build26
-** Extract diskover-web compressed file
-tar -zxvf diskover-web-<version>.tar.gz -C /var/www/
-mv /var/www/diskover-web-<version> /var/www/diskover-web
-**
-** >= v2.0-b1
-** Move diskover-web from diskover directory
-cd /opt/diskover
-mv diskover-web /var/www/
-**
+** Extract diskover compressed file (from ftp server)
+mkdir /tmp/diskover
+tar -zxvf diskover-<version>.tar.gz -C /tmp/diskover
+cd /tmp/diskover/diskover-<version>
+cp -R diskover-web /var/www/
+** Edit diskover-web config
 cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
 vi Constants.php (diskover-web config file)
