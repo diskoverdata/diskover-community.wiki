@@ -214,7 +214,7 @@ http://<host_ip>:8000/
 * usernames/passwords can be set in web config file Constants.php
 ```
 
-## Updating v2 to latest version
+## Updating Diskover v2 to latest version
 
 To update diskover v2, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover enterprise, and then save it and run it. This will update diskover and diskover-web to latest version on ftp server.
 
