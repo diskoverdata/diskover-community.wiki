@@ -65,6 +65,15 @@ firewall-cmd --reload
 path.data: *SSD path or other fast disk* /cache/elasticsearch/data
 path.logs: *SSD path or other fast disk* /cache/elasticsearch/logs
 bootstrap.memory_lock: true  *** uncomment
+**Update elasticsearch systemd service settings
+mkdir /etc/systemd/system/elasticsearch.service.d
+vi /etc/systemd/system/elasticsearch.service.d/elasticsearch.conf
+**Add the text
+[Service]
+LimitMEMLOCK=infinity
+LimitNPROC=4096
+LimitNOFILE=65536
+**
 systemctl enable elasticsearch.service
 systemctl start elasticsearch.service
 systemctl status elasticsearch.service
