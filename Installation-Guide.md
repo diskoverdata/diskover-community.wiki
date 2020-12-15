@@ -286,4 +286,6 @@ firewall-cmd --reload
 4. View index in diskover-web after crawl finishes
 ```
 http://<host_ip>:8000/
+
+* default user login is username: diskover and password: darkdata
 ```
