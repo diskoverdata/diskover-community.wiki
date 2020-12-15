@@ -231,6 +231,6 @@ $ ./update-diskover.sh
 
 Check your config files are not missing any new settings:
 ```sh
-$ diff <diskover_dir>/configs/config.yaml ~/.config/diskover/config.yaml
+$ diff <diskover_dir>/configs/diskover/config.yaml ~/.config/diskover/config.yaml
 $ cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php 
 ```
