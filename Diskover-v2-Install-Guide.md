@@ -81,7 +81,7 @@ pip3 -V
 ```
 8. Install diskover
 ```
-** Extract diskover compressed file
+** Extract diskover compressed file (from ftp server)
 tar -zxvf diskover-<version>.tar.gz -C /opt/
 cd /opt
 mv diskover-<version> diskover
@@ -151,9 +151,16 @@ systemctl status php-fpm
 
 3. Install diskover-web
 ```
+** <= v2.0-a1-build26
 ** Extract diskover-web compressed file
 tar -zxvf diskover-web-<version>.tar.gz -C /var/www/
 mv /var/www/diskover-web-<version> /var/www/diskover-web
+**
+** >= v2.0-b1
+** Move diskover-web from diskover directory
+cd /opt/diskover
+mv diskover-web /var/www/
+**
 cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
 vi Constants.php (diskover-web config file)
