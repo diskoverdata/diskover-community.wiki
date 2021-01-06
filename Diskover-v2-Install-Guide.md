@@ -65,6 +65,8 @@ yum install -y https://artifacts.elastic.co/downloads/kibana/kibana-7.9.2-x86_64
 vi /etc/kibana/kibana.yml
 **Uncomment and set the following line:
 server.host: "<host ip>"
+**Uncomment and set the following line if ES is not listening on localhost:
+elasticsearch.hosts: ["http://<es host ip>:9200"]
 **Set Firewall rules
 firewall-cmd --add-port=5601/tcp --permanent
 firewall-cmd --reload
