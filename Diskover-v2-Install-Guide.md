@@ -40,8 +40,8 @@ vi /etc/elasticsearch/jvm.options
 firewall-cmd --add-port=9200/tcp --permanent
 firewall-cmd --reload
 **Update /etc/elasticsearch/elasticsearch.yml
-network.host: ** leave commented out for localhost (default) or uncomment and set to the ip you want to bind to
-discovery.seed_hosts: ** leave commented out for localhost (default) or uncomment and set list to ip of network.host
+network.host: ** leave commented out for localhost (default) or uncomment and set to the ip you want to bind to, using "0.0.0.0" will bind to all ips
+discovery.seed_hosts: ** leave commented out for ["127.0.0.1", "[::1]"] (default) or uncomment and set to ["<host ip>"]
 path.data: ** set to fast SSD path or other fast disk
 path.logs: ** set to fast SSD path or other fast disk
 bootstrap.memory_lock: true  *** uncomment
