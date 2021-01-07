@@ -10,7 +10,7 @@ Below is an install guide for diskover v2 and diskover-web v2. It is written for
 ### Other notes
 
 * Disabling SELinux and using software firewall are optional and not required to run diskover.
-* Internet access is required during install to download packages with yum
+* Internet access is required during install to download packages with yum.
 
 ## Installation How-to - diskover
 
