@@ -209,6 +209,7 @@ http://<host_ip>:8000/
 * usernames/passwords can be set in web config file Constants.php
 ```
 
+
 ## Updating Diskover v2 to latest version
 
 To update diskover v2, download the `update-diskover.sh` file from the diskoverspace.com ftp server's scripts directory. After downloading, edit the top of the file to include your ftp info, paths to diskover v2, and then save it and run it. This will update diskover v2 and diskover-web v2 to latest version on ftp server.
@@ -228,4 +229,74 @@ Check your config files are not missing any new settings:
 ```sh
 $ diff <diskover_dir>/configs/diskover/config.yaml ~/.config/diskover/config.yaml
 $ cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php 
+```
+
+## Running Windows 10 Scanner
+
+1. Extract diskover tar.gz or zip file from ftp server to temp folder
+
+2. Open a command prompt and copy diskover folder to program files
+```cmd
+Xcopy C:\tmp\diskover "C:\Program Files\" /E /H /C /I
+```
+3. Install Python
+
+Get python 3.5+ from https://www.python.org/downloads/ or Windows Store and install
+
+4. Install Python Modules
+open a command prompt (run as administrator)
+```cmd
+pip3 install -r requirements-win.txt
+*** If indexing to AWS Elasticsearch run
+pip3 install -r requirements-aws.txt
+***
+mkdir %APPDATA%\diskover\
+mkdir %APPDATA%\diskover-autotag\
+mkdir %APPDATA%\diskover-dupes-finder\
+copy "C:\Program Files\diskover\configs\diskover\config.yaml" %APPDATA%\diskover\
+copy "C:\Program Files\diskover\configs\diskover-autotag\config.yaml" %APPDATA%\diskover-autotag\
+copy "C:\Program Files\diskover\configs\diskover-dupes-finder\config.yaml" %APPDATA%\diskover-dupes-finder\
+```
+
+5. Setup diskover configuration file
+
+Use Notepad to open the following configuration file
+%APPDATA%\diskover\config.yaml
+
+Setup Elastic Search Host Information
+
+*** If using Elasticsearch in AWS
+Set AWS to True (remove the # comment indicator)
+aws: True
+
+Setup AWS Elasticsearch url (remove the # comment indicator)
+host: <es host endpoint>
+
+Setup port to use AWS Port 443
+port: 443
+
+Configure Username
+user: myusername
+
+Configure Password Line
+password: changeme
+***
+
+*** If using on-prem Elasticsearch instance
+Set host information
+host: <es host ip>
+
+Set Elasticsearch port information
+port: 9200
+
+***
+
+Set replacepaths to True
+replace: True
+
+
+6. Generate an index / scan
+Open a command prompt (run as administrator)
+```cmd
+python3 diskover.py -i diskover-<indexname> <top path>
 ```
