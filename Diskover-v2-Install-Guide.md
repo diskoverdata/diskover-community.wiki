@@ -264,46 +264,39 @@ Use Notepad to open the following configuration file
 
 `%APPDATA%\diskover\config.yaml`
 
-
+```
 Setup Elastic Search Host Information
 
 *** If using Elasticsearch in AWS
 
 Set AWS to True (remove the # comment indicator)
-
-`aws: True`
+aws: True
 
 Setup AWS Elasticsearch url (remove the # comment indicator)
-
-`host: <es host endpoint>`
+host: <es host endpoint>
 
 Setup port to use AWS Port 443
-
-`port: 443`
+port: 443
 
 Configure Username
-
-`user: myusername`
+user: myusername
 
 Configure Password
-
-`password: changeme`
-
+password: changeme
+***
 
 *** If using on-prem Elasticsearch instance
 
 Set host information
-
-`host: <es host ip>`
+host: <es host ip>
 
 Set Elasticsearch port
-
-`port: 9200`
-
+port: 9200
+***
 
 Set replacepaths to True
-`replace: True`
-
+replace: True
+```
 
 6. Generate an index / scan
 Open a command prompt (run as administrator)
