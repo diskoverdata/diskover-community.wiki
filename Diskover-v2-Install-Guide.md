@@ -260,37 +260,30 @@ copy "C:\Program Files\diskover\configs\diskover-dupes-finder\config.yaml" %APPD
 
 5. Setup diskover configuration file
 
-Use Notepad to open the following configuration file
+* Use Notepad to open the following configuration file
 `%APPDATA%\diskover\config.yaml`
 
-Setup Elastic Search Host Information
-
+* Setup Elastic Search Host Information
 *** If using Elasticsearch in AWS
 Set AWS to True (remove the # comment indicator)
 `aws: True`
-
-Setup AWS Elasticsearch url (remove the # comment indicator)
+* Setup AWS Elasticsearch url (remove the # comment indicator)
 `host: <es host endpoint>`
-
-Setup port to use AWS Port 443
+* Setup port to use AWS Port 443
 `port: 443`
-
-Configure Username
+* Configure Username
 `user: myusername`
-
-Configure Password
+* Configure Password
 `password: changeme`
-***
 
 *** If using on-prem Elasticsearch instance
-Set host information
+* Set host information
 `host: <es host ip>`
-
-Set Elasticsearch port information
+* Set Elasticsearch port information
 `port: 9200`
-***
 
-Set replacepaths to True
+
+* Set replacepaths to True
 `replace: True`
 
 
