@@ -34,17 +34,17 @@ yum -y install java-1.8.0-openjdk.x86_64
 yum install -y https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.9.2-x86_64.rpm
 **Set JVM configuration (mem heap size)
 vi /etc/elasticsearch/jvm.options
--Xms8g    <-set to 50% of Memory, up to 32g max
--Xmx8g    <-set to 50% of Memory, up to 32g max
+-Xms8g    ** set to 50% of Memory, up to 32g max
+-Xmx8g    ** set to 50% of Memory, up to 32g max
 **Set Firewall rules
 firewall-cmd --add-port=9200/tcp --permanent
 firewall-cmd --reload
 **Update /etc/elasticsearch/elasticsearch.yml
-network.host: ** leave commented out for localhost (default) or uncomment and set to the ip you want to bind to, using "0.0.0.0" will bind to all ips
-discovery.seed_hosts: ** leave commented out for ["127.0.0.1", "[::1]"] (default) or uncomment and set to ["<host ip>"]
-path.data: ** set to fast SSD path or other fast disk
-path.logs: ** set to fast SSD path or other fast disk
-bootstrap.memory_lock: true  *** uncomment
+network.host:   ** leave commented out for localhost (default) or uncomment and set to the ip you want to bind to, using "0.0.0.0" will bind to all ips
+discovery.seed_hosts:   ** leave commented out for ["127.0.0.1", "[::1]"] (default) or uncomment and set to ["<host ip>"]
+path.data:   ** set to fast SSD path or other fast disk
+path.logs:   ** set to fast SSD path or other fast disk
+bootstrap.memory_lock: true    *** uncomment
 **Update elasticsearch systemd service settings
 mkdir /etc/systemd/system/elasticsearch.service.d
 vi /etc/systemd/system/elasticsearch.service.d/elasticsearch.conf
@@ -205,7 +205,7 @@ firewall-cmd --reload
 http://<host_ip>:8000/
 
 * default login is username: diskover and password: darkdata
-* default admin login is username: admin and password: darkdata (>= v2.0-a1-build12)
+* default admin login is username: admin and password: darkdata
 * usernames/passwords can be set in web config file Constants.php
 ```
 
