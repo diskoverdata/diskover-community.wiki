@@ -233,7 +233,7 @@ $ cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php
 
 ## Running Windows 10 Scanner
 
-1. Extract diskover tar.gz or zip file from ftp server to temp folder
+1. Extract diskover zip file from ftp server to temp folder
 
 2. Open a command prompt and copy diskover folder to program files
 ```cmd
