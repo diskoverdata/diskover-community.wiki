@@ -272,7 +272,7 @@ Setup Elastic Search Host Information
 Set AWS to True (remove the # comment indicator)
 aws: True
 
-Setup AWS Elasticsearch url (remove the # comment indicator)
+Setup AWS Elasticsearch url (remove the # comment indicator, and https://)
 host: <es host endpoint>
 
 Setup port to use AWS Port 443
