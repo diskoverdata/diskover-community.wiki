@@ -34,8 +34,8 @@ yum -y install java-1.8.0-openjdk.x86_64
 yum install -y https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.9.2-x86_64.rpm
 **Set JVM configuration (mem heap size)
 vi /etc/elasticsearch/jvm.options
--Xms8g <-set to 50% of Memory, up to 32g max
--Xmx8g <-set to 50% of Memory, up to 32g max
+-Xms8g    <-set to 50% of Memory, up to 32g max
+-Xmx8g    <-set to 50% of Memory, up to 32g max
 **Set Firewall rules
 firewall-cmd --add-port=9200/tcp --permanent
 firewall-cmd --reload
