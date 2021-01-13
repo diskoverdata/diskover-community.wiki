@@ -30,3 +30,15 @@ Config settings:
 * file _extensions_ you want to hash
 * _minsize_ and _maxsize_ of files to hash
 * additional ES query _otherquery_ when searching in index for what files to hash
+
+## Auto-tagging an existing index
+
+Check that you have the config file in _~/.config/diskover-autotag/config.yaml_, if not, copy from default config folder in _configs/diskover-autotag/config.yaml_.
+
+```sh
+python3 diskover-autotag.py diskover-<indexname>
+```
+
+* Auto-tagging rules can be found in the diskover-autotag config file for tagging files and directories
+* Auto-tagging can also be done during crawl by enabling autotag in diskover config and setting rules in the diskover config file
+* You can also manually tag in diskover-web or by using diskover-web api
