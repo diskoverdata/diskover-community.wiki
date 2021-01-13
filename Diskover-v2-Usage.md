@@ -2,14 +2,18 @@
 
 ## Building indices
 
-`python3 diskover.py -i diskover-<indexname> <tree_dir>`
+```sh
+python3 diskover.py -i diskover-<indexname> <tree_dir>
+```
 
 * Multiple directory trees (tree_dir) can be set to index multiple top paths into single index.
 * Index name requires diskover- prefix. Recommended index name diskover-<mountname>-<datetime>.
 
 ## Add additional directory tree to existing index
 
-`python3 diskover.py -i diskover-<indexname> <tree_dir> -a`
+```sh
+python3 diskover.py -i diskover-<indexname> <tree_dir> -a
+```
 
 ## Find duplicate files (dupes) in existing index
 
