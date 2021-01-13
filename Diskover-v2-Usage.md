@@ -12,7 +12,7 @@ python3 diskover.py -i diskover-<indexname> <tree_dir>
 ## Add additional directory tree to existing index
 
 ```sh
-python3 diskover.py -i diskover-<indexname> <tree_dir> -a
+python3 diskover.py -i diskover-<indexname> -a <tree_dir>
 ```
 
 ## Find duplicate files (dupes) in existing index
