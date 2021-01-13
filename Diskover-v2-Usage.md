@@ -17,6 +17,6 @@ python3 diskover.py -i diskover-<indexname> -a <tree_dir>
 
 ## Find duplicate files (dupes) in existing index
 
-Check that you have the config file in ~/.config/diskover-dupes-finder/config.yaml, if not, copy from default config folder in configs/diskover-dupes-finder/config.yaml.
+Check that you have the config file in _~/.config/diskover-dupes-finder/config.yaml_, if not, copy from default config folder in _configs/diskover-dupes-finder/config.yaml_.
 
 `python3 diskover-dupes-finder.py diskover-<indexname>`
