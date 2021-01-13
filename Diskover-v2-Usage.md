@@ -23,7 +23,7 @@ Check that you have the config file in _~/.config/diskover-dupes-finder/config.y
 python3 diskover-dupes-finder.py diskover-<indexname>
 ```
 
-Calculating file hash checksums is an expensive cpu/disk operation so you may want to control what files in the index you want to hash. There are various config options for limiting what gets hashed and marked as a dupe in the index. The ES index fields for file type that get updated are _hash_ and _is_dupe_.
+Calculating file hash checksums is an expensive cpu/disk operation so you may want to control what files in the index you want to hash. There are various config options for limiting what gets hashed and marked as a dupe in the index (_is_dupe_ set to True). The ES index fields for file type that get updated are _hash_ and _is_dupe_.
 
 Config settings:
 * hash _mode_ either xxhash or md5
