@@ -42,3 +42,4 @@ python3 diskover-autotag.py diskover-<indexname>
 * Auto-tagging rules can be found in the diskover-autotag config file for tagging files and directories
 * Auto-tagging can also be done during crawl by enabling autotag in diskover config and setting rules in the diskover config file
 * You can also manually tag in diskover-web or by using diskover-web api
+* All tags are stored in the _tags_ field in the index
