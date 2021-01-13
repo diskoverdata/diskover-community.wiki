@@ -1,5 +1,3 @@
-# Diskover v2 Usage
-
 ## Building indices
 
 ```sh
