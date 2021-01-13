@@ -22,3 +22,9 @@ Check that you have the config file in _~/.config/diskover-dupes-finder/config.y
 ```sh
 python3 diskover-dupes-finder.py diskover-<indexname>
 ```
+
+Config settings:
+* hash _mode_ either xxhash or md5
+* file _extensions_ you want to hash
+* _minsize_ and _maxsize_ of files to hash
+* additional ES query _otherquery_ when searching in index for what files to hash
