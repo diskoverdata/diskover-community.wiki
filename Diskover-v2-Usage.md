@@ -15,7 +15,7 @@ To run a crawl in the background and redirect all output to a log file:
 nohup python3 diskover.py ... > /var/log/<logname>.log 2>&1 &
 ```
 
-* Logging setting including logging to a file instead of screen is adjustable in diskover config.
+* Log settings including logging to a file instead of screen is adjustable in diskover config.
 
 ## Add additional directory tree to existing index
 
