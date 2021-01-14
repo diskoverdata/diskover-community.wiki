@@ -2,9 +2,11 @@
 
 diskover config file is located at:
 
-* Linux: ~/.config/diskover/config.yaml
-* macOS: ~/Application Support/diskover/config.yaml
-* Windows: %APPDATA%\diskover\config.yaml
+* Linux: `~/.config/diskover/config.yaml`
+* macOS: `~/Application Support/diskover/config.yaml`
+* Windows: `%APPDATA%\diskover\config.yaml`
+
+Default configs are located in `diskover/configs/`
 
 ## Building indices
 
