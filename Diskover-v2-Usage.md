@@ -19,7 +19,7 @@ python3 diskover.py -i diskover-<indexname> <tree_dir>
 * Multiple directory trees (tree_dir) can be set to index multiple top paths into single index.
 * Index name requires diskover- prefix. Recommended index name `diskover-<mountname>-<datetime>`.
 
-To run a crawl in the background and redirect all output to a log file:
+On Linux or macOS, to run a crawl in the background and redirect all output to a log file:
 
 ```sh
 nohup python3 diskover.py ... > /var/log/<logname>.log 2>&1 &
