@@ -1,4 +1,4 @@
-## Config file
+## Config files
 
 diskover config file is located at:
 
