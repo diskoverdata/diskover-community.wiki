@@ -1,8 +1,13 @@
 ## Building indices
 
+Run a crawl in foreground printing all log output to screen:
+
 ```sh
 python3 diskover.py -i diskover-<indexname> <tree_dir>
 ```
+
+* Multiple directory trees (tree_dir) can be set to index multiple top paths into single index.
+* Index name requires diskover- prefix. Recommended index name `diskover-<mountname>-<datetime>`.
 
 To run a crawl in the background and redirect all output to a log file:
 
@@ -10,8 +15,7 @@ To run a crawl in the background and redirect all output to a log file:
 nohup python3 diskover.py ... > /var/log/<logname>.log 2>&1 &
 ```
 
-* Multiple directory trees (tree_dir) can be set to index multiple top paths into single index.
-* Index name requires diskover- prefix. Recommended index name `diskover-<mountname>-<datetime>`.
+* Logging setting including logging to a file instead of screen is adjustable in diskover config.
 
 ## Add additional directory tree to existing index
 
