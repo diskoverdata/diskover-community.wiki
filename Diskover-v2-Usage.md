@@ -1,3 +1,11 @@
+## Config file
+
+diskover config file is located at:
+
+* Linux: ~/.config/diskover/config.yaml
+* macOS: ~/Application Support/diskover/config.yaml
+* Windows: %APPDATA%\diskover\config.yaml
+
 ## Building indices
 
 Run a crawl in foreground printing all log output to screen:
