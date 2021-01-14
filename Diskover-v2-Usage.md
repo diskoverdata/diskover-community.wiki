@@ -1,12 +1,12 @@
 ## Config files
 
-diskover config file is located at:
+diskover config file is located in:
 
 * Linux: `~/.config/diskover/config.yaml`
 * macOS: `~/Application Support/diskover/config.yaml`
 * Windows: `%APPDATA%\diskover\config.yaml`
 
-Default configs are located in `diskover/configs/`
+Default configs are located in `configs/`. There are separate configs for diskover crawler, autotag, dupes-finder, etc.
 
 ## Building indices
 
