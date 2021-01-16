@@ -43,6 +43,8 @@ To use the default hashing mode (xxhash), you will first need to install xxhash 
 pip3 install xxhash
 ```
 
+Run dupes finder:
+
 ```sh
 python3 diskover-dupes-finder.py diskover-<indexname>
 ```
