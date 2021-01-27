@@ -96,6 +96,8 @@ python3 diskover-tagcopier.py diskover-<source_indexname> diskover-<dest_indexna
 
 You can add extra meta data, for example unix permissions, to an index during crawl time by adding a plugin to Diskover crawler. Plugins are stored in _plugins/_ folder in the root directory of diskover. There are a few examples in the plugins folder to get you started.
 
+For example, using a unix permissions plugin could allow you to see all open permissions for files and directories (rwx). Some other examples are database lookups to apply extra tags, content indexing and if keyword found tag file, copy or backup file if matches certain criteria, etc. This is all done during crawl time.
+
 To create a plugin:
 
 * make a directory in plugins with the name of the plugin, example `myplugin`
