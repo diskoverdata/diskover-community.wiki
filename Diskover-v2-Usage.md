@@ -100,7 +100,7 @@ To create a plugin:
 
 * make a directory in plugins with the name of the plugin, example `myplugin`
 * create a file in the `myplugin` directory named `__init__.py`
-* copy the code from one of the example plugins and edit to create the plugin. There are only 4 required function names but they can be edited however you want.
+* copy the code from one of the example plugins and edit to create the plugin. There are only 4 required function names but they can be edited however you want as long as the return value type is the same.
 
 To enable or disable plugins, edit the diskover config file diskover > plugins section.
 
