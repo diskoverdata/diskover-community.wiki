@@ -69,3 +69,11 @@ python3 diskover-autotag.py diskover-<indexname>
 * Auto-tagging can also be done during crawl by enabling autotag in diskover config and setting rules in the diskover config file
 * You can also manually tag in diskover-web or by using diskover-web api
 * All tags are stored in the _tags_ field in the index, there is no limit to the number of tags
+
+## Copy tags from one index to another
+
+Check that you have the config file in _~/.config/diskover-tagcopier/config.yaml_, if not, copy from default config folder in _configs/diskover-tagcopier/config.yaml_.
+
+```sh
+python3 diskover-tagcopier.py diskover-<source_indexname> diskover-<dest_indexname>
+```
