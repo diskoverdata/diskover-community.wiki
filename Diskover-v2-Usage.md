@@ -16,6 +16,12 @@ Run a crawl in foreground printing all log output to screen:
 python3 diskover.py -i diskover-<indexname> <tree_dir>
 ```
 
+See all cli options:
+
+```sh
+python3 diskover.py -h
+```
+
 * Multiple directory trees (tree_dir) can be set to index multiple top paths into single index.
 * Index name requires diskover- prefix. Recommended index name `diskover-<mountname>-<datetime>`.
 
