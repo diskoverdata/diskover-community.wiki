@@ -33,7 +33,7 @@ nohup python3 diskover.py ... > /var/log/<logname>.log 2>&1 &
 python3 diskover.py -i diskover-<indexname> -a <tree_dir>
 ```
 
-## Find duplicate files (dupes) in existing index
+## Find duplicate files (dupes) in existing index (currently not supported in Windows)
 
 Check that you have the config file in _~/.config/diskover-dupes-finder/config.yaml_, if not, copy from default config folder in _configs/diskover-dupes-finder/config.yaml_.
 
@@ -48,6 +48,14 @@ Run dupes finder for a completed index:
 ```sh
 python3 diskover-dupes-finder.py diskover-<indexname>
 ```
+
+See all cli options:
+
+```sh
+python3 diskover-dupes-finder.py -h
+```
+
+For example, using an existing index with -U can save time by looking up hashes in an existing index.
 
 Calculating file hash checksums is an expensive cpu/disk operation so you may want to control what files in the index you want to hash. There are various config options for limiting what gets hashed and marked as a dupe in the index (_is_dupe_ set to True). The ES index fields for file type that get updated are _hash_ and _is_dupe_.
 
