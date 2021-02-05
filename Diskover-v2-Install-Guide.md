@@ -4,6 +4,8 @@ If you are looking for documentation on how to use Diskover v2, see the [v2 user
 
 To update v2 to latest version, see [v2 update guide](#updating-diskover-v2-to-latest-version).
 
+To set up Windows indexer, see [Windows guide](#running-windows-10-scanner).
+
 If you are using v1, visit the [v1 install guide](https://github.com/shirosaidev/diskover/wiki/Installation-Guide).
 
 
