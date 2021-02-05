@@ -11,7 +11,7 @@ If you are using v1, visit the [v1 install guide](https://github.com/shirosaidev
 
 * Python 3.5+
 * Elasticsearch 7.x
-* PHP 7 + PHP-FPM
+* PHP 7.x + PHP-FPM
 * Nginx
 
 ### Other notes
