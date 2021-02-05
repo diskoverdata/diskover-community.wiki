@@ -18,6 +18,7 @@ If you are using v1, visit the [v1 install guide](https://github.com/shirosaidev
 
 * Disabling SELinux and using software firewall are optional and not required to run diskover.
 * Internet access is required during install to download packages with yum.
+* Apache could be used instead of Nginx but set up is not covered in this guide.
 
 ## Installation How-to - diskover
 
