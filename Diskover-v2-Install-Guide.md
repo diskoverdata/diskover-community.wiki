@@ -2,7 +2,7 @@ Below is an install guide for diskover v2 and diskover-web v2. It is written for
 
 If you are looking for documentation on how to use Diskover v2, see the [v2 user guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage).
 
-To update to v2 to latest version, see [v2 update guide](#updating-diskover-v2-to-latest-version).
+To update v2 to latest version, see [v2 update guide](#updating-diskover-v2-to-latest-version).
 
 If you are using v1, visit the [v1 install guide](https://github.com/shirosaidev/diskover/wiki/Installation-Guide).
 
