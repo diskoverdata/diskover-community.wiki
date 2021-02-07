@@ -95,9 +95,9 @@ cd /opt/diskover
 ** Install required python dependencies
 pip3 install -r requirements.txt
 ** Copy config and edit
-mkdir ~/.config/diskover
-mkdir ~/.config/diskover-autotag
-mkdir ~/.config/diskover-dupes-finder
+mkdir -p ~/.config/diskover
+mkdir -p ~/.config/diskover-autotag
+mkdir -p ~/.config/diskover-dupes-finder
 cp configs/diskover/config.yaml ~/.config/diskover/
 cp configs/diskover-autotag/config.yaml ~/.config/diskover-autotag/
 cp configs/diskover-dupes-finder/config.yaml ~/.config/diskover-dupes-finder/
