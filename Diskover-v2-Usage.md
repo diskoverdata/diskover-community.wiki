@@ -23,8 +23,9 @@ python3 diskover.py -h
 ```
 
 * Multiple directory trees (tree_dir) can be set to index multiple top paths into single index.
-* UNC paths are not currently supported in Windows, use [net use](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/gg651155(v=ws.11)) to map a drive letter to crawl.
+* UNC paths and drive maps are supported in Windows.
 * Index name requires diskover- prefix. Recommended index name `diskover-<mountname>-<datetime>`.
+* Index name is optional, indices will default be named `diskover-<treedir>-<datetime>`.
 
 On Linux or macOS, to run a crawl in the background and redirect all output to a log file:
 
