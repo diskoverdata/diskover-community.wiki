@@ -41,7 +41,7 @@ nohup python3 diskover.py ... > /var/log/<logname>.log 2>&1 &
 python3 diskover.py -i diskover-<indexname> -a <tree_dir>
 ```
 
-## Find duplicate files (dupes) in existing index (currently not supported in Windows)
+## Find duplicate files (dupes) in existing index
 
 Check that you have the config file in _~/.config/diskover-dupes-finder/config.yaml_, if not, copy from default config folder in _configs/diskover-dupes-finder/config.yaml_.
 
@@ -72,6 +72,7 @@ Config settings:
 * file _extensions_ you want to hash
 * _minsize_ and _maxsize_ of files to hash
 * additional ES query _otherquery_ when searching in index for what files to hash
+* _replacepaths_ for translating paths from source (index path) to dest path, example on Windows translating /z_drive/ to Z:\
 
 ## Auto-tagging an existing index
 
