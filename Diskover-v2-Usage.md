@@ -57,6 +57,12 @@ Run dupes finder for a completed index:
 python3 diskover-dupes-finder.py diskover-<indexname>
 ```
 
+Run dupes finder for multiple completed indices:
+
+```sh
+python3 diskover-dupes-finder.py diskover-<indexname1> diskover-<indexname2>
+```
+
 See all cli options:
 
 ```sh
