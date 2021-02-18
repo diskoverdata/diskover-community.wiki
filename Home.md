@@ -1,5 +1,5 @@
 Welcome to the diskover wiki!
 
-Need help with diskover-web? Go to the [diskover-web wiki](https://github.com/shirosaidev/diskover-web/wiki/).
+Most of the info in this wiki is currently for v1 of diskover. It will be removed and updated for v2 in q1 when v2 is released.
 
 ![diskover](https://github.com/shirosaidev/diskover/raw/master/docs/diskover.png?raw=True)
