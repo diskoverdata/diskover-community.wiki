@@ -4,7 +4,7 @@
 
 Most of the info in this wiki is currently for v1 of diskover. It will be removed and updated for v2 in Q1 2021 when diskover v2 is released.
 
-## diskover v2 wiki links
+## diskover v2 beta wiki links
 
 * [v2 install guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Install-Guide)
 * [v2 user guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage)
