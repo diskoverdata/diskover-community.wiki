@@ -8,3 +8,4 @@ Most of the info in this wiki is currently for v1 of diskover. It will be remove
 
 * [v2 install guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Install-Guide)
 * [v2 user guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage)
+* [v2 update guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Install-Guide#updating-diskover-v2-to-latest-version)
