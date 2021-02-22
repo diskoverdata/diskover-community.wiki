@@ -81,7 +81,7 @@ Config settings:
 * _replacepaths_ for translating paths from source (index path) to dest path, example on Windows translating /z_drive/ to Z:\
 
 Log warnings:
-“urllib3.connectionpool - WARNING - Connection pool is full, discarding connection: localhost"
+* “urllib3.connectionpool - WARNING - Connection pool is full, discarding connection: localhost"
 
 If you are seeing this ES warning, there are two things you can try. In your diskover config lower the _maxthreads_ to be something like 16 or 20 and/or set your _maxsize_ setting to be higher for ES connections to 40 or more.
 
