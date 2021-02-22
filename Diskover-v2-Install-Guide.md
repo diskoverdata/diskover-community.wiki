@@ -94,7 +94,7 @@ cp -a diskover /opt/
 cd /opt/diskover
 ** Install required python dependencies
 pip3 install -r requirements.txt
-** Copy config and edit
+** Copy default/sample configs
 mkdir -p ~/.config/diskover
 mkdir -p ~/.config/diskover-autotag
 mkdir -p ~/.config/diskover-dupes-finder
