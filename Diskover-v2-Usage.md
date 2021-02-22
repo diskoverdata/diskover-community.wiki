@@ -1,5 +1,5 @@
-[Config files](#Config files)
-Building indices
+[Config files](#config-files)
+[Building indices](#building-indices)
 Add additional directory tree to existing index
 Find duplicate files (dupes) in existing index
 Auto-tagging an existing index
