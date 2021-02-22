@@ -80,12 +80,6 @@ Config settings:
 * additional ES query _otherquery_ when searching in index for what files to hash
 * _replacepaths_ for translating paths from source (index path) to dest path, example on Windows translating /z_drive/ to Z:\
 
-Log warnings:
-* urllib3.connectionpool - WARNING - Connection pool is full, discarding connection: localhost
-
-If you are seeing this ES warning, there are two things you can try. In your diskover config lower the _maxthreads_ to be something like 16 or 20 and/or set your _maxsize_ setting to be higher for ES connections to 40 or more.
-
-
 ## Auto-tagging an existing index
 
 Check that you have the config file in _~/.config/diskover-autotag/config.yaml_, if not, copy from default config folder in _configs/diskover-autotag/config.yaml_.
@@ -126,3 +120,8 @@ To list all plugins that will be used during crawl:
 ```sh
 python3 diskover.py -l
 ```
+
+## Log Warnings
+* urllib3.connectionpool - WARNING - Connection pool is full, discarding connection: localhost
+
+If you are seeing this ES warning, there are two things you can try. In your diskover config lower the _maxthreads_ to be something like 16 or 20 and/or set your _maxsize_ setting to be higher for ES connections to 40 or more.
