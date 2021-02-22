@@ -261,8 +261,7 @@ open a command prompt (run as administrator)
 
 ```cmd
 cd "C:\Program Files\diskover\configs"
-for /F %i in ('dir /b *') do mkdir %APPDATA%\%i
-for /F %i in ('dir /b *') do copy %i\config.yaml %APPDATA%\%i\
+for /F %i in ('dir /b') do (mkdir %APPDATA%\%i & copy %i\config.yaml %APPDATA%\%i\)
 ```
 
 6. Setup diskover configuration file
