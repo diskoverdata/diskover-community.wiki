@@ -248,16 +248,15 @@ open a command prompt (run as administrator)
 pip3 install -r requirements-win.txt
 *** If indexing to AWS Elasticsearch run
 pip3 install -r requirements-aws.txt
-***
-mkdir %APPDATA%\diskover\
-mkdir %APPDATA%\diskover-autotag\
-mkdir %APPDATA%\diskover-dupes-finder\
-copy "C:\Program Files\diskover\configs\diskover\config.yaml" %APPDATA%\diskover\
-copy "C:\Program Files\diskover\configs\diskover-autotag\config.yaml" %APPDATA%\diskover-autotag\
-copy "C:\Program Files\diskover\configs\diskover-dupes-finder\config.yaml" %APPDATA%\diskover-dupes-finder\
 ```
 
-5. Setup diskover configuration file
+5. Copy default/sample configs
+```cmd
+for /F %i in ('dir /b "C:\Program Files\diskover\configs\*"') do mkdir %APPDATA%\%i
+for /F %i in ('dir /b "C:\Program Files\diskover\configs\*"') do copy "%i\config.yaml" %APPDATA%\%i\
+```
+
+6. Setup diskover configuration file
 
 Use Notepad to open the following configuration file
 
@@ -297,8 +296,8 @@ Set replacepaths to True
 replace: True
 ```
 
-6. Generate an index / scan
-Open a command prompt (run as administrator)
+7. Generate an index / scan
+Open a command prompt, running as Administrator is optional if you need elevated privileges to scan/index all the files.
 ```cmd
 python3 diskover.py -i diskover-<indexname> <top path>
 ```
