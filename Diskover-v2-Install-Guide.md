@@ -101,6 +101,10 @@ mkdir -p ~/.config/diskover-dupes-finder
 cp configs/diskover/config.yaml ~/.config/diskover/
 cp configs/diskover-autotag/config.yaml ~/.config/diskover-autotag/
 cp configs/diskover-dupes-finder/config.yaml ~/.config/diskover-dupes-finder/
+cp configs/diskover-tagcopier/config.yaml ~/.config/diskover-tagcopier/
+...
+** check configs/ for any other directories and copy those as well
+** edit diskover config file
 vi ~/.config/diskover/config.yaml
 ** set databases > elasticsearch > host to your elasticsearch hostname/ip
 ```
