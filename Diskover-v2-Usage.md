@@ -1,3 +1,13 @@
+[Config files](#Config files)
+Building indices
+Add additional directory tree to existing index
+Find duplicate files (dupes) in existing index
+Auto-tagging an existing index
+Copy tags from one index to another
+Add extra meta data using crawl Plugins
+Log Warnings
+
+
 ## Config files
 
 diskover config file is located in:
