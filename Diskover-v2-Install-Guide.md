@@ -95,16 +95,7 @@ cd /opt/diskover
 ** Install required python dependencies
 pip3 install -r requirements.txt
 ** Copy default/sample configs
-mkdir -p ~/.config/diskover
-mkdir -p ~/.config/diskover-autotag
-mkdir -p ~/.config/diskover-dupes-finder
-mkdir -p ~/.config/diskover-tagcopier
-cp configs/diskover/config.yaml ~/.config/diskover/
-cp configs/diskover-autotag/config.yaml ~/.config/diskover-autotag/
-cp configs/diskover-dupes-finder/config.yaml ~/.config/diskover-dupes-finder/
-cp configs/diskover-tagcopier/config.yaml ~/.config/diskover-tagcopier/
-...
-** check configs/ for any other directories and copy those as well (repeat mkdir/cp steps above)
+for d in configs/*; do d=`basename $d` && mkdir -p ~/.config/$d && cp configs/$d/config.yaml ~/.config/$d/; done 
 ** edit diskover config file
 vi ~/.config/diskover/config.yaml
 ** set databases > elasticsearch > host to your elasticsearch hostname/ip
