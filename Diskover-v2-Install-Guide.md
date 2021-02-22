@@ -245,12 +245,14 @@ Get python 3.5+ from https://www.python.org/downloads/ or Windows Store and inst
 4. Install Python Modules
 open a command prompt (run as administrator)
 ```cmd
+cd "C:\Program Files\diskover"
 pip3 install -r requirements-win.txt
 *** If indexing to AWS Elasticsearch run
 pip3 install -r requirements-aws.txt
 ```
 
 5. Copy default/sample configs
+open a command prompt (run as administrator)
 ```cmd
 for /F %i in ('dir /b "C:\Program Files\diskover\configs\*"') do mkdir %APPDATA%\%i
 for /F %i in ('dir /b "C:\Program Files\diskover\configs\*"') do copy "%i\config.yaml" %APPDATA%\%i\
