@@ -235,15 +235,19 @@ $ cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php
 1. Extract diskover zip file from ftp server to temp folder
 
 2. Open a command prompt and copy diskover folder to program files
+
 ```cmd
 Xcopy C:\tmp\diskover "C:\Program Files\" /E /H /C /I
 ```
+
 3. Install Python
 
 Get python 3.5+ from https://www.python.org/downloads/ or Windows Store and install
 
 4. Install Python Modules
+
 open a command prompt (run as administrator)
+
 ```cmd
 cd "C:\Program Files\diskover"
 pip3 install -r requirements-win.txt
@@ -252,7 +256,9 @@ pip3 install -r requirements-aws.txt
 ```
 
 5. Copy default/sample configs
+
 open a command prompt (run as administrator)
+
 ```cmd
 for /F %i in ('dir /b "C:\Program Files\diskover\configs\*"') do mkdir %APPDATA%\%i
 for /F %i in ('dir /b "C:\Program Files\diskover\configs\*"') do copy "%i\config.yaml" %APPDATA%\%i\
@@ -299,7 +305,9 @@ replace: True
 ```
 
 7. Generate an index / scan
+
 Open a command prompt, running as Administrator is optional if you need elevated privileges to scan/index all the files.
+
 ```cmd
 python3 diskover.py -i diskover-<indexname> <top path>
 ```
