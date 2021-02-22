@@ -1,7 +1,5 @@
 [Config files](#config-files)
-
 [Building indices](#building-indices)
-
 [Add additional directory tree to existing index](#add-additional-directory-tree-to-existing-index)
 
 [Find duplicate files (dupes) in existing index](#find-duplicate-files-dupes-in-existing-index)
