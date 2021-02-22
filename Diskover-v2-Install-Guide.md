@@ -260,8 +260,9 @@ pip3 install -r requirements-aws.txt
 open a command prompt (run as administrator)
 
 ```cmd
-for /F %i in ('dir /b "C:\Program Files\diskover\configs\*"') do mkdir %APPDATA%\%i
-for /F %i in ('dir /b "C:\Program Files\diskover\configs\*"') do copy "%i\config.yaml" %APPDATA%\%i\
+cd "C:\Program Files\diskover\configs"
+for /F %i in ('dir /b *') do mkdir %APPDATA%\%i
+for /F %i in ('dir /b *') do copy %i\config.yaml %APPDATA%\%i\
 ```
 
 6. Setup diskover configuration file
