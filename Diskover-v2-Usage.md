@@ -24,7 +24,7 @@ To override the default config, set an environment var, example for diskover:
 export DISKOVERDIR=/path/altconfig/config.yaml
 ```
 
-Set the env var name to _AppName_ in config + DIR, example to set an alt config file for diskover-dupes-finder:
+Set the env var name to uppercase _appName_ in config + DIR, example to set an alt config file for diskover-dupes-finder:
 
 ```sh
 export DISKOVER-DUPES-FINDERDIR=/path/altconfig/config.yaml
