@@ -18,6 +18,18 @@ diskover config file is located in:
 
 Default configs are located in `configs/`. There are separate configs for diskover crawler, autotag, dupes-finder, etc.
 
+To override the default config, set an environment var, example for diskover:
+
+```sh
+export DISKOVERDIR=/path/altconfig/config.yaml
+```
+
+Set the env var name to _AppName_ in config + DIR, example to set an alt config file for diskover-dupes-finder:
+
+```sh
+export DISKOVER-DUPES-FINDERDIR=/path/altconfig/config.yaml
+```
+
 ## Building indices
 
 Run a crawl in foreground printing all log output to screen:
