@@ -6,7 +6,7 @@
 * [Copy tags from one index to another](#copy-tags-from-one-index-to-another)
 * [Add extra meta data using crawl Plugins](#add-extra-meta-data-using-crawl-plugins)
 * [Log Warnings](#log-warnings)
-* [Index life cycle management](#index-life-cycle-management)
+* [Index Lifecycle Management](#index-lifecycle-management)
 
 
 ## Config files
@@ -149,7 +149,9 @@ python3 diskover.py -l
 
 If you are seeing this ES warning, there are two things you can try. In your diskover config lower the _maxthreads_ to be something like 16 or 20 and/or set your _maxsize_ setting to be higher for ES connections to 40 or more.
 
-## Index Life Cycle Management
+## Index Lifecycle Management
+
+More information about [Index Lifecycle Management](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-lifecycle-management.html) can be found on elastic.co.
 
 Example:
 * Your elasticsearch server is accessible at http://elasticsearch:9200
