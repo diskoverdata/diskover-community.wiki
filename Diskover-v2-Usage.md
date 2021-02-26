@@ -217,10 +217,10 @@ curl -X PUT "http://elasticsearch:9200/_template/logging_policy_template?pretty"
 
 DIRS=$(ls -d /storage/*)
 
-# TODAY is today's date. Shouldn't be changed.
+# TODAY is today's date.
 TODAY=$(date +%d-%m)
  
-# YDAY is yesterday's date. Used for dedup operations
+# YDAY is yesterday's date. Used for find dupes operations.
 YDAY=$(date -d 'yesterday' +%d-%m)
 
 # INDEX is the name you want to give your indices. Prefix diskover- is required. TODAY will be added 
