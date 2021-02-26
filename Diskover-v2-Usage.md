@@ -220,7 +220,7 @@ DIRS=$(ls -d /storage/*)
 # TODAY is today's date.
 TODAY=$(date +%d-%m)
  
-# YDAY is yesterday's date. Used for find dupes operations.
+# YDAY is yesterday's date. Used by find dupes command.
 YDAY=$(date -d 'yesterday' +%d-%m)
 
 # INDEX is the name you want to give your indices. Prefix diskover- is required. TODAY will be added 
@@ -232,6 +232,6 @@ INDEX=diskover-storage
 # Build Index
 python3 /opt/diskover/diskover.py -i $INDEX-$TODAY $DIRS
 
-### Deduplication Analysis
+### Find Dupes
 python3 /opt/diskover/diskover-dupes-finder.py $INDEX-$TODAY -U $INDEX-$YDAY -a
 ```
