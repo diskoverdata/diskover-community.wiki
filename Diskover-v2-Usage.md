@@ -212,7 +212,9 @@ curl -X PUT "http://elasticsearch:9200/_template/logging_policy_template?pretty"
  
 # TOPDIRS is the directory level ABOVE the top level paths that are set to be indexed. For example:
 # If you have a directory structure with /storage/path1 and /storage/path2, set TOPDIRS to /storage/*
-# in order to create a single index with both path1 and path2 as separate top level directories inside of it.
+# in order to create a single index with both path1 and path2 as separate top level directories 
+# inside of it.
+
 DIRS=$(ls -d /storage/*)
 
 # TODAY is today's date. Shouldn't be changed.
