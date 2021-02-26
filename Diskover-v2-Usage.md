@@ -6,6 +6,7 @@
 * [Copy tags from one index to another](#copy-tags-from-one-index-to-another)
 * [Add extra meta data using crawl Plugins](#add-extra-meta-data-using-crawl-plugins)
 * [Log Warnings](#log-warnings)
+* [Index life cycle management](#index-life-cycle-management)
 
 
 ## Config files
@@ -147,3 +148,49 @@ python3 diskover.py -l
 * urllib3.connectionpool - WARNING - Connection pool is full, discarding connection: localhost
 
 If you are seeing this ES warning, there are two things you can try. In your diskover config lower the _maxthreads_ to be something like 16 or 20 and/or set your _maxsize_ setting to be higher for ES connections to 40 or more.
+
+## Index Life Cycle Management
+
+Example:
+* Your elasticsearch server is accessible at http://elasticsearch:9200
+* You want your indices to be purged after thirty days (30d)
+* Your policy name will be created as cleanup_policy_diskover
+
+1. Create a policy that deletes indices after one month
+
+```sh
+curl -X PUT "http://elasticsearch:9200/_ilm/policy/cleanup_policy_diskover?pretty" \
+     -H 'Content-Type: application/json' \
+     -d '{
+      "policy": {                       
+        "phases": {
+          "hot": {                      
+            "actions": {}
+          },
+          "delete": {
+            "min_age": "30d",           
+            "actions": { "delete": {} }
+          }
+        }
+      }
+    }'
+```
+
+2. Apply this policy to all existing diskover indices
+
+```sh
+curl -X PUT "http://elasticsearch:9200/diskover-*/_settings?pretty" \
+     -H 'Content-Type: application/json' \
+     -d '{ "lifecycle.name": "cleanup_policy_diskover" }'
+```
+
+3. Create a template to apply this policy to new diskover indices
+
+```sh
+curl -X PUT "http://elasticsearch:9200/_template/logging_policy_template?pretty" \
+     -H 'Content-Type: application/json' \
+     -d '{
+      "index_patterns": ["diskover-*"],                 
+      "settings": { "index.lifecycle.name": "cleanup_policy_diskover" }
+    }'
+```
