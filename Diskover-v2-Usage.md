@@ -220,7 +220,7 @@ DIRS=$(ls -d /storage/*)
 # TODAY is today's date.
 TODAY=$(date +%d-%m)
  
-# YDAY is yesterday's date. Used by find dupes command.
+# YDAY is yesterday's date. Used by find dupes command. On MacOS use date -v-1d +%d-%m.
 YDAY=$(date -d 'yesterday' +%d-%m)
 
 # INDEX is the name you want to give your indices. Prefix diskover- is required. TODAY will be added 
