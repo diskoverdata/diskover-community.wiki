@@ -7,7 +7,7 @@
 * [Add extra meta data using crawl Plugins](#add-extra-meta-data-using-crawl-plugins)
 * [Log Warnings](#log-warnings)
 * [Index Lifecycle Management](#index-lifecycle-management)
-# [Indexing Shell Script](#indexing-shell-script)
+* [Indexing Shell Script](#indexing-shell-script)
 
 
 ## Config files
