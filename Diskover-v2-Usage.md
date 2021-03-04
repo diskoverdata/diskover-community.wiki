@@ -240,16 +240,18 @@ python3 /opt/diskover/diskover-dupes-finder.py $INDEX-$TODAY -U $INDEX-$YDAY -a
 
 Task panel can be used to schedule building indices or running any type of file action task such as copying files, running duplicate file finding, checking permissions on directories, etc. The task panel is a swiss-army knife for data management.
 
-To get started with the task panel, check you have the json files in diskover-web public/tasks directory.
+To get started with the task panel, check you have the json files in diskover-web _public/tasks/_ directory.
 
 ```sh
 cd /var/www/diskover-web/public/tasks
-ls -la *.json
+ls *.json
+tasklog.json	tasks.json	templates.json	workers.json
 ```
 
-You should see four .json files which are use by the Task Panel for storing task and worker info. If you only see .json.sample files, copy the sample/default files
+You should see the above .json files which are used by the Task Panel for storing task and worker related data. If you only see .json.sample files, copy the sample/default files
 
 ```sh
+cd /var/www/diskover-web/public/tasks
 for f in *.json.sample; do cp $f "${f%.*}"; done
 chmod 660 *.json
 ```
