@@ -253,6 +253,7 @@ You should see the above .json files which are used by the Task Panel for storin
 ```sh
 for f in *.json.sample; do cp $f "${f%.*}"; done
 chmod 660 *.json
+chown nginx:nginx *.json
 ```
 
 You will need to start at least one diskover worker daemon (diskoverd) to work on tasks. diskoverd can run on the diskover host or on any host. diskoverd requires access to the diskover-web rest api which is located at `http://<diskover-web-host>:<port>/api.php`.
