@@ -251,7 +251,6 @@ tasklog.json	tasks.json	templates.json	workers.json
 You should see the above .json files which are used by the Task Panel for storing task and worker related data. If you only see .json.sample files, copy the sample/default files
 
 ```sh
-cd /var/www/diskover-web/public/tasks
 for f in *.json.sample; do cp $f "${f%.*}"; done
 chmod 660 *.json
 ```
