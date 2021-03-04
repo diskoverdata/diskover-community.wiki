@@ -8,7 +8,7 @@
 * [Log Warnings](#log-warnings)
 * [Index Lifecycle Management](#index-lifecycle-management)
 * [Indexing Shell Script](#indexing-shell-script)
-
+* [diskover-web Task Panel](#diskover-web-task-panel)
 
 ## Config files
 
