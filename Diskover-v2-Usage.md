@@ -235,3 +235,35 @@ python3 /opt/diskover/diskover.py -i $INDEX-$TODAY $DIRS
 ### Find Dupes
 python3 /opt/diskover/diskover-dupes-finder.py $INDEX-$TODAY -U $INDEX-$YDAY -a
 ```
+
+## diskover-web Task Panel
+
+Task panel can be used to schedule building indices or running any type of file action task such as copying files, running duplicate file finding, checking permissions on directories, etc. The task panel is a swiss-army knife for data management.
+
+You will need to start at least one diskover worker daemon (diskoverd) to work on tasks. diskoverd can run on the diskover host or on any host. diskoverd requires access to the diskover-web rest api which is located at http://<diskover-web-hostname>:<port>/api.php/. 
+
+To get diskoverd up and running and working on tasks, you'll first need to copy the default/sample diskoverd config file from your diskover directory in configs/diskoverd/config.yaml and copy it to for example on Linux to ~/.configs/diskoverd/.
+
+```sh
+mkdir -p ~/.config/diskoverd/
+cd /opt/diskover/configs/diskoverd/
+cp config.yaml ~/.config/diskoverd/
+```
+
+After copying the config file, edit the diskoverd config in ~/.config/diskoverd/config.yaml and change the setting for api endpoint _apiurl_ to your diskover-web url. Also in the diskoverd config, set your local worker _timezone_ and email server settings if you want to receive emails after a task completes.
+
+Next step is to start diskoverd using a unique worker name (hostname + unique id)
+
+```sh
+python3 diskoverd.py
+```
+
+To see all cli options, such as setting a workername, use -h
+
+```sh
+python3 diskoverd.py -h
+```
+
+By default, diskoverd only logs output to screen, if you want to log screen output and command output to a file, edit the config and set _logToFile_ and _logDirectory_ and stop and restart diskoverd.
+
+
