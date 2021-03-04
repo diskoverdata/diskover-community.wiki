@@ -252,11 +252,15 @@ cp config.yaml ~/.config/diskoverd/
 
 After copying the config file, edit the diskoverd config in `~/.config/diskoverd/config.yaml` and change the setting for api endpoint _apiurl_ to your diskover-web url. Also in the diskoverd config, set your local worker _timezone_ and email server settings if you want to receive emails after a task completes.
 
-Next step is to start diskoverd. With no cli options, diskoverd uses a unique worker name (hostname + unique id) each time it is started.
+### diskoverd Workers
+
+To start up a diskoverd worker run the below command
 
 ```sh
 python3 diskoverd.py
 ```
+
+With no cli options, diskoverd uses a unique worker name (hostname + unique id) each time it is started.
 
 To see all cli options, such as setting a worker name, use -h
 
@@ -265,3 +269,5 @@ python3 diskoverd.py -h
 ```
 
 By default, diskoverd only logs output to screen, if you want to log screen output and command output to a file, edit the config and set _logToFile_ and _logDirectory_ and stop and restart diskoverd.
+
+After diskoverd has started, it will appear in diskover-web Tasks Panel on the workers page. From there you can see the health of the worker (online/offline) and disable the worker, etc. A worker will show as offline if it does not send a hearbeat for 10 min. diskoverd tries to send a heartbeat every 2 min to diskover-web api.
