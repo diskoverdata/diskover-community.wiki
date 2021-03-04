@@ -240,7 +240,25 @@ python3 /opt/diskover/diskover-dupes-finder.py $INDEX-$TODAY -U $INDEX-$YDAY -a
 
 Task panel can be used to schedule building indices or running any type of file action task such as copying files, running duplicate file finding, checking permissions on directories, etc. The task panel is a swiss-army knife for data management.
 
-You will need to start at least one diskover worker daemon (diskoverd) to work on tasks. diskoverd can run on the diskover host or on any host as long as it has access to diskover-web api. diskoverd requires access to the diskover-web rest api which is located at `http://<diskover-web-hostname>:<port>/api.php/`. 
+You will need to start at least one diskover worker daemon (diskoverd) to work on tasks. diskoverd can run on the diskover host or on any host. diskoverd requires access to the diskover-web rest api which is located at `http://<diskover-web-hostname>:<port>/api.php`.
+
+Check you have access to the web api for example
+
+```sh
+curl http://192.168.1.67:8001/api.php
+```
+
+If you have access, you should receive a response like
+
+```
+{
+    "status": true,
+    "message": {
+        "version": "diskover REST API v2.0-b.2",
+        "message": "endpoint not found"
+    }
+}
+```
 
 To get diskoverd up and running and working on tasks, you'll first need to copy the default/sample diskoverd config file from your diskover directory in `configs/diskoverd/config.yaml` and copy it to for example on Linux to `~/.configs/diskoverd/`.
 
