@@ -245,7 +245,7 @@ You will need to start at least one diskover worker daemon (diskoverd) to work o
 Check you have access to the web api for example
 
 ```sh
-curl http://192.168.1.67:8001/api.php
+curl http://<diskover-web-host>:<port>/api.php
 ```
 
 If you have access, you should receive a response like
