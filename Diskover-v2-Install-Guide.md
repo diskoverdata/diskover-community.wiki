@@ -164,11 +164,11 @@ cp Constants.php.sample Constants.php
 vi Constants.php (diskover-web config file)
 ** set ES_HOST to your elasticsearch hostname/ip
 cd /var/www/diskover-web/public
-** copy sample txt files
+** copy default/sample txt files
 for f in *.txt.sample; do cp $f "${f%.*}"; done
 chmod 660 *.txt
 cd /var/www/diskover-web/public/tasks/
-** copy sample json files
+** copy default/sample json files
 for f in *.json.sample; do cp $f "${f%.*}"; done
 chmod 660 *.json
 chown -R nginx:nginx /var/www/diskover-web
