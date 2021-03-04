@@ -18,7 +18,7 @@ diskover config file is located in:
 * macOS: `~/Application Support/diskover/config.yaml`
 * Windows: `%APPDATA%\diskover\config.yaml`
 
-Default configs are located in `configs/`. There are separate configs for diskover crawler, autotag, dupes-finder, etc.
+Default configs are located in `configs/`. There are separate configs for diskover crawler, autotag, dupes-finder, diskoverd, etc.
 
 To use an alternate config file, set an environment var, example in Linux for diskover:
 
