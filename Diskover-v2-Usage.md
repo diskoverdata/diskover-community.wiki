@@ -318,8 +318,17 @@ After diskoverd has started, it will appear in diskover-web Tasks Panel on the w
 
 diskover has the ability to add additional alternate scanners besides the default scandir python module. The _scanners/_ directory is the location of alternate python modules for scanning. Included in the directory is a python module _scandir_s3_ for scanning AWS S3 buckets.
 
-To use the s3 alternate scanner:
+To use the s3 alternate scanner first install the boto3 python module
 
 ```sh
-python3 diskover.py -i diskover-indexname --altscanner s3://bucketname
+pip3 install boto3
+```
+
+After you will need to set up and configure AWS credentials, etc for boto3:
+
+* https://boto3.amazonaws.com/v1/documentation/api/latest/guide/quickstart.html
+* https://boto3.amazonaws.com/v1/documentation/api/latest/guide/configuration.html
+
+```sh
+python3 diskover.py --altscanner scandir_s3 s3://bucketname
 ```
