@@ -9,6 +9,8 @@
 * [Index Lifecycle Management](#index-lifecycle-management)
 * [Indexing Shell Script](#indexing-shell-script)
 * [diskover-web Task Panel](#diskover-web-task-panel)
+* [Indexing AWS S3 buckets](#indexing-s3-buckets)
+
 
 ## Config files
 
@@ -311,3 +313,13 @@ python3 diskoverd.py -h
 By default, diskoverd only logs output to screen, if you want to log screen output and command output to a file, edit the config and set _logToFile_ and _logDirectory_ and stop and restart diskoverd.
 
 After diskoverd has started, it will appear in diskover-web Tasks Panel on the workers page. From there you can see the health of the worker (online/offline) and disable the worker, etc. A worker will show as offline if it does not send a hearbeat for 10 min. diskoverd tries to send a heartbeat every 2 min to diskover-web api.
+
+## Indexing S3 Buckets
+
+diskover has the ability to add additional alternate scanners besides the default scandir python module. The _scanners/_ directory is the location of alternate python modules for scanning. Included in the directory is a python module _scandir_s3_ for scanning AWS S3 buckets.
+
+To use the s3 alternate scanner:
+
+```sh
+python3 diskover.py -i diskover-indexname --altscanner s3://bucketname
+```
