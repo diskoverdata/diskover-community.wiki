@@ -216,6 +216,11 @@ http://<host_ip>:8000/
 * usernames/passwords can be set in web config file Constants.php
 ```
 
+5. Check for any errors in nginx log (e.g. permission issues)
+```
+tail -f /var/log/nginx/error.log
+```
+
 
 ## Updating Diskover v2 to latest version
 
