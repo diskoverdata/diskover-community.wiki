@@ -334,3 +334,5 @@ Scan and index a s3 bucket _bucketname_ using an auto index name:
 ```sh
 python3 diskover.py --altscanner scandir_s3 s3://bucketname
 ```
+
+If using a different endpoint URL that is not AWS, set env var `S3_ENDPOINT_URL`.
