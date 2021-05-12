@@ -234,8 +234,8 @@ $ cd <diskover-web_dir>/src/diskover && cp Constants.php Constants.php.bak
 
 Make a backup of your existing data files:
 ```sh
-$ cd <diskover-web_dir>/public && for i in *.txt; do cp $i $i.txt.bak; done
-$ cd <diskover-web_dir>/public/tasks && for i in *.json; do cp $i $i.json.bak; done
+$ cd <diskover-web_dir>/public && for i in *.txt; do cp $i $i.bak; done
+$ cd <diskover-web_dir>/public/tasks && for i in *.json; do cp $i $i.bak; done
 ```
 
 Run update script:
