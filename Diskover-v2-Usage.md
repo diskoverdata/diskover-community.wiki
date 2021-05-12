@@ -10,7 +10,7 @@
 * [Indexing Shell Script](#indexing-shell-script)
 * [diskover-web Task Panel](#diskover-web-task-panel)
 * [Indexing AWS S3 buckets](#indexing-s3-buckets)
-
+* [Troubleshooting](#troubleshooting)
 
 ## Config files
 
@@ -341,4 +341,20 @@ To use a different s3 endpoint url (Wasabi, etc), set `S3_ENDPOINT_URL` environm
 
 ```sh
 export S3_ENDPOINT_URL=https://<endpoint>
+```
+
+## Troubleshooting
+
+Enable debug logging in config by setting (_logLevel_) to DEBUG and enable logging to a file by setting (_logToFile_) to True.
+
+```sh
+logLevel: DEBUG
+logToFile: True
+logDirectory: /tmp/
+```
+
+Run and redirect all stdout/stderr output to a log file:
+
+```sh
+python3 diskover.py ... > /var/log/<logname>.log 2>&1
 ```
