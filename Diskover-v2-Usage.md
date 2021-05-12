@@ -337,6 +337,8 @@ python3 diskover.py --altscanner scandir_s3 s3://bucketname
 
 ### Using different endpoint URL (other than AWS) 
 
+To use a different s3 endpoint url (Wasabi, etc), set `S3_ENDPOINT_URL` environment variable before running the crawl.
+
 ```sh
 export S3_ENDPOINT_URL=https://<endpoint>
 ```
