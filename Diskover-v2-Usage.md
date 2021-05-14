@@ -9,6 +9,7 @@
 * [Index Lifecycle Management](#index-lifecycle-management)
 * [Indexing Shell Script](#indexing-shell-script)
 * [diskover-web Task Panel](#diskover-web-task-panel)
+* [Run diskoverd as a service](#run-diskoverd-as-a-service)
 * [Indexing AWS S3 buckets](#indexing-s3-buckets)
 * [Troubleshooting](#troubleshooting)
 
@@ -313,6 +314,61 @@ python3 diskoverd.py -h
 By default, diskoverd only logs output to screen, if you want to log screen output and command output to a file, edit the config and set _logToFile_ and _logDirectory_ and stop and restart diskoverd.
 
 After diskoverd has started, it will appear in diskover-web Tasks Panel on the workers page. From there you can see the health of the worker (online/offline) and disable the worker, etc. A worker will show as offline if it does not send a hearbeat for 10 min. diskoverd tries to send a heartbeat every 2 min to diskover-web api.
+
+## Run diskoverd as a service
+
+Setting up diskoverd task worker daemon as a service in CentOS 7.
+
+First, we need to enable logging to a file in diskoverd and diskover config files by setting the `logToFile` setting to `True`.
+
+Second, we need to set up the diskoverd service by creating the below serviced file.
+
+```sh
+sudo vi /etc/systemd/system/diskoverd.service
+```
+
+```sh
+[Unit]
+Description=diskoverd task worker daemon
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/diskover/
+ExecStart=/usr/bin/python3 /opt/diskover/diskoverd.py -n worker-${HOSTNAME}
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Set permissions, enable and start the diskoverd service:
+
+```sh
+sudo chmod 644 /etc/systemd/system/diskoverd.service
+sudo systemctl daemon-reload
+sudo systemctl enable diskoverd.service
+sudo systemctl start diskoverd.service
+sudo systemctl status diskoverd.service
+```
+
+Start, stop, restart, and see status of diskoverd service:
+
+```sh
+sudo systemctl stop diskoverd.service
+sudo systemctl start diskoverd.service
+sudo systemctl restart diskoverd.service
+sudo systemctl status diskoverd.service
+```
+
+Accessing logs for diskoverd service:
+
+```sh
+journalctl -u diskoverd
+```
+
+Additional log files for diskoverd can be found in the directory set in diskoverd config files `logDirectory` setting.
 
 ## Indexing S3 Buckets
 
