@@ -403,7 +403,7 @@ export S3_ENDPOINT_URL=https://<endpoint>
 
 ## Troubleshooting
 
-Enable debug logging in config by setting (_logLevel_) to DEBUG and enable logging to a file by setting (_logToFile_) to True.
+Enable debug logging in config by setting _logLevel_ to DEBUG and enable logging to a file by setting _logToFile_ to True.
 
 ```sh
 logLevel: DEBUG
