@@ -353,7 +353,9 @@ sudo systemctl start diskoverd.service
 sudo systemctl status diskoverd.service
 ```
 
-Start, stop, restart, and see status of diskoverd service:
+Now you should have a diskoverd task service running and ready to work on tasks.
+
+Starting, stopping and seeing the status of diskoverd service:
 
 ```sh
 sudo systemctl stop diskoverd.service
