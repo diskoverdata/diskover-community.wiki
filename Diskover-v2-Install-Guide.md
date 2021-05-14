@@ -124,6 +124,10 @@ cd /opt/diskover
 python3 diskover.py -i diskover-<indexname> <storage_top_dir>
 ```
 
+11. Set up diskoverd (task worker) daemon as a systemd service (optional)
+See [here](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service) for how to.
+
+
 ## Installation How-to - diskover-web
 
 1. Install Nginx
