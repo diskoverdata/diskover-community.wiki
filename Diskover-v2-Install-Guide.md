@@ -254,6 +254,17 @@ $ diff <diskover_dir>/configs/diskover/config.yaml ~/.config/diskover/config.yam
 $ cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php 
 ```
 
+Restart nginx and php-fpm
+```sh
+sudo systemctl restart nginx
+sudo systemctl restart php-fpm
+```
+
+Check for any errors in nginx log (e.g. permission issues)
+```sh
+tail -f /var/log/nginx/error.log
+```
+
 ## Running Windows 10 Scanner
 
 1. Extract diskover zip file from ftp server to temp folder
