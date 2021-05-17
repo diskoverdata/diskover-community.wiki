@@ -232,32 +232,32 @@ To update diskover v2, download the latest `update-diskover.sh` file from the di
 
 Make a backup of your existing config files:
 ```sh
-$ cd ~/.config/diskover && cp config.yaml config.yaml.bak
-$ cd <diskover-web_dir>/src/diskover && cp Constants.php Constants.php.bak
+cd ~/.config/diskover && cp config.yaml config.yaml.bak
+cd <diskover-web_dir>/src/diskover && cp Constants.php Constants.php.bak
 ```
 
 Make a backup of your existing data files:
 ```sh
-$ cd <diskover-web_dir>/public && for f in *.txt; do cp $f $f.bak; done
-$ cd <diskover-web_dir>/public/tasks && for f in *.json; do cp $f $f.bak; done
+cd <diskover-web_dir>/public && for f in *.txt; do cp $f $f.bak; done
+cd <diskover-web_dir>/public/tasks && for f in *.json; do cp $f $f.bak; done
 ```
 
 Run update script:
 ```sh
-$ chmod +x update-diskover.sh
-$ ./update-diskover.sh
+chmod +x update-diskover.sh
+./update-diskover.sh
 ```
 
 Check your config files are not missing any new settings:
 ```sh
-$ diff <diskover_dir>/configs/diskover/config.yaml ~/.config/diskover/config.yaml
-$ cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php 
+diff <diskover_dir>/configs/diskover/config.yaml ~/.config/diskover/config.yaml
+cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php 
 ```
 
 Restart nginx and php-fpm
 ```sh
-sudo systemctl restart nginx
-sudo systemctl restart php-fpm
+systemctl restart nginx
+systemctl restart php-fpm
 ```
 
 Check for any errors in nginx log (e.g. permission issues)
