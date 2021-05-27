@@ -29,16 +29,16 @@ For example, in Linux the config files are in `~/.config/<appName>/config.yaml`.
 
 ### Using alternate config
 
-To use an alternate config file, set an environment var, example in Linux for diskover:
+To use an alternate config file, set an environment var to the directory containing the config.yaml, example in Linux for diskover:
 
 ```sh
-export DISKOVERDIR=/path/altconfig/config.yaml
+export DISKOVERDIR=/path/altconfigdir
 ```
 
 The env var name is dependant on the _appName_ setting in config, example in Linux to set an alt config file for diskover-dupes-finder which is set to `appName: diskover-dupes-finder` in config:
 
 ```sh
-export DISKOVER-DUPES-FINDERDIR=/path/altconfig/config.yaml
+export DISKOVER-DUPES-FINDERDIR=/path/altconfigdir
 ```
 
 ## Building indices
