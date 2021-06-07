@@ -1,4 +1,4 @@
-**S3 Inventory importing is an advanced feature only found in diskover enterprise https://diskoverspace.com**
+**Continuous scanning is an advanced feature only found in diskover enterprise https://diskoverspace.com**
 
 ** ***Experimental, buggy*** **
 
