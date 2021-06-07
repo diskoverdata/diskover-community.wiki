@@ -1,4 +1,4 @@
-**Continuous scanning is an advanced feature only found in diskover enterprise https://diskoverspace.com**
+**Continuous scanning is an advanced feature only found in diskover v1 enterprise https://diskoverspace.com**
 
 ** ***Experimental, buggy*** **
 
