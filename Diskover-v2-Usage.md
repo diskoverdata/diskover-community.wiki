@@ -172,7 +172,7 @@ python3 diskover.py -l
 
 ## Media Info plugin
 
-The mediainfo plugin will enable additional meta data for video files to be indexed.
+The mediainfo plugin will enable additional meta data for video files to be indexed. The media info plugin uses ffmpeg/ ffprobe, you will need to install the ffmpeg package and check that ffprobe is in the PATH before using the plugin.
 
 To enable the mediainfo plugin, edit the diskover config file diskover > plugins section and add 'mediainfo' to the files list.
 
