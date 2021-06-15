@@ -134,6 +134,12 @@ Check that you have the config file in _~/.config/diskover-tagcopier/config.yaml
 python3 diskover-tagcopier.py diskover-<source_indexname> diskover-<dest_indexname>
 ```
 
+See all cli options:
+
+```sh
+python3 diskover-tagcopier.py -h
+```
+
 ## Add extra meta data using crawl Plugins
 
 You can add extra meta data, for example unix permissions, to an index during crawl time by adding a plugin to Diskover crawler. Plugins are stored in _plugins/_ folder in the root directory of diskover. There are a few examples in the plugins folder to get you started.
