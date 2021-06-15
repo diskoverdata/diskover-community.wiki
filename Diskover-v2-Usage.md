@@ -150,15 +150,47 @@ To create a plugin:
 
 * make a directory in plugins with the name of the plugin, example `myplugin`
 * create a file in the `myplugin` directory named `__init__.py`
-* copy the code from one of the example plugins and edit to create the plugin. There are only 4 required function names but they can be edited however you want as long as the return value type is the same.
+* copy the code from one of the example plugins and edit to create the plugin. There are 5 required function names but they can be edited however you want as long as the return value type is the same.
+
+The 5 required function names for plugins are:
+- add_mappings
+- add_meta
+- add_tags
+- for_type
+- check_req
 
 To enable or disable plugins, edit the diskover config file diskover > plugins section.
+
+Example to enable the mediainfo plugin, add 'mediainfo' to the files list in the plugin section.
 
 To list all plugins that will be used during crawl:
 
 ```sh
 python3 diskover.py -l
 ```
+
+## Media Info plugin
+
+The mediainfo plugin will enable additional meta data for video files to be indexed.
+
+To enable the mediainfo plugin, edit the diskover config file diskover > plugins section and add 'mediainfo' to the files list.
+
+You can now view media info in diskover-web since it will store it in a new field for video files, the field name is `media_info`. To add it as a new field in diskover-web, go to settings and then in additional fields add
+
+`media_info|MediaInfo`
+
+Then you can search for a video file and its media info will be in that column. You can do searches on media info like this
+
+`media_info.<key>:<value>`
+
+Example to find video file with 1920x1080 resolution:
+
+`media_info.resolution:1920x1080`
+
+Another example to find every video file that is not 1920x1080:
+
+`media_info:* AND NOT media_info.resolution:”1920x1080"`
+
 
 ## Log Warnings
 * urllib3.connectionpool - WARNING - Connection pool is full, discarding connection: localhost
