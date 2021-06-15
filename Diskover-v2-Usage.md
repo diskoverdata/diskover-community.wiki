@@ -5,6 +5,7 @@
 * [Auto-tagging an existing index](#auto-tagging-an-existing-index)
 * [Copy tags from one index to another](#copy-tags-from-one-index-to-another)
 * [Add extra meta data using crawl Plugins](#add-extra-meta-data-using-crawl-plugins)
+** [Media Info plugin](#media-info-plugin)
 * [Log Warnings](#log-warnings)
 * [Index Lifecycle Management](#index-lifecycle-management)
 * [Indexing Shell Script](#indexing-shell-script)
