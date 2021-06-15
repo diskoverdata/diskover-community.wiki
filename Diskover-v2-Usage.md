@@ -102,7 +102,7 @@ See all cli options:
 python3 diskover-dupes-finder.py -h
 ```
 
-For example, using an existing index with -U can save time by looking up hashes in an existing index. -a will add all file hashes generated to the index, not just ones for dupe files found.
+For example, using the diskover-cache sqlite3 db using `-u` to store file hashes, or using an existing index to look up hashes with `-U` can save time by not having to hash the file again. `-a` will add all file hashes generated to the index, not just ones for dupe files found.
 
 Calculating file hash checksums is an expensive cpu/disk operation so you may want to control what files in the index you want to hash. There are various config options for limiting what gets hashed and marked as a dupe in the index (_is_dupe_ set to True). The ES index fields for file type that get updated are _hash_ and _is_dupe_.
 
