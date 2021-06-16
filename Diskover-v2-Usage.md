@@ -174,8 +174,7 @@ python3 diskover.py -l
 
 The mediainfo plugin will enable additional meta data for video files to be indexed. The media info plugin uses FFmpeg/ ffprobe, you will need to install the FFmpeg package and check that ffprobe is in the PATH before using the plugin.
 
-How to install FFmpeg on CentOS 7:
-https://linuxize.com/post/how-to-install-ffmpeg-on-centos-7/
+[How to install FFmpeg on CentOS 7](https://linuxize.com/post/how-to-install-ffmpeg-on-centos-7/)
 
 To enable the mediainfo plugin, edit the diskover config file diskover > plugins section and add 'mediainfo' to the files list.
 
