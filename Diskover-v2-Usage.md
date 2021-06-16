@@ -178,6 +178,10 @@ The mediainfo plugin will enable additional meta data for video files to be inde
 
 To enable the mediainfo plugin, edit the diskover config file diskover > plugins section and add 'mediainfo' to the files list.
 
+`files: ['mediainfo']`
+
+New indices will use the plugin and any video file will get additional media info added to it's Elasticsearch doc's `media_info` field.
+
 You can now view media info in diskover-web since it will store it in a new field for video files, the field name is `media_info`. To add it as a new field in diskover-web, go to settings and then in additional fields add
 
 `media_info|MediaInfo`
