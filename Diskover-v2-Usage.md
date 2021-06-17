@@ -364,11 +364,24 @@ After diskoverd has started, it will appear in diskover-web Tasks Panel on the w
 ## diskover-web Indexing Tasks
 
 ### Copy/roll tags and/or dupe hashes
-To copy/roll tags and/or dupe hashes from one index to the next, you will need to create and use the indexing task Post-Crawl command. In the diskover directory there is a directory named scripts with an example post command bash script task-postcommands.sh.
+To copy/roll tags and/or dupe hashes from one index to the next, you will need to create and use the indexing task Post-Crawl command. In the diskover directory there is a directory named `scripts` with an example post command bash script `task-postcommands.sh`.
 
 Edit the task-postcommands.sh script or make a copy of it and edit for any post commands you want to run. In the example is dupes finding and tag copying. If for example you don't want to use the dupe copying, comment out or remove the line for running the dupes finding.
 
-To use the post command script edit the task and in the Post-Crawl Command add `/bin/bash` and in the Post-Crawl Command Args add `./scripts/task-postcommands.sh {indexname}`. {indexname} is the index name that the index task is creating when it runs, this will get past into the script as argument 1.
+To use the post command script edit the task and in the Post-Crawl Command add
+
+```sh
+/bin/bash
+```
+
+and in the Post-Crawl Command Args add 
+
+```sh
+./scripts/task-postcommands.sh {indexname}
+```
+
+_{indexname}_ gets past into the shell script as argument 1 and is translated by diskoverd task daemon to the real index name.
+
 
 ## Run diskoverd as a service
 
