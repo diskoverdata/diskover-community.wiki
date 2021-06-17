@@ -10,6 +10,7 @@
 * [Index Lifecycle Management](#index-lifecycle-management)
 * [Indexing Shell Script](#indexing-shell-script)
 * [diskover-web Task Panel](#diskover-web-task-panel)
+* [diskover-web Indexing Task](#diskover-web-indexing-task)
 * [Run diskoverd as a service](#run-diskoverd-as-a-service)
 * [Indexing AWS S3 buckets](#indexing-s3-buckets)
 * [Troubleshooting](#troubleshooting)
@@ -359,6 +360,14 @@ python3 diskoverd.py -h
 By default, diskoverd only logs output to screen, if you want to log screen output and command output to a file, edit the config and set _logToFile_ and _logDirectory_ and stop and restart diskoverd.
 
 After diskoverd has started, it will appear in diskover-web Tasks Panel on the workers page. From there you can see the health of the worker (online/offline) and disable the worker, etc. A worker will show as offline if it does not send a hearbeat for 10 min. diskoverd tries to send a heartbeat every 2 min to diskover-web api.
+
+## diskover-web indexing task tag rollover
+
+To copy/roll tags and/or dupe hashes from one index to the next, you will need to create and use the indexing task Post-Crawl command. In the diskover directory there is a directory named scripts with an example post command bash script task-postcommands.sh.
+
+Edit the task-postcommands.sh script or make a copy of it and edit for any post commands you want to run. In the example is dupes finding and tag copying. If for example you don't want to use the dupe copying, comment out or remove the line for running the dupes finding.
+
+To use the post command script edit the task and in the Post-Crawl Command add `/bin/bash` and in the Post-Crawl Command Args add `./scripts/task-postcommands.sh {indexname}`. {indexname} is the index name that the index task is creating when it runs, this will get past into the script as argument 1.
 
 ## Run diskoverd as a service
 
