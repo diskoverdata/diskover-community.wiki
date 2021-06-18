@@ -505,7 +505,7 @@ systemctl restart nginx
 Then verify you can access api internal prod network with curl or web browser
 
 ```sh
-curl http://<diskover-web-ip>:8001/api.php
+curl http://<diskover-web-host>:<port>/api.php
 ```
 
 you should see this
