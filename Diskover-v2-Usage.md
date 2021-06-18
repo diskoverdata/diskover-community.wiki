@@ -503,7 +503,7 @@ Restart nginx
 systemctl restart nginx
 ```
 
-Then verify you can access api internal prod network with curl or web browser
+Then verify you can access api with curl or web browser on an allowed host
 
 ```sh
 curl http://<diskover-web-host>:<port>/api.php
@@ -521,7 +521,8 @@ you should see this
 }
 ```
 
-Others will now be blocked with a 403 http error code.
+Others will now be blocked with a 403 forbidden http error page.
+
 
 ## Troubleshooting
 
