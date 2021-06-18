@@ -472,7 +472,7 @@ export S3_ENDPOINT_URL=https://<endpoint>
 
 ## Restrict diskover-web API Access
 
-To limit api access to just your internal network, you can add a location rule to your diskover-web nginx config _/etc/nginx/conf.d/diskover-web.conf_ and then after restart nginx.
+To limit api access to certain hosts or networks, you can add a location rule to your diskover-web nginx config _/etc/nginx/conf.d/diskover-web.conf_.
 
 The location nginx block below needs to go above the other location block that starts with `location ~ \.php(/|$) {`
 
