@@ -13,7 +13,7 @@
 * [diskover-web Indexing Tasks](#diskover-web-indexing-tasks)
 * [Run diskoverd as a service](#run-diskoverd-as-a-service)
 * [Indexing AWS S3 buckets](#indexing-s3-buckets)
-* [Restricting diskover-web API Access](#restrict-diskover-web-api-access)
+* [Restrict diskover-web API Access](#restrict-diskover-web-api-access)
 * [Troubleshooting](#troubleshooting)
 
 ## Config files
