@@ -167,6 +167,8 @@ cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
 vi Constants.php (diskover-web config file)
 ** set ES_HOST to your elasticsearch hostname/ip
+** change ADMIN_PASS to a strong password (default admin user password is darkdata)
+** change PASS to a strong password (default diskover user password is darkdata)
 cd /var/www/diskover-web/public
 ** copy default/sample txt files
 for f in *.txt.sample; do cp $f "${f%.*}"; done
