@@ -480,22 +480,22 @@ Change 1.2.3.4 to your public ip of your on-prem internet connection, you could 
 
 ```
 location ~ /api\.php(/|$) {
-            allow 1.2.3.4;
-            deny all;
-            fastcgi_split_path_info ^(.+\.php)(/.+)$;
-            set $path_info $fastcgi_path_info;
-            fastcgi_param PATH_INFO $path_info;
-            try_files $fastcgi_script_name =404; 
-            fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
-            #fastcgi_pass 127.0.0.1:9000;
-            fastcgi_index index.php;
-            include fastcgi_params;
-            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-            include fastcgi_params;
-            fastcgi_read_timeout 900;
-            fastcgi_buffers 16 16k;
-            fastcgi_buffer_size 32k;
-        }
+    allow 1.2.3.4;
+    deny all;
+    fastcgi_split_path_info ^(.+\.php)(/.+)$;
+    set $path_info $fastcgi_path_info;
+    fastcgi_param PATH_INFO $path_info;
+    try_files $fastcgi_script_name =404; 
+    fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+    #fastcgi_pass 127.0.0.1:9000;
+    fastcgi_index index.php;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    include fastcgi_params;
+    fastcgi_read_timeout 900;
+    fastcgi_buffers 16 16k;
+    fastcgi_buffer_size 32k;
+}
 ```
 
 ```sh
@@ -505,7 +505,7 @@ systemctl restart nginx
 Then verify you can access api internal prod network with curl or web browser
 
 ```sh
-curl https://diskover.visualdatamedia.com/api.php
+curl http://<diskover-web-ip>:8001/api.php
 ```
 
 you should see this
