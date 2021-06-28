@@ -288,8 +288,8 @@ curl -x PUT <aws es endpoint>/_opendistro/_ism/policies/cleanup_policy_diskover 
 	        "name": "delete",
 	        "actions": [{
 	          "delete": {}
-	          }],
-	          "transitions": []
+	        }],
+	        "transitions": []
 	      }
 	    ],
 	    "ism_template": {
