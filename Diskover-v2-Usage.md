@@ -275,19 +275,19 @@ curl -x PUT <aws es endpoint>/_opendistro/_ism/policies/cleanup_policy_diskover 
 	    "schema_version": 1,
 	    "default_state": "current",
 	    "states": [{
-	        "name": "current",
-	        "actions": [],
-	        "transitions": [{
-	        	"state_name": "delete",
-	          	"conditions": {
-	             	"min_index_age": "30d"
-	             }
-	        }]
+	      "name": "current",
+	      "actions": [],
+	      "transitions": [{
+	        "state_name": "delete",
+	        "conditions": {
+	          "min_index_age": "30d"
+	        }
+	      }]
 	      },
 	      {
 	        "name": "delete",
 	        "actions": [{
-	            "delete": {}
+	          "delete": {}
 	          }],
 	          "transitions": []
 	      }
