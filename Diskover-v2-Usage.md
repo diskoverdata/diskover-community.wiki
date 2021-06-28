@@ -8,6 +8,7 @@
 * [Media Info plugin](#media-info-plugin)
 * [Log Warnings](#log-warnings)
 * [Index Lifecycle Management](#index-lifecycle-management)
+* [Index State Management on AWS ES](#index-state-management-on-aws-es)
 * [Indexing Shell Script](#indexing-shell-script)
 * [diskover-web Task Panel](#diskover-web-task-panel)
 * [diskover-web Indexing Tasks](#diskover-web-indexing-tasks)
@@ -254,7 +255,7 @@ curl -X PUT "http://elasticsearch:9200/_template/logging_policy_template?pretty"
     }'
 ```
 
-### Index management on AWS ES
+## Index State Management on AWS ES
 
 More information about [Index State Management in Amazon ES](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/ism.html) can be found on aws docs.
 
