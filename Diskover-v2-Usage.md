@@ -260,7 +260,7 @@ curl -X PUT "http://elasticsearch:9200/_template/logging_policy_template?pretty"
 More information about [Index State Management in Amazon ES](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/ism.html) can be found on aws docs.
 
 Example:
-* Your AWS Elasticsearch Service endpoint url is <aws es endpoint>
+* Your AWS Elasticsearch Service endpoint url is `<aws es endpoint>`
 * You want your indices to be purged after thirty days (30d)
 * Your policy name will be created as cleanup_policy_diskover
 
