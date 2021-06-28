@@ -254,6 +254,58 @@ curl -X PUT "http://elasticsearch:9200/_template/logging_policy_template?pretty"
     }'
 ```
 
+### Index management on AWS ES
+
+More information about [Index State Management in Amazon ES](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/ism.html) can be found on aws docs.
+
+Example:
+* Your AWS Elasticsearch Service endpoint url is <aws es endpoint>
+* You want your indices to be purged after thirty days (30d)
+* Your policy name will be created as cleanup_policy_diskover
+
+1. Create a policy that deletes indices after one month for new diskover indices
+
+```sh
+curl -x PUT <aws es endpoint>/_opendistro/_ism/policies/cleanup_policy_diskover \
+     -H 'Content-Type: application/json' \
+     -d '{
+	  "policy": {
+	    "description": "Cleanup policy for diskover indices on AWS ES.",
+	    "schema_version": 1,
+	    "default_state": "current",
+	    "states": [{
+	        "name": "current",
+	        "actions": [],
+	        "transitions": [{
+	        	"state_name": "delete",
+	          	"conditions": {
+	             	"min_index_age": "30d"
+	             }
+	        }]
+	      },
+	      {
+	        "name": "delete",
+	        "actions": [{
+	            "delete": {}
+	          }],
+	          "transitions": []
+	      }
+	    ],
+	    "ism_template": {
+	      "index_patterns": ["diskover-*"],
+	      "priority": 100
+	    }
+	  }
+        }'
+```
+2. Apply this policy to all existing diskover indices
+
+```sh
+curl -x POST <aws es endpoint>/_opendistro/_ism/add/diskover-* \
+     -H 'Content-Type: application/json' \
+     -d '{ "policy_id": "cleanup_policy_diskover" }'
+```
+
 ## Indexing Shell Script
 
 ```sh
