@@ -267,7 +267,7 @@ Example:
 1. Create a policy that deletes indices after one month for new diskover indices
 
 ```sh
-curl -x PUT "<aws es endpoint>/_opendistro/_ism/policies/cleanup_policy_diskover" \
+curl -u username:password -X PUT "https://<aws es endpoint>:443/_opendistro/_ism/policies/cleanup_policy_diskover" \
      -H 'Content-Type: application/json' \
      -d '{
 	  "policy": {
@@ -302,7 +302,7 @@ curl -x PUT "<aws es endpoint>/_opendistro/_ism/policies/cleanup_policy_diskover
 2. Apply this policy to all existing diskover indices
 
 ```sh
-curl -x POST "<aws es endpoint>/_opendistro/_ism/add/diskover-*" \
+curl -u username:password -X POST "https://<aws es endpoint>:443/_opendistro/_ism/add/diskover-*" \
      -H 'Content-Type: application/json' \
      -d '{ "policy_id": "cleanup_policy_diskover" }'
 ```
