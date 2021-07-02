@@ -233,13 +233,13 @@ tail -f /var/log/nginx/error.log
 
 To update diskover v2, download the latest `update-diskover.sh` file from the diskoverspace.com ftp server's `scripts` directory. After downloading, edit the top of the file to include your ftp info, paths to diskover v2, and then save it and run it. This will update diskover v2 and diskover-web v2 to latest version on ftp server.
 
-Make a backup of your existing config files:
+Make a backup of your existing config files (optional):
 ```sh
 cd ~/.config/diskover && cp config.yaml config.yaml.bak
 cd <diskover-web_dir>/src/diskover && cp Constants.php Constants.php.bak
 ```
 
-Make a backup of your existing data files:
+Make a backup of your existing data files (optional):
 ```sh
 cd <diskover-web_dir>/public && for f in *.txt; do cp $f $f.bak; done
 cd <diskover-web_dir>/public/tasks && for f in *.json; do cp $f $f.bak; done
