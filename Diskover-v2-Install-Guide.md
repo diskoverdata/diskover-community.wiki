@@ -39,7 +39,7 @@ yum -y install java-1.8.0-openjdk.x86_64
 ```
 5. Install ElasticSearch 7.x
 ```
-yum install -y https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.9.2-x86_64.rpm
+yum install -y https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.10.2-x86_64.rpm
 **Set JVM configuration (mem heap size)
 vi /etc/elasticsearch/jvm.options
 -Xms8g    ** set to 50% of Memory, up to 32g max
@@ -69,7 +69,7 @@ systemctl status elasticsearch.service
 
 6. Install Kibana 7.x (optional)
 ```
-yum install -y https://artifacts.elastic.co/downloads/kibana/kibana-7.9.2-x86_64.rpm
+yum install -y https://artifacts.elastic.co/downloads/kibana/kibana-7.10.2-x86_64.rpm
 vi /etc/kibana/kibana.yml
 **Uncomment and set the following line:
 server.host: "<host ip>"
@@ -143,7 +143,7 @@ systemctl status nginx
 
 2. Install PHP 7 and PHP-FPM (fastcgi)
 ```
-yum-config-manager --enable remi-php72
+yum-config-manager --enable remi-php74
 yum -y install php php-common php-fpm php-opcache php-pecl-mcrypt php-cli php-gd php-mysqlnd php-ldap php-pecl-zip php-xml php-xmlrpc php-mbstring php-json
 vi /etc/php-fpm.d/www.conf
 ** change user = nginx and group = nginx
