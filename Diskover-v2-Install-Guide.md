@@ -5,7 +5,6 @@ Below is an install guide for diskover v2 and diskover-web v2. It is written for
 * [Updating Diskover v2 to latest version](#updating-diskover-v2-to-latest-version)
 * [Running Windows 10 Scanner](#running-windows-10-scanner)
 * [Running diskoverd as a service](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service)
-* [Restrict diskover-web API Access](#restrict-diskover-web-api-access)
 
 ### Main requirements
 
