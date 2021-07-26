@@ -441,7 +441,14 @@ _{indexname}_ gets past into the shell script as argument 1 and is translated by
 
 Setting up diskoverd task worker daemon as a service in CentOS 7.
 
-First, we need to enable logging to a file in diskoverd and diskover config files by setting the `logToFile` setting to `True`.
+First, set the timezone in the diskoverd config file to match the task worker's time zone.
+
+```sh
+vi /root/.config/diskoverd/config.yaml
+*** edit timezone line
+```
+
+Second, enable logging to a file in diskoverd and diskover config files by setting the `logToFile` setting to `True`.
 
 Second, we need to set up the diskoverd service by creating the below serviced file.
 
