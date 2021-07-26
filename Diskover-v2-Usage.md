@@ -441,7 +441,7 @@ _{indexname}_ gets past into the shell script as argument 1 and is translated by
 
 Setting up diskoverd task worker daemon as a service in CentOS 7.
 
-Set the timezone in the diskoverd config file to match the task worker's time zone. Timezone names can be found here https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+Set the timezone in the diskoverd config file to match the task worker's time zone. [List of Timezones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 
 ```sh
 vi /root/.config/diskoverd/config.yaml
