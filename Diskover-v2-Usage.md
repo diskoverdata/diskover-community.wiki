@@ -537,6 +537,7 @@ export S3_ENDPOINT_URL=https://<endpoint>
 
 Diskover-web has a rest api for getting and updating index data.
 
+```sh
 Get (with curl or web browser)
 Getting file/directory tag info is done with the GET method.
 Curl example:
@@ -639,6 +640,8 @@ Remove all tags from directory and all items (files/directories) in directory an
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagdirs
 
 {"tags": [], "dirs": ["/Users/shirosai/Downloads"], "recursive": "true", "tagfiles": "true"}
+```
+
 
 ## Restrict diskover-web API Access
 
