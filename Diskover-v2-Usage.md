@@ -598,47 +598,46 @@ curl -X PUT http://localhost:8000/api.php/index/endpoint -d '{}'
 
 Tag files "delete":
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagfiles
-
 {"tags": ["delete"], "files": ["/Users/shirosai/file1.png", "/Users/shirosai/file2.png"]}
+
 Tag files with tags "archive" and "version 1":
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagfiles
-
 {"tags": ["archive", "version 1"], "files": ["/Users/shirosai/file1.png", "/Users/shirosai/file2.png"]}
+
 Remove tag "delete" for files which are tagged "delete":
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagfiles
-
 {"tags": ["delete"], "files": ["/Users/shirosai/file1.png", "/Users/shirosai/file2.png"]}
+
 Remove all tags for files:
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagfiles
-
 {"tags": [], "files": ["/Users/shirosai/file1.png", "/Users/shirosai/file2.png"]}
+
 Tag directory "archive" (non-recursive):
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagdirs
-
 {"tags": ["archive"], "dirs": ["/Users/shirosai/Downloads"]}
+
 Tag directories and all files in directories with tags "archive" and "version 1" (non-recursive):
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagdirs
-
 {"tags": ["archive", "version 1"], "dirs": ["/Users/shirosai/Downloads", "/Users/shirosai/Documents"], "tagfiles": "true"}
+
 Tag directory and all sub dirs (no files) with tag "version 1" (recursive):
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagdirs
-
 {"tags": ["version 1"], "dirs": ["/Users/shirosai/Downloads"], "recursive": "true"}
+
 Tag directory and all items (files/directories) in directory and all sub dirs with tag "version 1" (recursive):
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagdirs
-
 {"tags": ["version 1"], "dirs": ["/Users/shirosai/Downloads"], "recursive": "true", "tagfiles": "true"}
+
 Remove tag "archive" from directory which is tagged "archive":
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagdirs
-
 {"tags": ["archive"], "dirs": ["/Users/shirosai/Downloads"]}
+
 Remove all tags from directory and all files in directory (non-recursive):
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagdirs
-
 {"tags": [], "dirs": ["/Users/shirosai/Downloads"], "tagfiles": "true"}
+
 Remove all tags from directory and all items (files/directories) in directory and all sub dirs (recursive):
 PUT http://localhost:8000/api.php/diskover-2018.01.17/tagdirs
-
 {"tags": [], "dirs": ["/Users/shirosai/Downloads"], "recursive": "true", "tagfiles": "true"}
 ```
 
