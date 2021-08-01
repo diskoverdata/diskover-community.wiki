@@ -588,6 +588,9 @@ GET http://localhost:8000/api.php/diskover-2018.01.17/tagcount?tag=version+1&typ
 Search index using ES query syntax:
 GET http://localhost:8000/api.php/diskover-2018.01.17/search?query=extension:png%20AND%20type:file%20AND%20size:>1048576
 
+Get latest index name for top path in index:
+GET http://localhost:8000/api.php/latest?toppath=/dirpath
+
 For "tags", and "search" endpoints, you can set the page number and result size with ex. &page=1 and &size=100. Default is page 1 and size 1000.
 
 
