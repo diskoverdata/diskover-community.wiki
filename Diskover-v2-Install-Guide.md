@@ -267,6 +267,21 @@ Check for any errors in nginx log (e.g. permission issues)
 tail -f /var/log/nginx/error.log
 ```
 
+### Upgrading from tar.gz file
+
+If you have a diskover tar.gz file you can also update using the below commands.
+
+```sh
+tar -zxvf diskover-v2-<version>.tar.gz -C /tmp/diskover-v2/
+cd /tmp/diskover-v2/
+rsync -rcv --exclude=diskover.lic diskover/ /opt/diskover/
+rsync -rcv --exclude=diskover-web.lic diskover-web/ /var/www/diskover-web/
+chown -R nginx:nginx /var/www/diskover-web
+systemctl restart php-fpm
+systemctl restart nginx
+```
+
+
 ## Running Windows 10 Scanner
 
 1. Extract diskover zip file from ftp server to temp folder
