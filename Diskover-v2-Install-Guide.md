@@ -280,7 +280,7 @@ chown -R nginx:nginx /var/www/diskover-web
 systemctl restart php-fpm
 systemctl restart nginx
 ```
-*** See above that your existing diskover and diskover-web config files are not missing any settings from new sample/default configs.
+See above that your existing diskover and diskover-web config files are not missing any new settings from sample/default configs.
 
 
 ## Running Windows 10 Scanner
