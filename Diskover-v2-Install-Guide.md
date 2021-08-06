@@ -269,7 +269,7 @@ tail -f /var/log/nginx/error.log
 
 ### Upgrading from tar.gz file
 
-If you have a diskover tar.gz file you can also update using the below commands.
+If you have a diskover tar.gz file you can also update using the below commands assuming diskover and diskover-web are installed in the default locations.
 
 ```sh
 tar -zxvf diskover-v2-<version>.tar.gz -C /tmp/diskover-v2/
@@ -280,6 +280,7 @@ chown -R nginx:nginx /var/www/diskover-web
 systemctl restart php-fpm
 systemctl restart nginx
 ```
+*** See above that your existing diskover and diskover-web config files are not missing any settings from new sample/default configs.
 
 
 ## Running Windows 10 Scanner
