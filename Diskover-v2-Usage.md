@@ -34,7 +34,7 @@ For example, in Linux the config files are in `~/.config/<appName>/config.yaml`.
 
 **Use spaces in config files, not tabs.**
 
-If you get an error message when starting diskover.py like `Config ERROR: diskover.excludes.dirs not found, check config for errors or missing settings from default config.', check that your config file is not missing any lines from default/sample config or there are no errors in your config like missing values.
+If you get an error message when starting diskover.py like `Config ERROR: diskover.excludes.dirs not found, check config for errors or missing settings from default config.`, check that your config file is not missing any lines from default/sample config or there are no errors in your config like missing values.
 
 
 ### Using alternate config
