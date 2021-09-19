@@ -2,7 +2,7 @@
 
 # Welcome to the diskover wiki!
 
-**Most of the info in this wiki is currently for v1 of diskover. It will be removed and updated for v2 when it is released.**
+**This is the temporary home for v2 documentation, we will be moving to different documentation when v2.0 is released.**
 
 ## diskover v2 beta wiki links
 
