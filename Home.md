@@ -1,4 +1,4 @@
-![diskover](https://github.com/shirosaidev/diskover/raw/master/docs/diskover.png?raw=True)
+![diskover](https://github.com/diskoverdata/diskover/raw/master/images/diskover.png?raw=True)
 
 # Welcome to the diskover wiki!
 
