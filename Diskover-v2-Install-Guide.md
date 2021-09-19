@@ -1,10 +1,10 @@
-Below is an install guide for diskover v2 and diskover-web v2. It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. If you are looking for documentation on how to use Diskover v2, see the [v2 user guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage). If you are using v1, visit the [v1 install guide](https://github.com/shirosaidev/diskover/wiki/Installation-Guide).
+Below is an install guide for diskover v2 and diskover-web v2. It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. If you are looking for documentation on how to use Diskover v2, see the [v2 user guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage). If you are using v1, visit the [v1 install guide](https://github.com/diskoverdata/diskover-community/wiki/Installation-Guide).
 
 * [Installation How-to - diskover](#installation-how-to---diskover)
 * [Installation How-to - diskover-web](#installation-how-to---diskover-web)
 * [Updating Diskover v2 to latest version](#updating-diskover-v2-to-latest-version)
 * [Running Windows 10 Scanner](#running-windows-10-scanner)
-* [Running diskoverd as a service](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service)
+* [Running diskoverd as a service](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service)
 
 ### Main requirements
 
