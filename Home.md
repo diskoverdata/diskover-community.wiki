@@ -1,4 +1,4 @@
-![diskover](https://github.com/diskoverdata/diskover/raw/master/images/diskover.png?raw=True)
+![diskover](https://github.com/diskoverdata/diskover-community/raw/master/images/diskover.png?raw=True)
 
 # Welcome to the diskover wiki!
 
@@ -6,7 +6,7 @@
 
 ## diskover v2 beta wiki links
 
-* [v2 install guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Install-Guide)
-* [v2 user guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage)
-* [v2 update guide](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Install-Guide#updating-diskover-v2-to-latest-version)
-* [v2 Windows scanner](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Install-Guide#running-windows-10-scanner)
+* [v2 install guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Install-Guide)
+* [v2 user guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage)
+* [v2 update guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Install-Guide#updating-diskover-v2-to-latest-version)
+* [v2 Windows scanner](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Install-Guide#running-windows-10-scanner)
