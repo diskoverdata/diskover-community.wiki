@@ -26,11 +26,11 @@ diskover config file is located in:
 * macOS: `~/Library/Application Support/diskover/config.yaml`
 * Windows: `%APPDATA%\diskover\config.yaml`
 
-Default configs are located in `configs/`. There are separate configs for diskover crawler, autotag, dupes-finder, diskoverd, etc.
+Default configs are located in `configs_sample/` (beta >= 11). There are separate configs for diskover crawler, autotag, dupes-finder, diskoverd, etc.
 
-**The default config files are not used by diskover crawler, etc., they are default configs and need to be copied to the appropriate directory based on the OS.**
+**The default config files are not used by diskover crawler, etc., they are default/sample configs and need to be copied to the appropriate directory based on the OS.**
 
-For example, in Linux the config files are in `~/.config/<appName>/config.yaml`. Each config file has a setting _appName_ that matches the directory name where the config file is located. For diskover dupes-finder for example, this would be `~/.config/diskover-dupes-finder/config.yaml`.
+For example, in Linux the config files are in `~/.config/<appName>/config.yaml`. Each config file has a setting _appName_ that matches the directory name where the config file is located. For diskover dupes-finder for example, this would be `~/.config/diskover_dupesfinder/config.yaml`.
 
 **Use spaces in config files, not tabs.**
 
@@ -45,10 +45,10 @@ To use an alternate config file, set an environment var to the directory contain
 export DISKOVERDIR=/path/altconfigdir
 ```
 
-The env var name is dependant on the _appName_ setting in config, example in Linux to set an alt config file for diskover-dupes-finder which is set to `appName: diskover-dupes-finder` in config:
+The env var name is dependant on the _appName_ setting in config, example in Linux to set an alt config file for diskover_dupesfinder which is set to `appName: diskover_dupesfinder` in config:
 
 ```sh
-export DISKOVER-DUPES-FINDERDIR=/path/altconfigdir
+export DISKOVER_DUPESFINDERDIR=/path/altconfigdir
 ```
 
 ## Building indices
