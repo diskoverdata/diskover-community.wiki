@@ -86,9 +86,11 @@ python3 diskover.py -i diskover-<indexname> -a <tree_dir>
 
 ## Find duplicate files (dupes) in existing index
 
-Check that you have the config file in _~/.config/diskover-dupes-finder/config.yaml_, if not, copy from default config folder in _configs/diskover-dupes-finder/config.yaml_.
+Check that you have the config file in _~/.config/diskover_dupesfinder/config.yaml_, if not, copy from default config folder in _configs_sample/diskover_dupesfinder/config.yaml_.
 
 To use the default hashing mode (xxhash), you will first need to install xxhash Python module.
+
+Post indexing plugins, such as dupes finder, are located in `plugins_postindex/` directory.
 
 ```sh
 pip3 install xxhash
@@ -97,19 +99,19 @@ pip3 install xxhash
 Run dupes finder for a completed index:
 
 ```sh
-python3 diskover-dupes-finder.py diskover-<indexname>
+python3 diskover-dupesfinder.py diskover-<indexname>
 ```
 
 Run dupes finder for multiple completed indices:
 
 ```sh
-python3 diskover-dupes-finder.py diskover-<indexname1> diskover-<indexname2>
+python3 diskover-dupesfinder.py diskover-<indexname1> diskover-<indexname2>
 ```
 
 See all cli options:
 
 ```sh
-python3 diskover-dupes-finder.py -h
+python3 diskover-dupesfinder.py -h
 ```
 
 For example, using the diskover-cache sqlite3 db using `-u` to store file hashes, or using an existing index to look up hashes with `-U` can save time by not having to hash the file again. `-a` will add all file hashes generated to the index, not just ones for dupe files found.
@@ -125,7 +127,9 @@ Config settings:
 
 ## Auto-tagging an existing index
 
-Check that you have the config file in _~/.config/diskover-autotag/config.yaml_, if not, copy from default config folder in _configs/diskover-autotag/config.yaml_.
+Check that you have the config file in _~/.config/diskover_autotag/config.yaml_, if not, copy from default config folder in _configs_sample/diskover_autotag/config.yaml_.
+
+Post indexing plugins, such as auto tag, are located in `plugins_postindex/` directory.
 
 ```sh
 python3 diskover-autotag.py diskover-<indexname>
@@ -138,7 +142,9 @@ python3 diskover-autotag.py diskover-<indexname>
 
 ## Copy tags from one index to another
 
-Check that you have the config file in _~/.config/diskover-tagcopier/config.yaml_, if not, copy from default config folder in _configs/diskover-tagcopier/config.yaml_.
+Check that you have the config file in _~/.config/diskover_tagcopier/config.yaml_, if not, copy from default config folder in _configs/diskover_tagcopier/config.yaml_.
+
+Post indexing plugins, such as tag copier, are located in `plugins_postindex/` directory.
 
 ```sh
 python3 diskover-tagcopier.py diskover-<source_indexname> diskover-<dest_indexname>
@@ -160,14 +166,15 @@ To create a plugin:
 
 * make a directory in plugins with the name of the plugin, example `myplugin`
 * create a file in the `myplugin` directory named `__init__.py`
-* copy the code from one of the example plugins and edit to create the plugin. There are 5 required function names but they can be edited however you want as long as the return value type is the same.
+* copy the code from one of the example plugins and edit to create the plugin. There are six required function names but they can be edited however you want as long as the return value type is the same.
 
-The 5 required function names for plugins are:
+The six required function names for plugins are:
 - add_mappings
 - add_meta
 - add_tags
 - for_type
-- check_req
+- init
+- close
 
 To enable or disable plugins, edit the diskover config file diskover > plugins section.
 
@@ -348,7 +355,7 @@ INDEX=diskover-storage
 python3 /opt/diskover/diskover.py -i $INDEX-$TODAY $DIRS
 
 ### Find Dupes
-python3 /opt/diskover/diskover-dupes-finder.py $INDEX-$TODAY -U $INDEX-$YDAY -a
+python3 /opt/diskover/plugins_postindex/diskover_dupesfinder.py $INDEX-$TODAY -U $INDEX-$YDAY -a
 ```
 
 ## diskover-web Task Panel
@@ -391,11 +398,11 @@ If you have access, you should receive a response like
 }
 ```
 
-To get diskoverd up and running and working on tasks, you'll first need to copy the default/sample diskoverd config file from your diskover directory in `configs/diskoverd/config.yaml` and copy it to for example on Linux to `~/.configs/diskoverd/`.
+To get diskoverd up and running and working on tasks, you'll first need to copy the default/sample diskoverd config file from your diskover directory in `configs_sample/diskoverd/config.yaml` and copy it to for example on Linux to `~/.configs/diskoverd/`.
 
 ```sh
 mkdir -p ~/.config/diskoverd/
-cd /opt/diskover/configs/diskoverd/
+cd /opt/diskover/configs_sample/diskoverd/
 cp config.yaml ~/.config/diskoverd/
 ```
 
