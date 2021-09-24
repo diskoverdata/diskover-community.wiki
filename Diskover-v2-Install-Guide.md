@@ -1,4 +1,4 @@
-Below is an install guide for diskover v2 and diskover-web v2. It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. If you are looking for documentation on how to use Diskover v2, see the [v2 user guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage). If you are using v1, visit the [v1 install guide](https://github.com/diskoverdata/diskover-community/wiki/Installation-Guide).
+Below is an install guide for diskover v2 and diskover-web v2. It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. If you are looking for documentation on how to use Diskover v2, see the [v2 user guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage).
 
 * [Installation How-to - diskover](#installation-how-to---diskover)
 * [Installation How-to - diskover-web](#installation-how-to---diskover-web)
@@ -99,8 +99,13 @@ cp -a diskover /opt/
 cd /opt/diskover
 ** Install required python dependencies
 pip3 install -r requirements.txt
+*** If indexing to AWS Elasticsearch run
+pip3 install -r requirements-aws.txt
 ** Copy default/sample configs
+** beta <= 10
 for d in configs/*; do d=`basename $d` && mkdir -p ~/.config/$d && cp configs/$d/config.yaml ~/.config/$d/; done 
+** beta >= 11
+for d in configs_sample/*; do d=`basename $d` && mkdir -p ~/.config/$d && cp configs_sample/$d/config.yaml ~/.config/$d/; done 
 ** edit diskover config file
 vi ~/.config/diskover/config.yaml
 ** set databases > elasticsearch > host to your elasticsearch hostname/ip
@@ -125,7 +130,7 @@ python3 diskover.py -i diskover-<indexname> <storage_top_dir>
 ```
 
 11. Set up diskoverd (task worker) daemon as a systemd service (optional)
-See [here](https://github.com/shirosaidev/diskover/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service) for how to.
+See [here](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service) for how to.
 
 
 ## Installation How-to - diskover-web
@@ -166,7 +171,10 @@ cp -a diskover-web /var/www/
 cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
 vi Constants.php (diskover-web config file)
+** beta <= 10
 ** set ES_HOST to your elasticsearch hostname/ip
+** beta >= 11
+** set ES_HOSTS to your elasticsearch hostname/ip
 ** change ADMIN_PASS to a strong password (default admin user password is darkdata)
 ** change PASS to a strong password (default diskover user password is darkdata)
 cd /var/www/diskover-web/public
@@ -252,7 +260,10 @@ chmod +x update-diskover.sh
 
 Check your config files are not missing any new settings:
 ```sh
+# beta <= 10
 diff <diskover_dir>/configs/diskover/config.yaml ~/.config/diskover/config.yaml
+# beta >= 11
+diff <diskover_dir>/configs_sample/diskover/config.yaml ~/.config/diskover/config.yaml
 cd <diskover-web_dir>/src/diskover && diff Constants.php.sample Constants.php 
 ```
 
@@ -313,7 +324,10 @@ pip3 install -r requirements-aws.txt
 open a command prompt (run as administrator)
 
 ```cmd
+# beta <= 10
 cd "C:\Program Files\diskover\configs"
+# beta >= 11
+cd "C:\Program Files\diskover\configs_sample"
 for /F %i in ('dir /b') do (mkdir %APPDATA%\%i & copy %i\config.yaml %APPDATA%\%i\)
 ```
 
