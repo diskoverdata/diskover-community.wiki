@@ -142,7 +142,7 @@ python3 diskover-autotag.py diskover-<indexname>
 
 ## Copy tags from one index to another
 
-Check that you have the config file in _~/.config/diskover_tagcopier/config.yaml_, if not, copy from default config folder in _configs/diskover_tagcopier/config.yaml_.
+Check that you have the config file in _~/.config/diskover_tagcopier/config.yaml_, if not, copy from default config folder in _configs_sample/diskover_tagcopier/config.yaml_.
 
 Post indexing plugins, such as tag copier, are located in `plugins_postindex/` directory.
 
