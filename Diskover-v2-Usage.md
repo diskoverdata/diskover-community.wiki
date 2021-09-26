@@ -16,6 +16,7 @@
 * [Indexing AWS S3 buckets](#indexing-s3-buckets)
 * [Diskover-web API](#diskover-web-api)
 * [Restrict diskover-web API Access](#restrict-diskover-web-api-access)
+* [Securing Elasticsearch and Kibana](#securing-elasticsearch-and-kibana)
 * [Troubleshooting](#troubleshooting)
 
 ## Config files
@@ -745,6 +746,13 @@ you should see this
 ```
 
 Others will now be blocked with a 403 forbidden http error page.
+
+
+## Securing Elasticsearch and Kibana
+
+By default Elasticsearch has no security enabled. Follow this user guide to set up security.
+
+https://www.elastic.co/guide/en/elasticsearch/reference/master/security-minimal-setup.html
 
 
 ## Troubleshooting
