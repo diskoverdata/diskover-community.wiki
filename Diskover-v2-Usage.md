@@ -752,7 +752,7 @@ Others will now be blocked with a 403 forbidden http error page.
 
 By default Elasticsearch has no security enabled. Follow this user guide to set up security.
 
-https://www.elastic.co/guide/en/elasticsearch/reference/master/security-minimal-setup.html
+https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
 
 
 ## Troubleshooting
