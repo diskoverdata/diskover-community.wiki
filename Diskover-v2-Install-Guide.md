@@ -82,6 +82,8 @@ systemctl start kibana.service
 systemctl status kibana.service
 ```
 
+For securing Elasticsearch and Kibana, see [security guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#securing-elasticsearch-and-kibana).
+
 7. Install Python 3 (Python 3.6.8), Pip and dev tools
 ```
 yum -y install python3 python3-devel gcc
