@@ -103,6 +103,8 @@ diskover.py -i diskover-nas /mount/nas1 /mount/nas2
 
 since nas2 may have a lot more files and won’t be able to use the diskover-nas index until both finish scanning.
 
+Diskover uses threads for walking a directory tree, example if `maxthreads` in config is set to 20, only 20 sub directories under top path can index at once. This is only important if you have a lot of sub dirs at level 1 in /mnt/toppath (root directory indexing path). If /mnt/toppath has only a single subdirectory at level 1, crawls will be slower since then there will ever only be 1 thread running.
+
 
 ## Find duplicate files (dupes) in existing index
 
