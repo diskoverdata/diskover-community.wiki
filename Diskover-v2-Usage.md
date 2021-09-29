@@ -91,19 +91,19 @@ The advantage of running multiple index tasks is speed, you can run them in para
 
 ```
 sh
-diskover.py -i diskover-nas1 /mount/nas1
-diskover.py -i diskover-nas2 /mount/nas2
+diskover.py -i diskover-nas1 /mnt/stor1
+diskover.py -i diskover-nas2 /mnt/stor2
 ```
 
 will be better than
 
 ```sh
-diskover.py -i diskover-nas /mount/nas1 /mount/nas2
+diskover.py -i diskover-nas /mnt/stor1 /mnt/stor2
 ```
 
-since nas2 may have a lot more files and won’t be able to use the diskover-nas index until both finish scanning.
+since stor2 may have a lot more files/directories and you won’t be able to use the diskover-nas index until both finish scanning.
 
-Diskover uses threads for walking a directory tree, example if `maxthreads` in config is set to 20, only 20 sub directories under top path can index at once. This is only important if you have a lot of sub dirs at level 1 in /mnt/toppath (root directory indexing path). If /mnt/toppath has only a single subdirectory at level 1, crawls will be slower since then there will ever only be 1 thread running.
+diskover uses threads for walking a directory tree, example if `maxthreads` in diskover config is set to 20, up to max 20 sub directories under index top path (top directory path/ mount point/ volume) can scan and index at once. This is important if you have a lot or very few sub directories at level 1 in /mnt/toppath. If /mnt/toppath has only a single sub directory at level 1, crawls will be slower since then there will ever only be 1 thread running.
 
 
 ## Find duplicate files (dupes) in existing index
