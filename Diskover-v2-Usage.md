@@ -85,19 +85,22 @@ nohup python3 diskover.py ... > /var/log/<logname>.log 2>&1 &
 python3 diskover.py -i diskover-<indexname> -a <tree_dir>
 ```
 
-### Creating multiple indices vs all top paths in single index
+## Creating multiple indices vs all top paths in single index
 
-The advantage of running multiple index tasks is speed, you can run them in parallel and also don’t have to wait for some long directory tree to finish scanning for the index to be usable in diskover-web, etc.
+The advantage of running multiple index tasks is speed, you can run them in parallel (in background or on separate indexing machines) and also don’t have to wait for some long directory tree to finish scanning for the index to be usable in diskover-web, etc.
 
 ```
 sh
 diskover.py -i diskover-nas1 /mount/nas1
 diskover.py -i diskover-nas2 /mount/nas2
 ```
+
 will be better than
+
 ```sh
 diskover.py -i diskover-nas /mount/nas1 /mount/nas2
 ```
+
 since nas2 may have a lot more files and won’t be able to use the diskover-nas index until both finish scanning.
 
 
