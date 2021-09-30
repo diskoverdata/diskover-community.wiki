@@ -796,7 +796,9 @@ python3 diskover.py ... > /var/log/<logname>.log 2>&1
 
 ### Troubleshooting diskover-web
 
-View nginx error logs:
+Clear all diskover-web cookies on settings page, click "Clear cookies" button, then logout of diskover-web and log back in.
+
+View nginx error logs for any php/es warnings/errors:
 
 ```sh
 tail -f /var/log/nginx/error.log
