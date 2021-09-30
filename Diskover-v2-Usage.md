@@ -778,6 +778,8 @@ https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
 
 ## Troubleshooting
 
+### Troubleshooting diskover indexing
+
 Enable debug logging in config by setting _logLevel_ to DEBUG and enable logging to a file by setting _logToFile_ to True.
 
 ```sh
@@ -790,4 +792,12 @@ Run and redirect all stdout/stderr output to a log file:
 
 ```sh
 python3 diskover.py ... > /var/log/<logname>.log 2>&1
+```
+
+### Troubleshooting diskover-web
+
+View nginx error logs:
+
+```sh
+tail -f /var/log/nginx/error.log
 ```
