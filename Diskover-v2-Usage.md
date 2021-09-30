@@ -778,7 +778,7 @@ https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
 
 ## Troubleshooting
 
-### Troubleshooting diskover indexing
+### Troubleshoot diskover indexing
 
 Enable debug logging in config by setting _logLevel_ to DEBUG and enable logging to a file by setting _logToFile_ to True.
 
@@ -794,7 +794,7 @@ Run and redirect all stdout/stderr output to a log file:
 python3 diskover.py ... > /var/log/<logname>.log 2>&1
 ```
 
-### Troubleshooting diskover-web
+### Troubleshoot diskover-web
 
 Clear all diskover-web cookies on settings page, click "Clear cookies" button, then logout of diskover-web and log back in.
 
@@ -803,3 +803,5 @@ View nginx error logs for any php/es warnings/errors:
 ```sh
 tail -f /var/log/nginx/error.log
 ```
+
+If you see any permission errors, see [Diskover-v2-Install-Guide](install guide) and check diskover-web permissions and user/group changes required.
