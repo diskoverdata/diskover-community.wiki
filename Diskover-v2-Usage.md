@@ -796,7 +796,13 @@ python3 diskover.py ... > /var/log/<logname>.log 2>&1
 
 ### Troubleshoot diskover-web
 
-Clear all diskover-web cookies on settings page, click "Clear cookies" button, then logout of diskover-web and log back in.
+Do a hard refresh of your browser
+- this will load any new files from web server and not used the ones cached locally
+
+Clear all diskover-web cookies
+- go to settings page, clear cookies section and click "Clear" button, logout of diskover-web and log back in
+
+Clear cookies and cached data for diskover-web from your browser settings menu
 
 View nginx error logs for any php/es warnings/errors:
 
