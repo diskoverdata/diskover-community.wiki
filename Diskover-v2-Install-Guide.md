@@ -248,6 +248,11 @@ cd <diskover-web_dir>/public && for f in *.txt; do cp $f $f.bak; done
 cd <diskover-web_dir>/public/tasks && for f in *.json; do cp $f $f.bak; done
 ```
 
+Stop diskoverd (if running):
+```sh
+sudo systemctl stop diskoverd
+```
+
 Run update script:
 ```sh
 chmod +x update-diskover.sh
