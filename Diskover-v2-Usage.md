@@ -446,7 +446,7 @@ To see all cli options, such as setting a worker name, use -h
 python3 diskoverd.py -h
 ```
 
-By default, diskoverd only logs output to screen, if you want to log screen output and command output to a file, edit the config and set _logToFile_ and _logDirectory_ and stop and restart diskoverd.
+To enable logging to a file and set log level, edit the config and set _logLevel_, _logToFile_ and _logDirectory_ and stop and restart diskoverd.
 
 After diskoverd has started, it will appear in diskover-web Tasks Panel on the workers page. From there you can see the health of the worker (online/offline) and disable the worker, etc. A worker will show as offline if it does not send a hearbeat for 10 min. diskoverd tries to send a heartbeat every 2 min to diskover-web api.
 
