@@ -804,4 +804,4 @@ View nginx error logs for any php/es warnings/errors:
 tail -f /var/log/nginx/error.log
 ```
 
-If you see any permission errors, see [Diskover-v2-Install-Guide](install guide) and check diskover-web permissions and user/group changes required.
+If you see any permission errors, see [diskover v2 install guide](Diskover-v2-Install-Guide) and check diskover-web permissions and user/group changes required.
