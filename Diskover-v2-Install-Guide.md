@@ -251,6 +251,7 @@ cd <diskover-web_dir>/public/tasks && for f in *.json; do cp $f $f.bak; done
 Stop diskoverd (if running):
 ```sh
 sudo systemctl stop diskoverd
+ps -ef | grep diskoverd
 ```
 
 Run update script:
