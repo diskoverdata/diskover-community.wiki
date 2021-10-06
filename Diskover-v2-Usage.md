@@ -9,7 +9,7 @@
 * [Log Warnings](#log-warnings)
 * [Index Lifecycle Management](#index-lifecycle-management)
 * [Index State Management on AWS ES](#index-state-management-on-aws-es)
-* [Indexing Shell Script](#indexing-shell-script)
+* [Indexing Shell Script Example (Pro version)](#indexing-shell-script-example)
 * [diskover-web Task Panel (Essential version)](#diskover-web-task-panel)
 * [diskover-web Indexing Tasks (Essential version)](#diskover-web-indexing-tasks)
 * [Run diskoverd as a service (Essential version)](#run-diskoverd-as-a-service)
