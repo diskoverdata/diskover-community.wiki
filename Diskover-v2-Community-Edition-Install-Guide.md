@@ -225,7 +225,7 @@ tail -f /var/log/nginx/error.log
 ```
 
 
-## Updating Diskover v2 community edition (ce) to latest version
+## Updating Diskover v2 community edition to latest version
 
 Make a backup of your existing config files (optional):
 ```sh
