@@ -1,10 +1,9 @@
-Below is an install guide for diskover v2 and diskover-web v2. It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. If you are looking for documentation on how to use Diskover v2, see the [v2 user guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage).
+Below is an install guide for diskover v2 and diskover-web v2 community edition (ce). It is written for CentOS 7.x but could also be used as a rough-guide for how to install on Ubuntu or other Linux distros. If you are looking for documentation on how to use Diskover v2, see the [v2 user guide](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage).
 
 * [Installation How-to - diskover](#installation-how-to---diskover)
 * [Installation How-to - diskover-web](#installation-how-to---diskover-web)
 * [Updating Diskover v2 to latest version](#updating-diskover-v2-to-latest-version)
 * [Running Windows 10 Scanner](#running-windows-10-scanner)
-* [Running diskoverd as a service](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service)
 
 ### Main requirements
 
@@ -90,12 +89,18 @@ yum -y install python3 python3-devel gcc
 python3 -V
 pip3 -V
 ```
-8. Install diskover
+
+8. Install Git
 ```
-** Extract diskover compressed file (from ftp server)
-mkdir /tmp/diskover
-tar -zxvf diskover-<version>.tar.gz -C /tmp/diskover
-cd /tmp/diskover/diskover-<version>
+yum -y install git
+```
+
+9. Install diskover
+```
+** Clone diskover community edition from GitHub repo
+mkdir /tmp/diskover_install
+git clone https://github.com/diskoverdata/diskover-community.git /tmp/diskover_install
+cd /tmp/diskover_install
 ** Copy diskover files to opt
 cp -a diskover /opt/
 cd /opt/diskover
@@ -128,9 +133,6 @@ cd /opt/diskover
 python3 diskover.py -i diskover-<indexname> <storage_top_dir>
 ```
 
-11. Set up diskoverd (task worker) daemon as a systemd service (optional)
-See [here](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service) for how to.
-
 
 ## Installation How-to - diskover-web
 
@@ -160,27 +162,18 @@ systemctl status php-fpm
 
 3. Install diskover-web
 ```
-** Extract diskover compressed file (from ftp server) ** can skip this step if you did this already when installing diskover
-mkdir /tmp/diskover
-tar -zxvf diskover-<version>.tar.gz -C /tmp/diskover
-cd /tmp/diskover/diskover-<version>
+** Clone diskover community edition from GitHub repo ** can skip this step if you did this already when installing diskover
+mkdir /tmp/diskover_install
+git clone https://github.com/diskoverdata/diskover-community.git /tmp/diskover_install
+cd /tmp/diskover_install
 ** Copy web files to www
 cp -a diskover-web /var/www/
 ** Edit diskover-web config
 cd /var/www/diskover-web/src/diskover
 cp Constants.php.sample Constants.php
 vi Constants.php (diskover-web config file)
-** set ES_HOSTS to your elasticsearch hostname/ip
-** change ADMIN_PASS to a strong password (default admin user password is darkdata)
+** set ES_HOST to your elasticsearch hostname/ip
 ** change PASS to a strong password (default diskover user password is darkdata)
-cd /var/www/diskover-web/public
-** copy default/sample txt files
-for f in *.txt.sample; do cp $f "${f%.*}"; done
-chmod 660 *.txt
-cd /var/www/diskover-web/public/tasks/
-** copy default/sample json files
-for f in *.json.sample; do cp $f "${f%.*}"; done
-chmod 660 *.json
 chown -R nginx:nginx /var/www/diskover-web
 vi /etc/nginx/conf.d/diskover-web.conf
 *** add below text to diskover-web.conf
@@ -216,14 +209,14 @@ systemctl reload nginx
 **open firewall ports for diskover-web
 firewall-cmd --add-port=8000/tcp --permanent
 firewall-cmd --reload
+
 ```
 4. View index in diskover-web after crawl finishes
 ```
 http://<host_ip>:8000/
 
 * default login is username: diskover and password: darkdata
-* default admin login is username: admin and password: darkdata
-* usernames/passwords can be set in web config file Constants.php
+* password can be set in web config file Constants.php
 ```
 
 5. Check for any errors in nginx log (e.g. permission issues)
@@ -232,9 +225,7 @@ tail -f /var/log/nginx/error.log
 ```
 
 
-## Updating Diskover v2 to latest version
-
-To update diskover v2, download the latest `update-diskover.sh` file from the diskoverspace.com ftp server's `scripts` directory. After downloading, edit the top of the file to include your ftp info, paths to diskover v2, and then save it and run it. This will update diskover v2 and diskover-web v2 to latest version on ftp server.
+## Updating Diskover v2 community edition (ce) to latest version
 
 Make a backup of your existing config files (optional):
 ```sh
@@ -242,22 +233,19 @@ cd ~/.config/diskover && cp config.yaml config.yaml.bak
 cd <diskover-web_dir>/src/diskover && cp Constants.php Constants.php.bak
 ```
 
-Make a backup of your existing data files (optional):
+If the diskover repo is no longer cloned in /tmp/diskover_install, clone again:
 ```sh
-cd <diskover-web_dir>/public && for f in *.txt; do cp $f $f.bak; done
-cd <diskover-web_dir>/public/tasks && for f in *.json; do cp $f $f.bak; done
+mkdir /tmp/diskover_install
+git clone https://github.com/diskoverdata/diskover-community.git /tmp/diskover_install
 ```
 
-Stop diskoverd (if running):
+Update local cloned repo and sync changes to installed locations:
 ```sh
-sudo systemctl stop diskoverd
-ps -ef | grep diskoverd
-```
-
-Run update script:
-```sh
-chmod +x update-diskover.sh
-./update-diskover.sh
+cd /tmp/diskover_install
+git pull
+rsync -rcv diskover/ /opt/diskover/
+rsync -rcv diskover-web/ /var/www/diskover-web/
+chown -R nginx:nginx /var/www/diskover-web
 ```
 
 Check your config files are not missing any new settings:
@@ -276,21 +264,6 @@ Check for any errors in nginx log (e.g. permission issues)
 ```sh
 tail -f /var/log/nginx/error.log
 ```
-
-### Upgrading from tar.gz file
-
-If you have a diskover tar.gz file you can also update using the below commands assuming diskover and diskover-web are installed in the default locations.
-
-```sh
-tar -zxvf diskover-v2-<version>.tar.gz -C /tmp/diskover-v2/
-cd /tmp/diskover-v2/
-rsync -rcv --exclude=diskover.lic diskover/ /opt/diskover/
-rsync -rcv --exclude=diskover-web.lic diskover-web/ /var/www/diskover-web/
-chown -R nginx:nginx /var/www/diskover-web
-systemctl restart php-fpm
-systemctl restart nginx
-```
-See above that your existing diskover and diskover-web config files are not missing any new settings from sample/default configs.
 
 
 ## Running Windows 10 Scanner
