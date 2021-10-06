@@ -66,7 +66,7 @@ See all cli options:
 python3 diskover.py -h
 ```
 
-* Multiple directory trees (tree_dir) can be set to index multiple top paths into single index.
+* Multiple directory trees (tree_dir) can be set to index multiple top paths into single index (Essential version).
 * UNC paths and drive maps are supported in Windows.
 * Index name requires diskover- prefix. Recommended index name `diskover-<mountname>-<datetime>`.
 * Index name is optional, indices will default be named `diskover-<treedir>-<datetime>`.
