@@ -342,7 +342,7 @@ curl -u username:password -X POST "https://<aws es endpoint>:443/_opendistro/_is
      -d '{ "policy_id": "cleanup_policy_diskover" }'
 ```
 
-## Indexing Shell Script
+## Indexing Shell Script Example
 
 ```sh
 #!/bin/bash
