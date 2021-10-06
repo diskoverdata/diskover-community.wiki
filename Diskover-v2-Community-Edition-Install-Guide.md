@@ -2,7 +2,7 @@ Below is an install guide for diskover v2 and diskover-web v2 community edition 
 
 * [Installation How-to - diskover](#installation-how-to---diskover)
 * [Installation How-to - diskover-web](#installation-how-to---diskover-web)
-* [Updating Diskover v2 to latest version](#updating-diskover-v2-to-latest-version)
+* [Updating Diskover v2 community edition to latest version](#updating-diskover-v2-community-edition-to-latest-version)
 * [Running Windows 10 Scanner](#running-windows-10-scanner)
 
 ### Main requirements
