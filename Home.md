@@ -1,4 +1,4 @@
-<img align="left" width="125" height="95" src="http://www.diskoverdata.com/wp-content/uploads/2019/09/diskover.png" hspace="5" vspace="5" alt="diskover logo">
+<img width="125" height="95" src="http://www.diskoverdata.com/wp-content/uploads/2019/09/diskover.png" hspace="5" vspace="5" alt="diskover logo">
 
 # Welcome to the diskover wiki!
 
