@@ -4,7 +4,7 @@
 
 This is the temporary home for v2 documentation, we will be moving to different documentation when v2.0 is released.
 
-## diskover v2 beta wiki links
+## diskover v2 wiki links
 
 * [v2 install guide (Community Edition)](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Community-Edition-Install-Guide)
 * [v2 update guide (Community Edition)](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Community-Edition-Install-Guide#updating-diskover-v2-community-edition-to-latest-version)
