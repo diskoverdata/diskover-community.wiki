@@ -17,7 +17,7 @@
 * [Diskover-web API (Pro version)](#diskover-web-api)
 * [Restrict diskover-web API Access (Pro version)](#restrict-diskover-web-api-access)
 * [Securing Elasticsearch and Kibana](#securing-elasticsearch-and-kibana)
-* [Optimizing Elasticsearch (Essential version)](#optimizing-elasticsearch)
+* [Optimizing Diskover and Elasticsearch (Essential version)](#optimizing-diskover-and-elasticsearch)
 * [Troubleshooting](#troubleshooting)
 
 ## Config files
