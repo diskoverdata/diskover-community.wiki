@@ -133,6 +133,8 @@ python3 diskover.py -i diskover-<indexname> <storage_top_dir>
 11. Set up diskoverd (task worker) daemon as a systemd service (optional)
 See [here](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#run-diskoverd-as-a-service) for how to.
 
+12. Add additional Elasticsearch nodes to cluster (recommended 3 for production use)
+See [here](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/add-elasticsearch-nodes.html)
 
 ## Installation How-to - diskover-web
 
