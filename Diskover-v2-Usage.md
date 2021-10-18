@@ -17,7 +17,7 @@
 * [Diskover-web API (Pro version)](#diskover-web-api)
 * [Restrict diskover-web API Access (Pro version)](#restrict-diskover-web-api-access)
 * [Securing Elasticsearch and Kibana](#securing-elasticsearch-and-kibana)
-* [Optimizing Diskover and Elasticsearch (Essential version)](#optimizing-diskover-and-elasticsearch)
+* [Diskover Hardware Requirements and Optimizing (Essential version)](#diskover-hardware-requirements-and-optimizing)
 * [Troubleshooting](#troubleshooting)
 
 ## Config files
@@ -777,7 +777,7 @@ By default Elasticsearch has no security enabled. Follow this user guide to set 
 https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
 
 
-## Optimizing Diskover and Elasticsearch
+## Diskover Hardware Requirements and Optimizing
 
 ### Hardware specs
 
