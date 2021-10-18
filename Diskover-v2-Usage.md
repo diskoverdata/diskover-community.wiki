@@ -26,13 +26,13 @@
 
 ### Minimum
 * Elasticsearch hosts: 8 cpu cores, 8 gb ram (1 es node for testing, min 3 for production)
-    * Indices should be on SSD. NFS data stores do not usually perform well for indices.
+    * Indices ideally should be on SSD. NFS data stores do not usually perform well for indices.
 * diskover-web web server: 2 cpu cores, 4gb ram
 * indexing host(s): 4 cpu cores, 4gb ram
 
 ### Recommended
 * Elasticsearch hosts: 16 cpu cores, 32gb ram (1 es node for testing, min 3 for production)
-    * Indices should be on SSD. NFS data stores do not usually perform well for indices.
+    * Indices ideally should be on SSD. NFS data stores do not usually perform well for indices.
 * diskover-web web server: 4 cpu cores, 8gb ram
 * indexing host(s): 8-16 cpu cores, 8gb ram
 
