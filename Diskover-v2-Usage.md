@@ -781,9 +781,15 @@ https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
 
 ### Hardware specs
 
-* Elasticsearch hosts: 8-16 cpu cores, 16-32gb mem (min 3 for production)
-* diskover-web web server: 2-4 cpu cores with 4-8gb ram
-* indexing host(s): you will want 8 cpu cores min and 4-8gb ram
+#### Minimum
+* Elasticsearch hosts: 8 cpu cores, 8 gb ram (1 es node for testing, min 3 for production)
+* diskover-web web server: 2 cpu cores, 4gb ram
+* indexing host(s): 4 cpu cores, 4gb ram
+
+#### Recommended
+* Elasticsearch hosts: 16 cpu cores, 32gb ram (1 es node for testing, min 3 for production)
+* diskover-web web server: 4 cpu cores, 8gb ram
+* indexing host(s): 8 cpu cores, 8gb ram
 
 ### Indices
 
