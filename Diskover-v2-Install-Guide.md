@@ -13,7 +13,7 @@ Below is an install guide for diskover v2 and diskover-web v2. It is written for
 * PHP 7.x + PHP-FPM
 * Nginx
 
-See [hardware requirements](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#diskover-hardware-requirements-and-optimizing).
+See [hardware requirements](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#hardware-requirements).
 
 ### Other notes
 
