@@ -12,6 +12,8 @@ Below is an install guide for diskover v2 and diskover-web v2 community edition 
 * PHP 7.x + PHP-FPM
 * Nginx
 
+See [hardware requirements](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Usage#hardware-requirements).
+
 ### Other notes
 
 * Disabling SELinux and using software firewall are optional and not required to run diskover.
