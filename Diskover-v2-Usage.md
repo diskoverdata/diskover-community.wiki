@@ -17,6 +17,7 @@
 * [Diskover-web API (Pro version)](#diskover-web-api)
 * [Restrict diskover-web API Access (Pro version)](#restrict-diskover-web-api-access)
 * [Securing Elasticsearch and Kibana](#securing-elasticsearch-and-kibana)
+* [Optimizing Elasticsearch indices](#optimizing-elasticsearch-indices)
 * [Troubleshooting](#troubleshooting)
 
 ## Config files
@@ -774,6 +775,29 @@ Others will now be blocked with a 403 forbidden http error page.
 By default Elasticsearch has no security enabled. Follow this user guide to set up security.
 
 https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
+
+
+## Optimizing Elasticsearch
+
+You can optimize your indices by setting number of shards and replicas in diskover config file. By default in diskover config, shards are set to 1 and replicas are set to 0. It is important to note that these settings are not meant for production as they provide no load balancing or fault tolerance.
+
+You want to aim for shard sizes between 10GB - 50GB, ideally somewhere between 20 - 40GB per shard.
+
+Examples:
+* index that is 60 GB in size, you will want to set shards to 3 and 1 or 2 replicas and spread across 3 ES nodes.
+* index that is 5 GB in size, you will want to set shards to 1 and 1 or 2 replicas and spread across 1 or 3 ES nodes.
+
+Replicas help with search performance and provide fault tolerance.
+
+When you change shard/replica numbers, you have to delete the index and re-index.
+
+### Separate Elasticsearch hosts
+It is recommended to index on a a separate host to not impact ES. Also, run diskover-web on a separate host from ES and the indexing host(s).
+
+### Elasticsearch memory
+Another important configuration for Elasticsearch you will want to set java heap mem size. It should be half your ES host ram up to 32 GB.
+
+https://www.elastic.co/guide/en/elasticsearch/reference/7.x/advanced-configuration.html#set-jvm-heap-size
 
 
 ## Troubleshooting
