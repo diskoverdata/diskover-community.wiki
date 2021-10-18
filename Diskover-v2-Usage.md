@@ -815,6 +815,9 @@ It is recommended to index on a a separate host to not impact ES. Also, run disk
 ### Elasticsearch memory
 Another important configuration for Elasticsearch you will want to [set java heap mem size](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/advanced-configuration.html#set-jvm-heap-size). It should be half your ES host ram up to 32 GB.
 
+### Indexing hosts
+The indexing host uses a separate thread for each directory at level 1 of top crawl directory. If you have many directories at level 1 you will want to increase the number of cpu cores and adjust `maxthreads` in diskover config.
+
 
 ## Troubleshooting
 
