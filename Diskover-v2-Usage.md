@@ -779,6 +779,14 @@ https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
 
 ## Optimizing Diskover and Elasticsearch
 
+### Hardware specs
+
+* Elasticsearch hosts: 8-16 cpu cores, 16-32gb mem (min 3 for production)
+* diskover-web web server: 2-4 cpu cores with 4-8gb ram
+* indexing host(s): you will want 8 cpu cores min and 4-8gb ram
+
+### Indices
+
 You can optimize your indices by setting number of shards and replicas in diskover config file. By default in diskover config, shards are set to 1 and replicas are set to 0. It is important to note that these settings are not meant for production as they provide no load balancing or fault tolerance.
 
 You want to aim for shard sizes between 10GB - 50GB, ideally somewhere between 20 - 40GB per shard.
