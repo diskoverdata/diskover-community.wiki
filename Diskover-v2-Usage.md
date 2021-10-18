@@ -1,4 +1,4 @@
-* [Diskover Hardware Requirements and Optimizing (Essential version)](#diskover-hardware-requirements-and-optimizing)
+* [Hardware Requirements](#hardware-requirements)
 * [Config files](#config-files)
 * [Building indices](#building-indices)
 * [Add additional directory tree to existing index (Essential version)](#add-additional-directory-tree-to-existing-index)
