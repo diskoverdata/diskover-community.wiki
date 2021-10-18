@@ -1,3 +1,4 @@
+* [Diskover Hardware Requirements and Optimizing (Essential version)](#diskover-hardware-requirements-and-optimizing)
 * [Config files](#config-files)
 * [Building indices](#building-indices)
 * [Add additional directory tree to existing index (Essential version)](#add-additional-directory-tree-to-existing-index)
@@ -17,8 +18,43 @@
 * [Diskover-web API (Pro version)](#diskover-web-api)
 * [Restrict diskover-web API Access (Pro version)](#restrict-diskover-web-api-access)
 * [Securing Elasticsearch and Kibana](#securing-elasticsearch-and-kibana)
-* [Diskover Hardware Requirements and Optimizing (Essential version)](#diskover-hardware-requirements-and-optimizing)
 * [Troubleshooting](#troubleshooting)
+
+
+## Diskover Hardware Requirements and Optimizing
+
+### Hardware specs
+
+#### Minimum
+* Elasticsearch hosts: 8 cpu cores, 8 gb ram (1 es node for testing, min 3 for production)
+* diskover-web web server: 2 cpu cores, 4gb ram
+* indexing host(s): 4 cpu cores, 4gb ram
+
+#### Recommended
+* Elasticsearch hosts: 16 cpu cores, 32gb ram (1 es node for testing, min 3 for production)
+* diskover-web web server: 4 cpu cores, 8gb ram
+* indexing host(s): 8 cpu cores, 8gb ram
+
+### Indices
+
+You can optimize your indices by setting number of shards and replicas in diskover config file. By default in diskover config, shards are set to 1 and replicas are set to 0. It is important to note that these settings are not meant for production as they provide no load balancing or fault tolerance.
+
+You want to aim for shard sizes between 10GB - 50GB, ideally somewhere between 20 - 40GB per shard.
+
+Examples:
+* index that is 60 GB in size, you will want to set shards to 3 and replicas to 1 or 2 and spread across 3 ES nodes.
+* index that is 5 GB in size, you will want to set shards to 1 and replicas to 1 or 2 and be on 1 ES node or spread across 3 ES nodes (recommended).
+
+Note: 
+Replicas help with search performance and provide fault tolerance.
+When you change shard/replica numbers, you have to delete the index and re-index.
+
+### Separate Elasticsearch hosts
+It is recommended to index on a a separate host to not impact ES. Also, run diskover-web on a separate host from ES and the indexing host(s).
+
+### Elasticsearch memory
+Another important configuration for Elasticsearch you will want to [set java heap mem size](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/advanced-configuration.html#set-jvm-heap-size). It should be half your ES host ram up to 32 GB.
+
 
 ## Config files
 
@@ -775,41 +811,6 @@ Others will now be blocked with a 403 forbidden http error page.
 By default Elasticsearch has no security enabled. Follow this user guide to set up security.
 
 https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
-
-
-## Diskover Hardware Requirements and Optimizing
-
-### Hardware specs
-
-#### Minimum
-* Elasticsearch hosts: 8 cpu cores, 8 gb ram (1 es node for testing, min 3 for production)
-* diskover-web web server: 2 cpu cores, 4gb ram
-* indexing host(s): 4 cpu cores, 4gb ram
-
-#### Recommended
-* Elasticsearch hosts: 16 cpu cores, 32gb ram (1 es node for testing, min 3 for production)
-* diskover-web web server: 4 cpu cores, 8gb ram
-* indexing host(s): 8 cpu cores, 8gb ram
-
-### Indices
-
-You can optimize your indices by setting number of shards and replicas in diskover config file. By default in diskover config, shards are set to 1 and replicas are set to 0. It is important to note that these settings are not meant for production as they provide no load balancing or fault tolerance.
-
-You want to aim for shard sizes between 10GB - 50GB, ideally somewhere between 20 - 40GB per shard.
-
-Examples:
-* index that is 60 GB in size, you will want to set shards to 3 and replicas to 1 or 2 and spread across 3 ES nodes.
-* index that is 5 GB in size, you will want to set shards to 1 and replicas to 1 or 2 and be on 1 ES node or spread across 3 ES nodes (recommended).
-
-Note: 
-Replicas help with search performance and provide fault tolerance.
-When you change shard/replica numbers, you have to delete the index and re-index.
-
-### Separate Elasticsearch hosts
-It is recommended to index on a a separate host to not impact ES. Also, run diskover-web on a separate host from ES and the indexing host(s).
-
-### Elasticsearch memory
-Another important configuration for Elasticsearch you will want to [set java heap mem size](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/advanced-configuration.html#set-jvm-heap-size). It should be half your ES host ram up to 32 GB.
 
 
 ## Troubleshooting
