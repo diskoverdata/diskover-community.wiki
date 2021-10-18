@@ -784,8 +784,8 @@ You can optimize your indices by setting number of shards and replicas in diskov
 You want to aim for shard sizes between 10GB - 50GB, ideally somewhere between 20 - 40GB per shard.
 
 Examples:
-* index that is 60 GB in size, you will want to set shards to 3 and 1 or 2 replicas and spread across 3 ES nodes.
-* index that is 5 GB in size, you will want to set shards to 1 and 1 or 2 replicas and be on 1 ES node or spread across 3 ES nodes (recommended).
+* index that is 60 GB in size, you will want to set shards to 3 and replicas to 1 or 2 and spread across 3 ES nodes.
+* index that is 5 GB in size, you will want to set shards to 1 and replicas to 1 or 2 and be on 1 ES node or spread across 3 ES nodes (recommended).
 
 Note: 
 Replicas help with search performance and provide fault tolerance.
