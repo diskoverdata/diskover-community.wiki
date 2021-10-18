@@ -34,7 +34,7 @@
 * diskover-web web server: 4 cpu cores, 8gb ram
 * indexing host(s): 8-16 cpu cores, 8gb ram
 
-Note: It is recommended to separate ES, web server and indexing host(s).
+Note: It is recommended to separate ES, web server and indexing host(s). ES host disk should be SSD. NFS data stores do not perform well for Elasticsearch indices.
 
 ## Config files
 
