@@ -797,6 +797,8 @@ https://www.elastic.co/guide/en/elasticsearch/reference/7.x/secure-cluster.html
 
 ### Indices
 
+We recommend you have more indices than a few very large indices. Rather than indexing at the very top level of your storage mounts, you could index 1 level down into multiple indices and then run parallel diskover.py index processes which will be much faster to index a really large share with 100’s of millions of files.
+
 You can optimize your indices by setting number of shards and replicas in diskover config file. By default in diskover config, shards are set to 1 and replicas are set to 0. It is important to note that these settings are not meant for production as they provide no load balancing or fault tolerance.
 
 You want to aim for shard sizes between 10GB - 50GB, ideally somewhere between 20 - 40GB per shard.
