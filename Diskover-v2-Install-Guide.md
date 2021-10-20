@@ -186,7 +186,9 @@ cd /var/www/diskover-web/public/tasks/
 ** copy default/sample json files
 for f in *.json.sample; do cp $f "${f%.*}"; done
 chmod 660 *.json
+** Set permissions
 chown -R nginx:nginx /var/www/diskover-web
+** Create nginx config
 vi /etc/nginx/conf.d/diskover-web.conf
 *** add below text to diskover-web.conf
 
