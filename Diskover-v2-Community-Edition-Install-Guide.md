@@ -157,6 +157,7 @@ vi /etc/php-fpm.d/www.conf
 ** uncomment and change listen.owner = nginx and listen.group = nginx
 ** change listen to listen = /var/run/php-fpm/php-fpm.sock
 chown -R root:nginx /var/lib/php
+chown -R nginx:nginx /var/run/php-fpm/
 systemctl enable php-fpm
 systemctl start php-fpm
 systemctl status php-fpm
@@ -177,6 +178,7 @@ vi Constants.php (diskover-web config file)
 ** set ES_HOST to your elasticsearch hostname/ip
 ** change PASS to a strong password (default diskover user password is darkdata)
 chown -R nginx:nginx /var/www/diskover-web
+** Create nginx config
 vi /etc/nginx/conf.d/diskover-web.conf
 *** add below text to diskover-web.conf
 
