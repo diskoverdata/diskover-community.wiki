@@ -158,6 +158,7 @@ vi /etc/php-fpm.d/www.conf
 ** uncomment and change listen.owner = nginx and listen.group = nginx
 ** change listen to listen = /var/run/php-fpm/php-fpm.sock
 chown -R root:nginx /var/lib/php
+chown -R nginx:nginx /var/run/php-fpm/
 systemctl enable php-fpm
 systemctl start php-fpm
 systemctl status php-fpm
