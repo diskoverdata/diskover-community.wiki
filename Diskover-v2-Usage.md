@@ -1,4 +1,5 @@
 * [Hardware Requirements (Essential version)](#hardware-requirements)
+* [License files(Essential version)](#license-files)
 * [Config files](#config-files)
 * [Building indices](#building-indices)
 * [Add additional directory tree to existing index (Essential version)](#add-additional-directory-tree-to-existing-index)
