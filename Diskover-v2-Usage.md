@@ -72,7 +72,7 @@ export DISKOVER_DUPESFINDERDIR=/path/altconfigdir
 
 ## License files
 
-License files are located in:
+License files should be copied to/located in:
 
 * diskover: `/opt/diskover/diskover.lic`
 * diskover-web: `/var/www/diskover-web/src/diskover/diskover-web.lic`
