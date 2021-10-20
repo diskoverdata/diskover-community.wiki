@@ -79,7 +79,7 @@ License files are located in:
 
 License permissions:
 
-Please check diskover-web.lic file is owned by nginx user and permissions are 644.
+Please check diskover-web.lic file is owned by nginx user and permissions are 644:
 ```sh
 chown nginx:nginx diskover-web.lic
 chmod 644 diskover-web.lic
