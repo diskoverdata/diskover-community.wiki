@@ -25,12 +25,12 @@
 ## Hardware Requirements
 
 ### Minimum
-* Elasticsearch hosts: 8 cpu cores, 8 gb ram (1 es node for testing, min 3 for production)
+* Elasticsearch hosts: 8 cpu cores, 16 gb ram (8 gb reserved for ES mem heap) (1 es node for testing, min 3 for production)
 * diskover-web web server: 2 cpu cores, 4gb ram
 * indexing host(s): 4 cpu cores, 4gb ram
 
 ### Recommended
-* Elasticsearch hosts: 16 cpu cores, 32gb ram (1 es node for testing, min 3 for production)
+* Elasticsearch hosts: 16 cpu cores, 32gb ram (16 gb reserved for ES mem heap) (1 es node for testing, min 3 for production)
 * diskover-web web server: 4 cpu cores, 8gb ram
 * indexing host(s): 8-16 cpu cores, 8gb ram
 
