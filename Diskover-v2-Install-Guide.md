@@ -109,7 +109,8 @@ pip3 install -r requirements-aws.txt
 for d in configs_sample/*; do d=`basename $d` && mkdir -p ~/.config/$d && cp configs_sample/$d/config.yaml ~/.config/$d/; done 
 ** edit diskover config file
 vi ~/.config/diskover/config.yaml
-** set databases > elasticsearch > host to your elasticsearch hostname/ip
+*** set databases > elasticsearch > host to your elasticsearch hostname/ip
+** Copy diskover.lic file to /opt/diskover/
 ```
 9. Mount your network storage (set up client connection to storage)
 ```
@@ -220,6 +221,10 @@ systemctl reload nginx
 **open firewall ports for diskover-web
 firewall-cmd --add-port=8000/tcp --permanent
 firewall-cmd --reload
+** Copy diskover-web.lic file to /var/www/diskover-web/src/diskover/
+*** Set permissions for license file
+chown nginx:nginx diskover-web.lic
+chmod 644 diskover-web.lic
 ```
 4. View index in diskover-web after crawl finishes
 ```
