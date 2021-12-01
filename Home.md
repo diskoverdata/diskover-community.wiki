@@ -2,7 +2,7 @@
 
 # Welcome to the diskover wiki!
 
-This is the temporary home for v2 documentation, we will be moving to different documentation when v2.0 is released.
+For the latest documentation for diskover v2, visit [https://docs.diskoverdata.com](https://docs.diskoverdata.com).
 
 ## diskover v2 wiki links
 
