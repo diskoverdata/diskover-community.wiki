@@ -4,6 +4,8 @@
 
 For the latest documentation for diskover v2, visit [https://docs.diskoverdata.com](https://docs.diskoverdata.com).
 
+This wiki is no longer updated, see docs.diskoverdata.com for the latest info.
+
 ## diskover v2 wiki links
 
 * [v2 install guide (Community Edition)](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Community-Edition-Install-Guide)
