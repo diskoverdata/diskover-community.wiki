@@ -4,7 +4,7 @@
 
 For the latest documentation for diskover v2, visit [https://docs.diskoverdata.com](https://docs.diskoverdata.com).
 
-This wiki is no longer updated, see docs.diskoverdata.com for the latest info.
+This wiki is no longer updated.
 
 ## diskover v2 wiki links
 
