@@ -2,9 +2,9 @@
 
 # Welcome to the diskover wiki!
 
-For the latest documentation for diskover v2, visit [https://docs.diskoverdata.com](https://docs.diskoverdata.com).
+FOR THE LATEST DOCUMENTATION, VISIT [https://docs.diskoverdata.com](https://docs.diskoverdata.com).
 
-This wiki is no longer updated.
+THIS WIKI IS NO LONGER UPDATED, PLEASE USE THE NEW DOCS LINK ABOVE.
 
 ## diskover v2 wiki links
 
