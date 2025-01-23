@@ -2,11 +2,10 @@
 
 # Welcome to the Diskover wiki!
 
-FOR THE LATEST DOCUMENTATION, VISIT [https://docs.diskoverdata.com](https://docs.diskoverdata.com).
+**FOR THE LATEST DOCUMENTATION**, visit [https://docs.diskoverdata.com](https://docs.diskoverdata.com).
 
-THIS WIKI IS NO LONGER UPDATED, PLEASE USE THE NEW DOCS LINK ABOVE.
 
-## Diskover v2 wiki links
+## Diskover v2 wiki links - no longer updated
 
 * [v2 install guide (Community Edition)](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Community-Edition-Install-Guide)
 * [v2 update guide (Community Edition)](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Community-Edition-Install-Guide#updating-diskover-v2-community-edition-to-latest-version)
