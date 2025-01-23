@@ -1,12 +1,12 @@
-<img width="125" height="95" src="http://www.diskoverdata.com/wp-content/uploads/2019/09/diskover.png" hspace="5" vspace="5" alt="diskover logo">
+<img width="125" height="" src="https://github.com/diskoverdata/diskover-docs/blob/342facccb8004ca8d7695afd9c00297983980ae0/source_files/images/diskover_logo_for_light_background.png">
 
-# Welcome to the diskover wiki!
+# Welcome to the Diskover wiki!
 
 FOR THE LATEST DOCUMENTATION, VISIT [https://docs.diskoverdata.com](https://docs.diskoverdata.com).
 
 THIS WIKI IS NO LONGER UPDATED, PLEASE USE THE NEW DOCS LINK ABOVE.
 
-## diskover v2 wiki links
+## Diskover v2 wiki links
 
 * [v2 install guide (Community Edition)](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Community-Edition-Install-Guide)
 * [v2 update guide (Community Edition)](https://github.com/diskoverdata/diskover-community/wiki/Diskover-v2-Community-Edition-Install-Guide#updating-diskover-v2-community-edition-to-latest-version)
