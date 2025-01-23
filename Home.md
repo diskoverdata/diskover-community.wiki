@@ -1,4 +1,4 @@
-<img width="125" height="" src="https://github.com/diskoverdata/diskover-docs/blob/342facccb8004ca8d7695afd9c00297983980ae0/source_files/images/diskover_logo_for_light_background.png">
+<img width="300" height="" src="https://github.com/diskoverdata/diskover-docs/blob/342facccb8004ca8d7695afd9c00297983980ae0/source_files/images/diskover_logo_for_light_background.png">
 
 # Welcome to the Diskover wiki!
 
